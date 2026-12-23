@@ -15,6 +15,7 @@ import { ApplicationWizard } from './components/portal/ApplicationWizard';
 import { ApplicantStatusTracker } from './components/portal/ApplicantStatusTracker';
 import { PaymentResultView } from './components/portal/PaymentResultView';
 import { ReferralProgramPage } from './components/portal/ReferralProgramPage';
+import { EcosystemPage } from './components/portal/EcosystemPage';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AnalyticsView } from './components/admin/AnalyticsView';
 import { ApiDocsView } from './components/docs/ApiDocsView';
@@ -50,6 +51,10 @@ const PATH_TO_TAB: Record<string, string> = {
   '/tracker': 'tracker',
   '/referral': 'referral',
   '/refer': 'referral',
+  '/ecosystem': 'ecosystem',
+  '/group-companies': 'ecosystem',
+  '/companies': 'ecosystem',
+  '/universe': 'ecosystem',
   '/about': 'about',
   '/about-us': 'about',
   '/contact': 'contact',
@@ -82,6 +87,7 @@ const TAB_TO_PATH: Record<string, string> = {
   apply: '/apply',
   tracker: '/tracker',
   referral: '/referral',
+  ecosystem: '/ecosystem',
   about: '/about',
   contact: '/contact',
   terms: '/terms',
@@ -545,6 +551,8 @@ export default function App() {
           <ReferralProgramPage currentUser={currentUser} onNavigate={handleNavigate} />
         )}
 
+        {currentTab === 'ecosystem' && <EcosystemPage onNavigate={handleNavigate} />}
+
         {currentTab === 'about' && <AboutUsPage onNavigate={handleNavigate} />}
         {currentTab === 'contact' && <ContactUsPage onNavigate={handleNavigate} />}
         {currentTab === 'terms' && <TermsPage onNavigate={handleNavigate} />}
@@ -585,6 +593,7 @@ export default function App() {
         onOpenSyncModal={() => setIsSyncModalOpen(true)}
         emailsCount={emails.length}
         syncQueueCount={syncQueue.length}
+        flushTop={currentTab === 'ecosystem'}
       />
 
       {/* Modals & Drawers */}

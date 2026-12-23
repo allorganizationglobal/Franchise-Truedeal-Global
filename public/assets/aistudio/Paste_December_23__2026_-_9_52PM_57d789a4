@@ -1,0 +1,455 @@
+<section class="min-h-screen bg-[#060911] text-white py-20 px-5 md:px-10 font-sans selection:bg-amber-500 selection:text-black">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Luxury Header -->
+    <div class="text-center max-w-4xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        15 Specialized Verticals • One Global Ecosystem
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-amber-200 bg-clip-text text-transparent mb-6">
+        The TrueDeal Global Universe
+      </h1>
+      <p class="text-slate-400 text-lg md:text-xl leading-relaxed">
+        Discover our interconnected network of specialized portals. Click any venture below to explore its dedicated products, enterprise solutions, and franchise opportunities in a new browser window.
+      </p>
+    </div>
+
+    <!-- Interactive Filter Bar -->
+    <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="filter-buttons">
+      <button onclick="filterCards('all', this)" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20">
+        All Portals (15)
+      </button>
+      <button onclick="filterCards('corporate', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/50">
+        Corporate & Legal
+      </button>
+      <button onclick="filterCards('tech', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/50">
+        Tech, AI & Gaming
+      </button>
+      <button onclick="filterCards('mobility', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/50">
+        Global Mobility & Travel
+      </button>
+      <button onclick="filterCards('commerce', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/50">
+        Commerce & Franchise
+      </button>
+      <button onclick="filterCards('wellness', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide uppercase transition-all bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/50">
+        Wellness & Lifestyle
+      </button>
+    </div>
+
+    <!-- 15-Portal Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="ecosystem-grid">
+
+      <!-- 1. TrueDeal Global Corporate -->
+      <a href="https://truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="corporate"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">Corporate HQ</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Global Corporate</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Our central corporate powerhouse uniting 50+ B2B consulting, multi-industry management, and enterprise growth solutions under one roof.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Enterprise Consulting</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">50+ B2B Services</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Global Alliances</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. TrueDeal Franchise -->
+      <a href="https://franchise.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="commerce"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">Franchise & Expansion</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Franchise Network</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Turnkey business ownership models empowering entrepreneurs and regional partners to launch and scale multi-vertical TrueDeal hubs.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Master Franchises</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Partner Onboarding</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Multi-Revenue Streams</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">franchise.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. TrueDeal E-Commerce -->
+      <a href="https://ecommerce.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="commerce"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/25">B2B & Retail Commerce</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal E-Commerce</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            High-volume wholesale and retail digital marketplace offering curated consumer goods, electronics, and daily lifestyle essentials.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">B2B Wholesale</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">D2C Retail Store</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Global Supply</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">ecommerce.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. TrueDeal Cybersecurity -->
+      <a href="https://cybersecurity.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="tech"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Cyber Defense</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Cybersecurity</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Enterprise-grade digital protection safeguarding cloud networks, web applications, and sensitive corporate data against cyber threats.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">VAPT & Audits</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Threat Monitoring</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Data Security</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">cybersecurity.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 5. TrueDeal Signals -->
+      <a href="https://signals.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="tech"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">Market Intelligence</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Signals</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Precision market analytics, real-time trading alerts, and technical research built to support data-driven financial decisions.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Real-Time Alerts</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Market Analytics</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Trend Insights</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">signals.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 6. TrueDeal Games -->
+      <a href="https://games.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="tech"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/25">Gaming & Interactive</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Games Studio</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Creative gaming hub building engaging browser, casual, and mobile games alongside interactive gamification solutions for brands.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Casual & Web Games</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Game Development</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Interactive Media</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">games.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 7. TrueDeal TTS -->
+      <a href="https://tts.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="tech"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">AI Voice & Audio</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal TTS (AI Voice)</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Next-generation Text-to-Speech platform transforming written scripts into lifelike multilingual voiceovers for creators and enterprises.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">AI Voice Synthesis</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Multilingual Audio</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Studio Narration</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">tts.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 8. TrueDeal Branding -->
+      <a href="https://branding.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="corporate"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/25">Brand & Design Studio</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal 3D Branding</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Full-service creative agency crafting iconic brand identities, 3D product visuals, packaging, and high-converting digital campaigns.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Brand Identity</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">3D Visuals & Logos</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Growth Marketing</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">branding.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 9. TrueDeal Legals -->
+      <a href="https://legals.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="corporate"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-slate-500/20 text-slate-300 border border-slate-500/30">Legal & Compliance</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Legal Services</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Dedicated corporate legal advisory handling business incorporation, trademark/IP protection, contracts, and statutory compliance.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Company Registration</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Trademark & IP</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Legal Contracts</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">legals.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 10. TrueDeal Certification -->
+      <a href="https://certification.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="corporate"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/25">Standards & Accreditation</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Certification</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Global quality assurance and regulatory accreditation portal assisting businesses in securing ISO and international compliance credentials.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">ISO Certifications</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Quality Audits</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Global Standards</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">certification.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 11. TrueDeal Overseas Job -->
+      <a href="https://overseasjob.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="mobility"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25">Global Careers</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Overseas Jobs</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            International talent recruitment portal connecting skilled professionals with verified overseas employers across global markets.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">International Hiring</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Verified Employers</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Career Placement</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">overseasjob.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 12. TrueDeal Visa -->
+      <a href="https://visa.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="mobility"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/25">Immigration & Visas</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Visa Services</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Streamlined global visa assistance for work permits, business travel, tourist visas, and international immigration documentation.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Work & Business Visas</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Tourist Permits</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Embassy Filing</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">visa.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 13. TrueDeal Tour and Travel -->
+      <a href="https://tourandtravel.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="mobility"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-orange-500/15 text-orange-300 border border-orange-500/25">Luxury & Corporate Travel</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Tour & Travel</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Curated domestic and international holiday itineraries, corporate MICE travel, flight ticketing, and luxury resort reservations.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Holiday Packages</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Corporate Travel</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Flights & Hotels</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">tourandtravel.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 14. Live 100 Years -->
+      <a href="https://live100years.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="wellness"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-lime-500/15 text-lime-300 border border-lime-500/25">Health & Longevity</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">Live 100 Years</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Holistic longevity, preventive fitness, nutrition coaching, and vitality programs engineered for a healthier, longer life.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Longevity Coaching</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Fitness & Nutrition</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Wellness Lifestyle</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">live100years.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 15. TrueDeal Occult -->
+      <a href="https://occult.truedealglobal.com/" target="_blank" rel="noopener noreferrer" data-category="wellness"
+         class="portal-card group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950/90 border border-slate-800/90 hover:border-amber-400/70 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,158,11,0.14)]">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 text-xs font-semibold rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/25">Spiritual & Occult Sciences</span>
+            <span class="w-8 h-8 rounded-full bg-slate-800/80 group-hover:bg-amber-400 group-hover:text-slate-950 flex items-center justify-center transition-colors text-sm font-bold">↗</span>
+          </div>
+          <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2.5">TrueDeal Occult Sciences</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Authentic Vedic astrology, Vastu Shastra consultations, numerology, and spiritual wellness remedies for personal and business harmony.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Astrology & Numerology</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Vastu Consultation</span>
+            <span class="text-[11px] px-2.5 py-1 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">Spiritual Guidance</span>
+          </div>
+          <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-amber-400">
+            <span class="truncate max-w-[190px] text-slate-400 group-hover:text-slate-200">occult.truedealglobal.com</span>
+            <span>Visit Website →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Filter Script -->
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-lg', 'shadow-amber-500/20');
+        b.classList.add('bg-slate-900/80', 'text-slate-300', 'border', 'border-slate-800');
+      });
+      btn.classList.remove('bg-slate-900/80', 'text-slate-300', 'border', 'border-slate-800');
+      btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-lg', 'shadow-amber-500/20');
+
+      document.querySelectorAll('.portal-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</section>

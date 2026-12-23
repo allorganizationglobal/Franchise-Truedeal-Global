@@ -301,21 +301,22 @@ export function Navbar({
             </button>
 
             {/* Primary Customer Navigation */}
-            <nav className="hidden lg:flex items-center gap-1.5 xl:gap-4 text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <nav className="hidden lg:flex items-center gap-2 xl:gap-3.5 text-xs xl:text-[13px] font-semibold text-slate-600 dark:text-slate-300">
               {[
                 { id: 'plans', label: t('nav.plans') },
                 { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
+                { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
                 { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
                 { id: 'apply', label: t('nav.apply') },
                 { id: 'tracker', label: t('nav.tracker') },
-                { id: 'about', label: language === 'hi' ? 'हमारे बारे में' : 'About Us' },
-                { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact Us' }
+                { id: 'about', label: language === 'hi' ? 'हमारे बारे में' : 'About' },
+                { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact' }
               ].map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1 px-1 cursor-pointer whitespace-nowrap ${
+                  className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1 px-1 cursor-pointer whitespace-nowrap shrink-0 ${
                     currentTab === item.id ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''
                   }`}
                 >
@@ -580,6 +581,7 @@ export function Navbar({
               {[
                 { id: 'plans', label: t('nav.plans') },
                 { id: 'pricing', label: 'Pricing & Packages' },
+                { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम (15 पोर्टल)' : 'Our Ecosystem (15 Portals)' },
                 { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं (10%)' : 'Refer & Earn (10%)' },
                 { id: 'apply', label: t('nav.apply') },
                 { id: 'tracker', label: t('nav.tracker') },

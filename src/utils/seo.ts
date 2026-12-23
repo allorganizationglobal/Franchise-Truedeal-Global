@@ -130,6 +130,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     robots: INDEX_ROBOTS,
     ogType: 'website'
   },
+  ecosystem: {
+    title: 'The TrueDeal Global Universe | 15 Specialized Group Company Portals',
+    description:
+      'Explore all 15 TrueDeal Global group company websites across Corporate & Legal, Tech, AI & Gaming, Global Mobility & Travel, Commerce & Franchise, and Wellness & Lifestyle.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/ecosystem`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website'
+  },
   api: {
     title: 'Partner Integration & API Specifications | TRUEDEAL GLOBAL',
     description:

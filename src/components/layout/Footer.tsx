@@ -26,6 +26,7 @@ interface FooterProps {
   onOpenSyncModal: () => void;
   emailsCount: number;
   syncQueueCount: number;
+  flushTop?: boolean;
 }
 
 export function Footer({
@@ -33,7 +34,8 @@ export function Footer({
   onOpenEmailModal,
   onOpenSyncModal,
   emailsCount,
-  syncQueueCount
+  syncQueueCount,
+  flushTop = false
 }: FooterProps) {
   const { language } = useLanguage();
   const [copiedBank, setCopiedBank] = useState<string | null>(null);
@@ -48,7 +50,7 @@ export function Footer({
   };
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 mt-20 transition-colors">
+    <footer className={`border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 ${flushTop ? 'mt-0 border-t-amber-500/20' : 'mt-20'} transition-colors`}>
       {/* 1. Transparent Franchise Onboarding Callout Banner */}
       <div className="bg-slate-950 text-white py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
@@ -284,6 +286,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onSelectTab('ecosystem')}
+                  className="font-semibold text-amber-600 dark:text-amber-400 hover:underline transition-colors cursor-pointer"
+                >
+                  Our Ecosystem (15 Portals)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onSelectTab('referral')}
                   className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline transition-colors cursor-pointer"
                 >
@@ -362,6 +373,9 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
+            <button type="button" onClick={() => onSelectTab('ecosystem')} className="hover:text-slate-900 dark:hover:text-slate-200 font-semibold cursor-pointer">
+              Our Ecosystem
+            </button>
             <button type="button" onClick={() => onSelectTab('referral')} className="hover:text-slate-900 dark:hover:text-slate-200 font-semibold cursor-pointer">
               Refer &amp; Earn
             </button>
