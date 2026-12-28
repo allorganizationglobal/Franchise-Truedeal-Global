@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from 'react';
  */
 export const ANIMATED_LOGO_VIDEO_URL: string =
   (import.meta.env.VITE_ANIMATED_LOGO_URL as string | undefined)?.trim() ||
-  '/assets/aistudio/truedeal-animated-logo.mp4_d48fd755.mp4';
+  '/assets/aistudio/Untitled_design__2__c714d211.mp4';
 
 export const BRAND_LOGO_POSTER = '/assets/truedeal_logo.png';
 

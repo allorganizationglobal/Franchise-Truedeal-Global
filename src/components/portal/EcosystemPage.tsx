@@ -104,11 +104,11 @@ export function EcosystemPage({ onNavigate }: EcosystemPageProps) {
             </div>
 
             <h1
-              className="mt-7 font-display font-bold leading-[1.12] tracking-tight text-white [text-wrap:balance]"
+              className="mt-7 font-display font-bold leading-[1.25] tracking-normal text-white [text-wrap:balance]"
               style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.85rem)' }}
             >
               The TrueDeal Global{' '}
-              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 Universe
               </span>
             </h1>

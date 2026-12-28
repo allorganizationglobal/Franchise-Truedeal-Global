@@ -204,19 +204,19 @@ export function FranchisePlansView({
           </span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-slate-900 dark:text-white text-balance">
+        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.28] sm:leading-[1.22] tracking-normal text-slate-900 dark:text-white text-center">
           {language === 'hi' ? (
             <>
-              अपनी आधिकारिक{' '}
-              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="block">अपनी आधिकारिक</span>
+              <span className="inline-block mt-1 pb-1.5 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 bg-clip-text text-transparent">
                 फ़्रैंचाइज़ी योजना
               </span>{' '}
-              चुनें
+              <span className="inline-block">चुनें</span>
             </>
           ) : (
             <>
-              Global Institutional{' '}
-              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="block">Global Institutional</span>
+              <span className="block mt-1 sm:mt-2 pb-1.5 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 bg-clip-text text-transparent">
                 Franchise Portal
               </span>
             </>
@@ -567,9 +567,9 @@ export function FranchisePlansView({
             <Globe className="h-3.5 w-3.5 text-amber-400 shrink-0" />
             <span>UAE / GCC · USA · UK · Canada · Europe · Australia</span>
           </div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+          <h2 className="font-display text-2xl font-bold leading-[1.28] tracking-normal text-white sm:text-4xl [text-wrap:balance]">
             Global Franchise{' '}
-            <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+            <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
               Expansion Models
             </span>
           </h2>
@@ -689,9 +689,9 @@ export function FranchisePlansView({
                 <Globe className="h-4 w-4" />
                 <span>Unified Portfolio Monetization</span>
               </div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="font-display text-2xl font-bold leading-[1.28] tracking-normal text-white sm:text-4xl">
                 One Partnership · All 15{' '}
-                <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                   TrueDeal Global Portals
                 </span>
               </h2>
@@ -792,9 +792,9 @@ export function FranchisePlansView({
               <Calculator className="h-4 w-4" />
               <span>Unit Economics Simulator</span>
             </div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-2xl font-bold leading-[1.28] tracking-normal text-white sm:text-4xl">
               Illustrative Partner{' '}
-              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 Commission Simulator
               </span>
             </h2>

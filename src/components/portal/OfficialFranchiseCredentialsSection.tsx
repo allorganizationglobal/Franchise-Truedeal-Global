@@ -120,10 +120,10 @@ export function OfficialFranchiseCredentialsSection({
 
         <h2
           id="official-credentials-heading"
-          className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight text-balance"
+          className="font-display text-2xl sm:text-4xl font-bold tracking-normal text-white leading-[1.28] text-balance"
         >
           Official Franchise{' '}
-          <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+          <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
             Appointment &amp; Governance
           </span>
         </h2>
