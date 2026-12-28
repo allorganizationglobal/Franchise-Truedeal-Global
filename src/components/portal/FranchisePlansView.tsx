@@ -26,12 +26,25 @@ import {
   Phone,
   Mail,
   CreditCard,
-  Lock
+  Lock,
+  CalendarClock,
+  Landmark,
+  FileSpreadsheet,
+  Video
 } from 'lucide-react';
-import { FranchiseStorageService, USD_INR_RATE, USD_SURCHARGE_PCT } from '../../services/storage';
+import { FranchiseStorageService } from '../../services/storage';
 import { calculateFeeBreakdownINR } from '../../config/complianceConfig';
+import { ECOSYSTEM_PORTALS } from '../../config/ecosystemPortals';
+import { TERRITORY_MATRIX_ROWS } from '../common/GlobalProspectusModal';
+import {
+  CURRENCY_LIST,
+  CURRENCY_META,
+  INDICATIVE_FX_NOTICE,
+  formatConvertedPrice
+} from '../../utils/currency';
 import { Currency } from '../../types/franchise';
 import { SuccessStoriesSection } from './SuccessStoriesSection';
+import { CorporateVideoBriefingSection } from './CorporateVideoBriefingSection';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -41,6 +54,8 @@ interface FranchisePlansViewProps {
   onSelectPlan: (planId: string) => void;
   onQuickPayRazorpay?: (planId: string) => void;
   onNavigate?: (tab: string) => void;
+  onOpenDiscoveryCall?: (preset?: { territory?: string; tier?: string }) => void;
+  onOpenProspectus?: () => void;
 }
 
 export function FranchisePlansView({
@@ -48,7 +63,9 @@ export function FranchisePlansView({
   onToggleCurrency,
   onSelectPlan,
   onQuickPayRazorpay,
-  onNavigate
+  onNavigate,
+  onOpenDiscoveryCall,
+  onOpenProspectus
 }: FranchisePlansViewProps) {
   const { language } = useLanguage();
   const plans = FranchiseStorageService.getPlans();
@@ -75,10 +92,13 @@ export function FranchisePlansView({
     };
   }, []);
 
-  // Illustrative Commission Estimator (Not a guarantee of income)
-  const [calcMonthlyDeals, setCalcMonthlyDeals] = useState<number>(8);
-  const [calcAvgDealINR, setCalcAvgDealINR] = useState<number>(35000);
-  const [calcCommissionRate, setCalcCommissionRate] = useState<number>(25);
+  // Compliance-Safe Illustrative Partner Revenue Estimator (No Guarantee)
+  type EstimatorTerritory = 'gcc' | 'na_uk' | 'india' | 'global_master';
+  const [estimatorTerritory, setEstimatorTerritory] = useState<EstimatorTerritory>('gcc');
+  const [cyberClients, setCyberClients] = useState<number>(2);
+  const [jobsClients, setJobsClients] = useState<number>(4);
+  const [visaClients, setVisaClients] = useState<number>(6);
+  const [ecomClients, setEcomClients] = useState<number>(3);
 
   // Legal Document Preview Lightbox
   const [previewDoc, setPreviewDoc] = useState<{ title: string; image: string; desc: string } | null>(null);
@@ -96,13 +116,24 @@ export function FranchisePlansView({
     return true;
   });
 
-  // Calculate earnings projections
-  const monthlyRevenueINR = calcMonthlyDeals * calcAvgDealINR;
-  const monthlyEarningsINR = Math.round(monthlyRevenueINR * (calcCommissionRate / 100));
-  const yearlyEarningsINR = monthlyEarningsINR * 12;
+  // Illustrative partner unit economics (base net margin per client in INR)
+  const territoryMultipliers: Record<EstimatorTerritory, { label: string; factor: number; sharePct: number }> = {
+    gcc: { label: 'GCC / Middle East Hub (Dubai / UAE)', factor: 1.45, sharePct: 45 },
+    na_uk: { label: 'North America & UK Desk (USA / Canada / London)', factor: 1.65, sharePct: 50 },
+    india: { label: 'India & South Asia Regional Hub', factor: 1.0, sharePct: 35 },
+    global_master: { label: 'Global Master Franchise (Country Exclusive)', factor: 1.8, sharePct: 65 }
+  };
+  const activeTerritoryModel = territoryMultipliers[estimatorTerritory];
 
-  const monthlyEarningsUSD = Math.round((monthlyEarningsINR / USD_INR_RATE) * (1 + USD_SURCHARGE_PCT / 100));
-  const yearlyEarningsUSD = monthlyEarningsUSD * 12;
+  const unitEconomicsINR = {
+    cyber: Math.round(cyberClients * 75000 * activeTerritoryModel.factor * (activeTerritoryModel.sharePct / 100)),
+    jobs: Math.round(jobsClients * 28000 * activeTerritoryModel.factor * (activeTerritoryModel.sharePct / 100)),
+    visa: Math.round(visaClients * 14000 * activeTerritoryModel.factor * (activeTerritoryModel.sharePct / 100)),
+    ecom: Math.round(ecomClients * 22000 * activeTerritoryModel.factor * (activeTerritoryModel.sharePct / 100))
+  };
+  const monthlyEarningsINR =
+    unitEconomicsINR.cyber + unitEconomicsINR.jobs + unitEconomicsINR.visa + unitEconomicsINR.ecom;
+  const yearlyEarningsINR = monthlyEarningsINR * 12;
 
   const faqs = language === 'hi' ? [
     {
@@ -161,29 +192,32 @@ export function FranchisePlansView({
           </span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-slate-100 text-balance leading-tight">
+        <h1
+          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-100 text-balance leading-tight"
+          style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+        >
           {language === 'hi' ? (
             <>
               अपनी आधिकारिक{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#F59E0B]">
                 फ़्रैंचाइज़ी योजना
               </span>{' '}
               चुनें
             </>
           ) : (
             <>
-              Official Multi-Vertical{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600">
-                Franchise Packages
+              Global Institutional{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#F59E0B]">
+                Franchise Portal
               </span>
             </>
           )}
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl mx-auto text-balance">
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto text-balance">
           {language === 'hi'
             ? 'पारदर्शी INR शुल्क, शून्य वार्षिक रॉयल्टी और केंद्रीकृत बैकएंड सेवा वितरण के साथ स्वीकृत बिज़नेस सेवाओं की फ़्रैंचाइज़ी साझेदारी प्राप्त करें। आवेदन के बाद मैनुअल सत्यापन और लिखित अनुबंध अनिवार्य है।'
-            : 'Partner with TRUEDEAL GLOBAL OPC PVT LTD across approved IT, digital marketing, travel, visa assistance, real estate, and corporate service verticals with centralized backend fulfillment and transparent INR pricing. All applications undergo manual review and written agreement execution.'}
+            : 'Designed for international partners across UAE/GCC, USA, UK, Canada, Europe, and Australia. Monetize 15 interconnected TrueDeal Global portals with centralized fulfillment, zero recurring royalty, and transparent multi-currency settlement.'}
         </p>
 
         {onNavigate && (
@@ -191,83 +225,96 @@ export function FranchisePlansView({
             <button
               type="button"
               onClick={() => onNavigate('pricing')}
-              className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#060911] dark:bg-amber-500 text-amber-200 dark:text-slate-950 border border-amber-500/40 hover:opacity-90 transition-opacity cursor-pointer"
             >
-              Full INR Pricing & Tax Schedule
+              Full Pricing &amp; Tax Schedule
             </button>
             <button
               type="button"
               onClick={() => onNavigate('franchise-terms')}
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-amber-500/25 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
             >
-              Franchise Agreement Terms
+              Master Franchise Terms &amp; SLA
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('refund')}
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              onClick={() => onNavigate('kyc-aml')}
+              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-amber-500/25 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
             >
-              Refund & Cancellation Policy
+              KYC/AML Compliance
             </button>
           </div>
         )}
 
-        {/* Currency Switcher & Surcharge Transparency Box */}
-        <div className="pt-2 flex flex-col items-center gap-3 w-full">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center p-1.5 bg-slate-100 dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm w-full sm:w-auto max-w-xl">
+        {/* Dual Executive Conversion CTAs + Prospectus Download */}
+        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1">
+          {onOpenDiscoveryCall && (
             <button
               type="button"
-              onClick={() => onToggleCurrency('INR')}
-              className={`py-2 px-4 sm:px-5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
-                currency === 'INR'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-md ring-1 ring-slate-200 dark:ring-slate-700'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+              onClick={() => onOpenDiscoveryCall()}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#060911] hover:bg-[#0D1322] text-[#F5D076] border border-[#D4AF37]/60 hover:border-amber-400 text-sm font-bold shadow-[0_10px_30px_rgba(212,175,55,0.18)] transition-all cursor-pointer"
             >
-              <span className="text-sm">🇮🇳</span>
-              <span>Indian Rupees (INR ₹)</span>
-              <span className="text-[10px] font-normal opacity-75">
-                {language === 'hi' ? 'घरेलू' : 'Domestic'}
-              </span>
+              <CalendarClock className="w-4 h-4 shrink-0 text-amber-400" />
+              <span>Schedule 1-on-1 Executive Discovery Call</span>
             </button>
+          )}
+          <a
+            href="https://wa.me/918091667890?text=Hello%20TrueDeal%20Global%20Partner%20Desk,%20I%20am%20interested%20in%20exploring%20an%20international%20franchise."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg transition-all cursor-pointer"
+          >
+            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+            <span>WhatsApp Business Desk</span>
+          </a>
+          {onOpenProspectus && (
             <button
               type="button"
-              onClick={() => onToggleCurrency('USD')}
-              className={`py-2 px-4 sm:px-5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
-                currency === 'USD'
-                  ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-md ring-1 ring-slate-200 dark:ring-slate-700'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+              onClick={onOpenProspectus}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 border border-[#D4AF37]/50 text-sm font-bold transition-all cursor-pointer"
             >
-              <span className="text-sm">🌐</span>
-              <span>US Dollars (USD $)</span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                {language === 'hi' ? '+10% अंतर्राष्ट्रीय दर' : '+10% Global Rate'}
-              </span>
+              <FileSpreadsheet className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>Download 2026 Global Franchise Prospectus</span>
             </button>
+          )}
+        </div>
+
+        {/* 5-Currency Switcher & Indicative FX Notice */}
+        <div className="pt-2 flex flex-col items-center gap-2.5 w-full">
+          <div
+            role="group"
+            aria-label="Choose franchise fee display currency"
+            className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-[#060911] rounded-2xl border border-amber-500/25 shadow-lg w-full sm:w-auto"
+          >
+            {CURRENCY_LIST.map((code) => {
+              const meta = CURRENCY_META[code];
+              const isActive = currency === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onToggleCurrency(code)}
+                  className={`py-2 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-amber-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.3)]'
+                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-amber-200'
+                  }`}
+                >
+                  {meta.label}
+                </button>
+              );
+            })}
           </div>
 
-          {currency === 'USD' ? (
-            <div className="text-xs text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 px-4 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 flex items-center gap-2 max-w-xl text-left animate-fade-in shadow-xs w-full sm:w-auto">
-              <Sparkles className="w-4 h-4 shrink-0 text-amber-500" />
-              <span>
-                <strong>
-                  {language === 'hi' ? 'अंतर्राष्ट्रीय मुद्रा चयनित:' : 'International Currency Selected:'}
-                </strong>{' '}
-                {language === 'hi'
-                  ? `शुल्क की गणना 1 USD ≈ ₹${USD_INR_RATE.toFixed(2)} पर +${USD_SURCHARGE_PCT}% अंतर्राष्ट्रीय विनियामक और क्रॉस-बॉर्डर प्रोसेसिंग दर के साथ की गई है।`
-                  : `Fees are calculated at 1 USD ≈ ₹${USD_INR_RATE.toFixed(2)} with standard +${USD_SURCHARGE_PCT}% international cross-border processing and global territory licensing markup.`}
+          <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium text-center max-w-2xl">
+            {INDICATIVE_FX_NOTICE}{' '}
+            {currency !== 'INR' && (
+              <span className="text-amber-600 dark:text-amber-300 font-semibold">
+                Showing indicative {CURRENCY_META[currency].label} equivalents (base fee denominated in INR).
               </span>
-            </div>
-          ) : (
-            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <span>
-                {language === 'hi'
-                  ? '🇮🇳 मानक घरेलू भारतीय शुल्क। प्रति सप्ताह दो बार सीधे IMPS/NEFT बैंक हस्तांतरण।'
-                  : '🇮🇳 Standard Domestic India joining fees. Direct IMPS/NEFT twice-weekly payouts.'}
-              </span>
-            </p>
-          )}
+            )}
+          </p>
         </div>
 
         {/* Category Filters */}
@@ -338,17 +385,18 @@ export function FranchisePlansView({
         </div>
       </div>
 
+      {/* Official Corporate & Franchise Video Briefing Section */}
+      <CorporateVideoBriefingSection />
+
       {/* 8 Official TrueDeal Global Franchise Plan Cards Grid - Perfectly Justified for Mobile, Tablet, Laptop, and Desktop */}
       <div id="plans-catalog" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch scroll-mt-24">
         {filteredPlans.map((plan) => {
           const isSelected = selectedPlanId === plan.id;
-          const displayPrice = currency === 'INR'
-            ? '₹' + plan.priceINR.toLocaleString('en-IN')
-            : '$' + plan.priceUSD.toLocaleString('en-US');
-
-          const altPrice = currency === 'INR'
-            ? `$${plan.priceUSD.toLocaleString('en-US')} USD`
-            : `₹${plan.priceINR.toLocaleString('en-IN')}`;
+          const displayPrice = formatConvertedPrice(plan.priceINR, currency);
+          const altPrice =
+            currency === 'INR'
+              ? formatConvertedPrice(plan.priceINR, 'USD', { includeCode: true })
+              : `₹${plan.priceINR.toLocaleString('en-IN')} INR`;
 
           return (
             <div
@@ -394,7 +442,7 @@ export function FranchisePlansView({
                         ? calculateFeeBreakdownINR(plan.priceINR, complianceConfig).isGstPendingConfirmation
                           ? 'One-time INR fee (GST TBC)'
                           : calculateFeeBreakdownINR(plan.priceINR, complianceConfig).gstLabel
-                        : 'One-time reference fee (+10% FX)'}
+                        : INDICATIVE_FX_NOTICE}
                     </span>
                   </div>
                 </div>
@@ -460,150 +508,420 @@ export function FranchisePlansView({
         })}
       </div>
 
-      {/* Illustrative Franchise Commission Estimator (No Guarantee Disclaimer) */}
-      <div id="calculator" className="p-5 sm:p-8 lg:p-10 bg-white dark:bg-[#002244] rounded-3xl border border-slate-200 dark:border-white/10 shadow-xl space-y-8 scroll-mt-24">
-        <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
-          <strong>Illustrative Estimator Only — No Income or Profit Guarantee:</strong> Figures below are mathematical
-          examples based on user-selected inputs. Actual commercial revenue depends entirely on client acquisition,
-          verified order completion, and market demand.
+      {/* 2. Global Franchise Expansion Models (Ultra-Luxury Obsidian & Metallic Gold) */}
+      <section
+        id="global-expansion"
+        className="relative overflow-hidden rounded-3xl border border-amber-500/25 bg-[#060911] p-6 text-slate-100 shadow-2xl sm:p-10 lg:p-12 scroll-mt-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.35) 0%, transparent 70%)' }}
+        />
+
+        <div className="relative z-10 max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-amber-300">
+            <Globe className="h-3.5 w-3.5 text-amber-400" />
+            <span>UAE / GCC · USA · UK · Canada · Europe · Australia</span>
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            Global Franchise Expansion Models
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+            Structured territory partnerships built for international investors, B2B consultancies, and regional operators seeking centralized fulfillment from TRUEDEAL GLOBAL OPC PVT LTD.
+          </p>
         </div>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-white/10">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-1">
-              <Calculator className="w-4 h-4" />
-              <span>{language === 'hi' ? 'उदाहरणात्मक गणना उपकरण' : 'Illustrative Commission Calculator'}</span>
+
+        <div className="relative z-10 mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {[
+            {
+              title: 'GCC & Middle East (Dubai / UAE Hub)',
+              region: 'UAE, Saudi Arabia, Qatar, Oman, Kuwait & Bahrain',
+              tierPreset: 'GCC & Middle East Hub (Dubai / UAE)',
+              summary:
+                'High-margin B2B cybersecurity consulting, executive overseas recruitment, visa & corporate setup services.',
+              highlights: [
+                'Enterprise VAPT & Cloud Security Advisory',
+                'Executive Overseas Recruitment Desk',
+                'Corporate Setup, Visa & Licensing Support'
+              ],
+              settlement: 'AED / USD SWIFT Wire & Corporate Invoice'
+            },
+            {
+              title: 'North America & UK (USA, Canada, London)',
+              region: 'United States, Canada, United Kingdom & Western Europe',
+              tierPreset: 'North America & UK Partner Desk',
+              summary:
+                'White-label IT & SOC subcontracting, 3D branding/digital marketing, and cross-border B2B commerce.',
+              highlights: [
+                'White-Label IT Engineering & SOC Delivery',
+                '3D Branding, AI Voice & Performance Marketing',
+                'Cross-Border B2B Wholesale & D2C Commerce'
+              ],
+              settlement: 'USD / GBP / EUR Card & International Wire'
+            },
+            {
+              title: 'Global Master Franchise (Country / Regional Exclusivity)',
+              region: 'Full Country or Multi-Region Exclusive Rights',
+              tierPreset: 'Global Master Franchise (Country / Regional)',
+              summary:
+                'Full territorial rights across all 15 TrueDeal Global portals with dedicated onboarding and central backend fulfillment.',
+              highlights: [
+                'Exclusive Rights Across All 15 Group Portals',
+                'Sub-Franchise Licensing & Partner Network',
+                'Dedicated Executive Onboarding & Central Delivery'
+              ],
+              settlement: `Indicative Entry: ${formatConvertedPrice(999999, currency, { includeCode: true })}`
+            }
+          ].map((model) => (
+            <div
+              key={model.title}
+              className="group flex flex-col justify-between rounded-2xl border border-amber-500/20 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/60 hover:bg-white/[0.055] hover:shadow-[0_20px_45px_-15px_rgba(245,158,11,0.22)]"
+            >
+              <div>
+                <div className="text-[11px] font-semibold text-amber-300">{model.region}</div>
+                <h3 className="mt-2 text-lg font-bold tracking-tight text-white">{model.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{model.summary}</p>
+                <ul className="mt-5 space-y-2 text-xs text-slate-200">
+                  {model.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 space-y-3 border-t border-white/10 pt-4">
+                <div className="text-[11px] font-mono text-slate-400">{model.settlement}</div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenDiscoveryCall
+                      ? onOpenDiscoveryCall({ territory: model.region, tier: model.tierPreset })
+                      : onSelectPlan('plan_global')
+                  }
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-300 transition-all hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950"
+                >
+                  <Video className="h-3.5 w-3.5" />
+                  <span>Schedule Executive Call</span>
+                </button>
+              </div>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              {language === 'hi' ? 'फ़्रैंचाइज़ी कमीशन अनुमानक' : 'Illustrative Franchise Commission Estimator'}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-              {language === 'hi'
-                ? 'नमूना ग्राहक ऑर्डर मूल्य के आधार पर संभावित कमीशन का अनुमान लगाएं। वास्तविक आय की कोई गारंटी नहीं है।'
-                : 'Model hypothetical commissions on verified client orders across approved IT, digital marketing, travel, visa assistance, and real estate services.'}
+          ))}
+        </div>
+
+        {/* International Payment & Settlement Options Strip */}
+        <div className="relative z-10 mt-8 grid grid-cols-1 gap-3 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Landmark, title: 'SWIFT / International Wire', desc: 'Direct cross-border transfer to corporate bank account' },
+            { icon: FileSpreadsheet, title: 'Corporate Invoice Billing', desc: 'Proforma & tax invoices issued for legal entities' },
+            { icon: CreditCard, title: 'International Cards', desc: 'Major global credit & debit card settlement support' },
+            { icon: ShieldCheck, title: 'Bank of Baroda Corporate A/C', desc: 'Verified domestic NEFT, IMPS, RTGS & Razorpay INR' }
+          ].map((rail) => (
+            <div
+              key={rail.title}
+              className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-3.5"
+            >
+              <rail.icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <div>
+                <div className="text-xs font-bold text-white">{rail.title}</div>
+                <div className="mt-0.5 text-[11px] leading-snug text-slate-400">{rail.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3.5. Interactive 15-Portal Ecosystem & Territory Exclusivity Matrix */}
+      <section className="rounded-3xl border border-[#D4AF37]/25 bg-[#060911] p-6 text-slate-100 shadow-2xl space-y-10 sm:p-8 lg:p-10">
+        {/* 15-Portal Grid */}
+        <div className="space-y-5">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end">
+            <div className="max-w-3xl space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                <Globe className="h-4 w-4" />
+                <span>Unified Portfolio Monetization</span>
+              </div>
+              <h2
+                className="text-2xl font-bold text-white sm:text-3xl"
+                style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+              >
+                One Partnership · All 15 TrueDeal Global Portals
+              </h2>
+              <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Cross-sell enterprise consulting, technology, mobility, lifestyle, and digital services across our 15 specialized portals with centralized corporate execution. Every portal opens in a new browser tab.
+              </p>
+            </div>
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate('ecosystem')}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-white/[0.04] px-4 py-2 text-xs font-bold text-[#F5D076] transition-colors hover:bg-amber-500/15"
+              >
+                <span>Open Full Ecosystem Showcase</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {ECOSYSTEM_PORTALS.map((portal) => (
+              <a
+                key={portal.id}
+                href={portal.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:bg-amber-500/[0.06]"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#D4AF37]">
+                    <span>{portal.indexLabel}</span>
+                    <ExternalLink className="h-3 w-3 opacity-70 transition-opacity group-hover:opacity-100" />
+                  </div>
+                  <div className="text-xs font-bold text-white group-hover:text-[#F5D076]">
+                    {portal.title}
+                  </div>
+                  <div className="line-clamp-2 text-[11px] leading-snug text-slate-400">
+                    {portal.description}
+                  </div>
+                </div>
+                <div className="mt-3 truncate border-t border-white/[0.06] pt-2 font-mono text-[10px] text-slate-400 group-hover:text-amber-300/90">
+                  {portal.domain}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Territory Rights & Tier Comparison Matrix */}
+        <div className="space-y-4 border-t border-white/10 pt-8">
+          <div className="space-y-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+              Institutional Comparison
+            </div>
+            <h3
+              className="text-xl font-bold text-white sm:text-2xl"
+              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+            >
+              Territory Rights &amp; Tier Comparison Matrix
+            </h3>
+            <p className="text-xs text-slate-400">
+              Compare white-label authority, account governance, inbound lead routing, and cross-border SWIFT billing across all four partner tiers.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start md:self-auto">
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 px-3">
-              {language === 'hi' ? 'मुद्रा:' : 'Currency:'} {currency === 'INR' ? '₹ INR' : '$ USD (+10%)'}
-            </span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          {/* Controls */}
-          <div className="lg:col-span-2 space-y-6">
-            <div>
-              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                <span>Monthly Closed Client Deals:</span>
-                <span className="font-mono text-indigo-600 dark:text-indigo-400 text-sm">{calcMonthlyDeals} deals/mo</span>
-              </div>
-              <input
-                type="range"
-                min="1"
-                max="50"
-                value={calcMonthlyDeals}
-                onChange={e => setCalcMonthlyDeals(parseInt(e.target.value) || 1)}
-                className="w-full accent-indigo-600 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-                <span>1 deal (Starter)</span>
-                <span>25 deals (Growth)</span>
-                <span>50 deals (Enterprise)</span>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                <span>Average Deal Size:</span>
-                <span className="font-mono text-indigo-600 dark:text-indigo-400 text-sm">
-                  {currency === 'INR'
-                    ? '₹' + calcAvgDealINR.toLocaleString('en-IN')
-                    : '$' + Math.round((calcAvgDealINR / USD_INR_RATE) * 1.1).toLocaleString('en-US') + ' USD'}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="10000"
-                max="250000"
-                step="5000"
-                value={calcAvgDealINR}
-                onChange={e => setCalcAvgDealINR(parseInt(e.target.value) || 10000)}
-                className="w-full accent-indigo-600 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-                <span>₹10,000 (Small web/graphic deal)</span>
-                <span>₹100,000 (Visa/corporate package)</span>
-                <span>₹250,000 (Enterprise IT / Real Estate)</span>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                <span>Plan Commission Ceiling:</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400 text-sm">{calcCommissionRate}% commission</span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  { label: 'Basic (15%)', val: 15 },
-                  { label: 'Standard (25%)', val: 25 },
-                  { label: 'Platinum (45%)', val: 45 },
-                  { label: 'Global (85%)', val: 85 }
-                ].map(tier => (
-                  <button
-                    key={tier.val}
-                    type="button"
-                    onClick={() => setCalcCommissionRate(tier.val)}
-                    className={`py-2 px-2 text-xs font-bold rounded-lg border transition-all ${
-                      calcCommissionRate === tier.val
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300'
-                    }`}
-                  >
-                    {tier.label}
-                  </button>
+          <div className="overflow-x-auto rounded-2xl border border-[#D4AF37]/25 bg-white/[0.02]">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-[#D4AF37]/25 bg-[#0d1424] text-[11px] font-bold uppercase tracking-wider text-[#F5D076]">
+                  <th className="px-4 py-3.5">Capability / Governance</th>
+                  <th className="px-4 py-3.5">Entry / Digital<span className="block font-mono text-[10px] font-normal text-slate-400">₹2,500 – ₹4,999</span></th>
+                  <th className="px-4 py-3.5">Regional / City<span className="block font-mono text-[10px] font-normal text-slate-400">₹14,999 – ₹49,999</span></th>
+                  <th className="px-4 py-3.5">National Master<span className="block font-mono text-[10px] font-normal text-slate-400">₹99,999 – ₹4,99,999</span></th>
+                  <th className="px-4 py-3.5 text-white">Global Plan<span className="block font-mono text-[10px] font-normal text-amber-300">{formatConvertedPrice(999999, currency)}</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06] text-xs text-slate-300">
+                {TERRITORY_MATRIX_ROWS.map((row) => (
+                  <tr key={row.feature} className="transition-colors hover:bg-white/[0.02]">
+                    <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">{row.feature}</td>
+                    <td className="px-4 py-3">{row.entry}</td>
+                    <td className="px-4 py-3">{row.regional}</td>
+                    <td className="px-4 py-3">{row.national}</td>
+                    <td className="px-4 py-3 font-semibold text-[#F5D076]">{row.global}</td>
+                  </tr>
                 ))}
-              </div>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Compliance-Safe Illustrative Partner Commission Simulator */}
+      <div
+        id="calculator"
+        className="rounded-3xl border border-[#D4AF37]/30 bg-[#060911] p-5 text-slate-100 shadow-2xl space-y-8 sm:p-8 lg:p-10 scroll-mt-24"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-center">
+          <div>
+            <div className="mb-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+              <Calculator className="h-4 w-4" />
+              <span>Unit Economics Simulator</span>
             </div>
+            <h2
+              className="text-2xl font-bold text-white sm:text-3xl"
+              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+            >
+              Illustrative Partner Commission Simulator
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs text-slate-300 sm:text-sm">
+              Adjust monthly deals closed across Cybersecurity, Overseas Recruitment, Visa Consulting, and E-Commerce to model illustrative partner margin.
+            </p>
           </div>
 
-          {/* Result Card */}
-          <div className="p-6 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-xl space-y-5 text-center">
-            <span className="text-[11px] font-bold text-amber-400 uppercase tracking-widest block">
-              Estimated Take-Home Commission
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <div className="rounded-xl border border-[#D4AF37]/30 bg-white/[0.04] px-3.5 py-2 text-xs font-bold text-amber-300 font-mono">
+              {CURRENCY_META[currency].label}
+            </div>
+            {onOpenProspectus && (
+              <button
+                type="button"
+                onClick={onOpenProspectus}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-amber-400 whitespace-nowrap"
+              >
+                <FileSpreadsheet className="h-3.5 w-3.5" />
+                <span>2026 Prospectus</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Territory Selector */}
+        <div className="space-y-2.5">
+          <div className="text-xs font-semibold text-slate-300">Select Territory Type</div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {(
+              [
+                { id: 'gcc', label: 'GCC / Middle East Hub' },
+                { id: 'na_uk', label: 'North America / UK Desk' },
+                { id: 'india', label: 'India / South Asia Hub' },
+                { id: 'global_master', label: 'Global Master Territory' }
+              ] as { id: EstimatorTerritory; label: string }[]
+            ).map((opt) => {
+              const active = estimatorTerritory === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setEstimatorTerritory(opt.id)}
+                  className={`cursor-pointer rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition-all ${
+                    active
+                      ? 'border-amber-400 bg-amber-500 text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.28)]'
+                      : 'border-white/15 bg-white/[0.03] text-slate-300 hover:border-amber-500/40 hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3">
+          {/* 4 Vertical Volume Sliders */}
+          <div className="space-y-5 lg:col-span-2">
+            {[
+              {
+                label: 'Cybersecurity Clients (VAPT / SOC Advisory)',
+                value: cyberClients,
+                setter: setCyberClients,
+                max: 15,
+                amount: unitEconomicsINR.cyber
+              },
+              {
+                label: 'Overseas Jobs Placements (Executive Recruitment)',
+                value: jobsClients,
+                setter: setJobsClients,
+                max: 25,
+                amount: unitEconomicsINR.jobs
+              },
+              {
+                label: 'Visa & Immigration Files (Work / Business Permits)',
+                value: visaClients,
+                setter: setVisaClients,
+                max: 40,
+                amount: unitEconomicsINR.visa
+              },
+              {
+                label: 'E-Commerce Orders & Storefront Accounts',
+                value: ecomClients,
+                setter: setEcomClients,
+                max: 30,
+                amount: unitEconomicsINR.ecom
+              }
+            ].map((slider) => (
+              <div key={slider.label}>
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-slate-200">{slider.label}</span>
+                  <div className="flex items-center gap-3 font-mono tabular-nums">
+                    <span className="text-amber-300">{slider.value}/mo</span>
+                    <span className="text-slate-400">
+                      {formatConvertedPrice(slider.amount, currency)}
+                    </span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={slider.max}
+                  value={slider.value}
+                  onChange={(e) => slider.setter(parseInt(e.target.value, 10) || 0)}
+                  className="w-full cursor-pointer accent-amber-500"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Projection Summary Card */}
+          <div className="space-y-5 rounded-2xl border border-amber-500/30 bg-white/[0.04] p-6 text-center backdrop-blur-xl">
+            <span className="block text-[11px] font-bold uppercase tracking-widest text-amber-400">
+              Illustrative Projection
             </span>
 
             <div>
-              <span className="text-[11px] text-slate-400 block mb-1">Monthly Projected Earnings</span>
-              <span className="text-3xl sm:text-4xl font-black font-mono text-emerald-400 block">
-                {currency === 'INR'
-                  ? '₹' + monthlyEarningsINR.toLocaleString('en-IN')
-                  : '$' + monthlyEarningsUSD.toLocaleString('en-US')}
+              <span className="mb-1 block text-[11px] text-slate-400">
+                Estimated Monthly Partner Margin
+              </span>
+              <span className="block font-mono text-3xl font-black tabular-nums text-white sm:text-4xl">
+                {formatConvertedPrice(monthlyEarningsINR, currency)}
               </span>
             </div>
 
-            <div className="pt-3 border-t border-slate-800">
-              <span className="text-[11px] text-slate-400 block mb-1">Annualized Potential</span>
-              <span className="text-xl sm:text-2xl font-bold font-mono text-white block">
-                {currency === 'INR'
-                  ? '₹' + yearlyEarningsINR.toLocaleString('en-IN')
-                  : '$' + yearlyEarningsUSD.toLocaleString('en-US')}
+            <div className="border-t border-white/10 pt-3">
+              <span className="mb-1 block text-[11px] text-slate-400">
+                Annualized Illustrative Run Rate
+              </span>
+              <span className="block font-mono text-xl font-bold tabular-nums text-amber-300 sm:text-2xl">
+                {formatConvertedPrice(yearlyEarningsINR, currency)}
               </span>
             </div>
 
-            <p className="text-[10px] text-slate-400 leading-tight">
-              Illustrative calculation only — not a guarantee of earnings. Commissions apply strictly to realized, paid client orders under a signed Franchise Agreement.
-            </p>
+            <div className="space-y-2 pt-1">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenDiscoveryCall
+                    ? onOpenDiscoveryCall({ territory: activeTerritoryModel.label })
+                    : onSelectPlan('plan_global')
+                }
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition-all hover:bg-amber-400"
+              >
+                <CalendarClock className="h-3.5 w-3.5" />
+                <span>Review Economics on Call</span>
+              </button>
+              {currency !== 'INR' && (
+                <p className="text-[10px] text-slate-400">{INDICATIVE_FX_NOTICE}</p>
+              )}
+            </div>
+          </div>
+        </div>
 
+        {/* Mandatory Compliance Disclaimer Directly Below Calculator */}
+        <div className="flex flex-col gap-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-4 text-xs leading-relaxed text-amber-100/90 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Figures shown are illustrative unit-economics projections based on active service margins and do not constitute guaranteed earnings. Actual results vary by territory, execution, and market demand.
+          </p>
+          {onNavigate && (
             <button
               type="button"
-              onClick={() => onSelectPlan('plan_standard')}
-              className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5"
+              onClick={() => onNavigate('earnings-disclosure')}
+              className="shrink-0 cursor-pointer whitespace-nowrap font-semibold text-amber-300 underline hover:text-amber-200"
             >
-              <span>Get Started Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Earnings &amp; Risk Disclosure
             </button>
-          </div>
+          )}
         </div>
       </div>
 
@@ -695,32 +1013,44 @@ export function FranchisePlansView({
           </div>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 w-full lg:w-auto shrink-0">
-            {/* WhatsApp Button */}
+            {/* Primary WhatsApp Business Button */}
             <a
               href="https://wa.me/918091667890?text=Hello%20TrueDeal%20Global%20Team,%20I%20am%20interested%20in%20a%20franchise%20partnership.%20Please%20guide%20me."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition-all hover:scale-105"
+              className="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4 text-white" />
-              <span>WhatsApp: +91-8091667890</span>
+              <span>WhatsApp Business</span>
             </a>
+
+            {/* Equally Prominent Secondary CTA: Schedule Global Executive Call */}
+            {onOpenDiscoveryCall && (
+              <button
+                type="button"
+                onClick={() => onOpenDiscoveryCall()}
+                className="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
+              >
+                <CalendarClock className="w-4 h-4" />
+                <span>Schedule 1-on-1 Executive Discovery Call</span>
+              </button>
+            )}
 
             {/* Phone Button */}
             <a
-              href="tel:+919317194033"
-              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all hover:bg-white/25"
+              href="tel:+918091867890"
+              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all"
             >
               <Phone className="w-4 h-4 text-amber-400" />
-              <span>Call: +91-9317194033</span>
+              <span>+91-8091867890</span>
             </a>
 
             {/* Email Button */}
             <a
               href="mailto:info@truedealglobal.com"
-              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 text-white font-bold text-xs flex items-center gap-2 transition-all"
+              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all"
             >
-              <Mail className="w-4 h-4 text-white" />
+              <Mail className="w-4 h-4 text-amber-300" />
               <span>info@truedealglobal.com</span>
             </a>
           </div>

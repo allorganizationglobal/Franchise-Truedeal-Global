@@ -18,6 +18,7 @@ import {
   X
 } from 'lucide-react';
 import { FranchiseApplication, DocumentUpload, PaymentRecord, UserRole } from '../../types/franchise';
+import { convertINRToCurrency, getCurrencySymbol } from '../../utils/currency';
 import { FRANCHISE_PLANS, getPlanById, FranchiseStorageService } from '../../services/storage';
 import { NotificationService } from '../../services/notificationService';
 import { BiometricPromptModal } from '../common/BiometricPromptModal';
@@ -87,8 +88,8 @@ export function ApplicantStatusTracker({
 
   const plan = getPlanById(currentApp.planId) || FRANCHISE_PLANS.find(p => p.id === currentApp.planId) || FRANCHISE_PLANS[0];
   const appCurrency = currentApp.currency || 'INR';
-  const depositAmount = appCurrency === 'USD' ? plan.priceUSD : plan.priceINR;
-  const currencySymbol = appCurrency === 'USD' ? '$' : '₹';
+  const depositAmount = convertINRToCurrency(plan.priceINR, appCurrency);
+  const currencySymbol = getCurrencySymbol(appCurrency);
 
   // Milestone Stages
   const stages = [

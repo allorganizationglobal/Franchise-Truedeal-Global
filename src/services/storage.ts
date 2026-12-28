@@ -26,6 +26,8 @@ import {
   syncReferralRecordToFirestore
 } from './firebase';
 
+import { formatConvertedPrice } from '../utils/currency';
+
 // Live Foreign Exchange & Surcharge Configuration
 export const USD_INR_RATE = 87.5; // Base market exchange rate (1 USD = 87.5 INR)
 export const USD_SURCHARGE_PCT = 10; // Mandatory +10% international onboarding & cross-border license markup
@@ -35,11 +37,7 @@ export function calculateUSDPrice(inrAmount: number): number {
 }
 
 export function formatPrice(inrAmount: number, currency: Currency = 'INR'): string {
-  if (currency === 'INR') {
-    return '₹' + inrAmount.toLocaleString('en-IN');
-  }
-  const usd = calculateUSDPrice(inrAmount);
-  return '$' + usd.toLocaleString('en-US');
+  return formatConvertedPrice(inrAmount, currency);
 }
 
 // Official TRUEDEAL GLOBAL OPC PVT LTD Franchise Plans Catalog (Razorpay-Compliant Business Verticals)

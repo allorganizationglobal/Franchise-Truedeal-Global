@@ -138,6 +138,30 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     robots: INDEX_ROBOTS,
     ogType: 'website'
   },
+  'earnings-disclosure': {
+    title: 'Earnings & Risk Disclosure | TRUEDEAL GLOBAL OPC PVT LTD',
+    description:
+      'Important earnings disclaimer, unit-economics projection disclosures, territorial risk factors, and independent due-diligence guidance for international TRUEDEAL GLOBAL franchise partners.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/earnings-disclosure`,
+    robots: INDEX_ROBOTS,
+    ogType: 'article'
+  },
+  'kyc-aml': {
+    title: 'KYC/AML Partner Compliance | TRUEDEAL GLOBAL OPC PVT LTD',
+    description:
+      'Mandatory KYC, Anti-Money Laundering (AML), and cross-border SWIFT remittance compliance standards for international TRUEDEAL GLOBAL franchise partners.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/kyc-aml`,
+    robots: INDEX_ROBOTS,
+    ogType: 'article'
+  },
+  carrom: {
+    title: 'TrueDeal Royal Carrom Pro | Carrom Pool & Championship Carrom',
+    description:
+      'Play TrueDeal Royal Carrom Pro at games.truedealglobal.com — luxury 2D HTML5 Carrom Pool & Classic Championship Carrom with realistic rigid-body physics, Queen Cover rules, smart AI, and synthesized wood acoustics.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/carrom`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website'
+  },
   api: {
     title: 'Partner Integration & API Specifications | TRUEDEAL GLOBAL',
     description:

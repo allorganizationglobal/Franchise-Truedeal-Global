@@ -12,14 +12,31 @@ import {
 } from 'lucide-react';
 import { FranchiseStorageService } from '../../services/storage';
 import { calculateFeeBreakdownINR, getPlanTransparencyDefaults } from '../../config/complianceConfig';
+import { Currency } from '../../types/franchise';
+import {
+  CURRENCY_LIST,
+  CURRENCY_META,
+  INDICATIVE_FX_NOTICE,
+  formatConvertedPrice
+} from '../../utils/currency';
 
 interface PricingTransparencyPageProps {
+  currency?: Currency;
+  onToggleCurrency?: (c: Currency) => void;
+  onOpenDiscoveryCall?: (preset?: { territory?: string; tier?: string }) => void;
   onSelectPlan: (planId: string) => void;
   onQuickPayRazorpay?: (planId: string) => void;
   onNavigate: (tab: string) => void;
 }
 
-export function PricingTransparencyPage({ onSelectPlan, onQuickPayRazorpay, onNavigate }: PricingTransparencyPageProps) {
+export function PricingTransparencyPage({
+  currency = 'INR',
+  onToggleCurrency,
+  onOpenDiscoveryCall,
+  onSelectPlan,
+  onQuickPayRazorpay,
+  onNavigate
+}: PricingTransparencyPageProps) {
   const config = FranchiseStorageService.getComplianceConfig();
   const plans = FranchiseStorageService.getPlans();
   const [rzpStatus, setRzpStatus] = useState<{ configured: boolean; mode: 'test' | 'live' } | null>(null);
@@ -55,10 +72,39 @@ export function PricingTransparencyPage({ onSelectPlan, onQuickPayRazorpay, onNa
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-4xl leading-relaxed">
           Complete, transparent fee schedule published by <strong className="text-slate-900 dark:text-slate-200">{config.legalName}</strong>.
-          All amounts below are listed in Indian Rupees (INR). Submitting an online franchise application does not
-          automatically approve a franchise or guarantee business earnings; every onboarding requires manual compliance
-          verification and execution of a written Franchise Agreement.
+          All amounts below are anchored in Indian Rupees (INR) with indicative conversions for international investors. International onboarding supports SWIFT/International Bank Wire, Corporate Invoice Billing, and International Credit/Debit Cards.
         </p>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          {onToggleCurrency && (
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-amber-500/25 bg-[#060911] p-1">
+              {CURRENCY_LIST.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onToggleCurrency(code)}
+                  className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                    currency === code ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-amber-200'
+                  }`}
+                >
+                  {CURRENCY_META[code].label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-slate-500 dark:text-slate-400">{INDICATIVE_FX_NOTICE}</span>
+            {onOpenDiscoveryCall && (
+              <button
+                type="button"
+                onClick={() => onOpenDiscoveryCall()}
+                className="cursor-pointer rounded-lg bg-[#060911] border border-amber-500/40 px-3 py-1.5 font-bold text-amber-300 hover:bg-[#0D1322]"
+              >
+                Schedule Global Executive Call
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Fee Structure & Tax Disclosure Banner */}
@@ -138,11 +184,16 @@ export function PricingTransparencyPage({ onSelectPlan, onQuickPayRazorpay, onNa
                       ₹{defaults.applicationFeeINR.toLocaleString('en-IN')}
                     </td>
                     <td className="py-4 px-4 font-mono font-bold text-slate-900 dark:text-white">
-                      ₹{plan.priceINR.toLocaleString('en-IN')}
+                      <div>{formatConvertedPrice(plan.priceINR, currency)}</div>
+                      {currency !== 'INR' && (
+                        <div className="text-[11px] font-normal text-slate-500">
+                          ₹{plan.priceINR.toLocaleString('en-IN')} INR
+                        </div>
+                      )}
                     </td>
                     <td className="py-4 px-4">
                       <div className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
-                        ₹{breakdown.totalPayableINR.toLocaleString('en-IN')}
+                        {formatConvertedPrice(breakdown.totalPayableINR, currency)}
                       </div>
                       <div className="text-[11px] text-slate-500">{breakdown.gstLabel}</div>
                     </td>

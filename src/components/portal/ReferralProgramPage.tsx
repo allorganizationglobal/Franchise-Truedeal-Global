@@ -29,11 +29,22 @@ import {
   buildWhatsAppReferralShareUrl,
   normalizeReferralCodeClient
 } from '../../utils/referralTracking';
-import { ReferralPartner, ReferralAttributionRecord, ReferralPayoutStatus } from '../../types/franchise';
+import {
+  CURRENCY_META,
+  INDICATIVE_FX_NOTICE,
+  formatConvertedPrice
+} from '../../utils/currency';
+import {
+  Currency,
+  ReferralPartner,
+  ReferralAttributionRecord,
+  ReferralPayoutStatus
+} from '../../types/franchise';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 
 interface ReferralProgramPageProps {
   currentUser?: FirebaseUser | null;
+  currency?: Currency;
   onNavigate?: (tab: string) => void;
 }
 
@@ -90,7 +101,7 @@ function maskNameLocal(name: string): string {
   return `${parts[0]} ${parts[parts.length - 1][0]}.`;
 }
 
-export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgramPageProps) {
+export function ReferralProgramPage({ currentUser, currency = 'INR', onNavigate }: ReferralProgramPageProps) {
   const plans = useMemo(() => FranchiseStorageService.getPlans(), []);
 
   // Section refs for smooth scroll jumps
@@ -391,9 +402,12 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
               Invite entrepreneurs, business owners, and franchise partners to join TRUEDEAL GLOBAL across all 8
               official franchise tiers. Earn{' '}
               <span className="font-bold text-white tabular-nums">
-                ₹{minCommissionINR.toLocaleString('en-IN')} to ₹{maxCommissionINR.toLocaleString('en-IN')}
+                {formatConvertedPrice(minCommissionINR, currency)} to {formatConvertedPrice(maxCommissionINR, currency)}
               </span>{' '}
               per verified Razorpay registration — credited directly to your UPI or Bank Account within 48–72 hours.
+              {currency !== 'INR' && (
+                <span className="block text-xs text-amber-300/90 mt-1">{INDICATIVE_FX_NOTICE}</span>
+              )}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -496,9 +510,9 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                 <thead>
                   <tr className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                     <th className="py-3.5 px-4 sm:px-6">Franchise Plan</th>
-                    <th className="py-3.5 px-4 text-right">Franchise Fee (INR)</th>
+                    <th className="py-3.5 px-4 text-right">Franchise Fee ({CURRENCY_META[currency].shortLabel})</th>
                     <th className="py-3.5 px-4 text-center">Commission Rate</th>
-                    <th className="py-3.5 px-4 text-right">Earnings Per Referral</th>
+                    <th className="py-3.5 px-4 text-right">Earnings Per Referral ({CURRENCY_META[currency].shortLabel})</th>
                     <th className="py-3.5 px-4 sm:px-6 text-right">Estimate Income</th>
                   </tr>
                 </thead>
@@ -533,13 +547,13 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                           </div>
                         </td>
                         <td className="py-3.5 px-4 text-right font-mono font-semibold tabular-nums text-slate-800 dark:text-slate-200 whitespace-nowrap">
-                          ₹{plan.priceINR.toLocaleString('en-IN')}
+                          {formatConvertedPrice(plan.priceINR, currency)}
                         </td>
                         <td className="py-3.5 px-4 text-center font-mono font-bold text-indigo-600 dark:text-indigo-400">
                           {REFERRAL_COMMISSION_PERCENT}%
                         </td>
                         <td className="py-3.5 px-4 text-right font-mono font-black tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap text-sm sm:text-base">
-                          ₹{payoutINR.toLocaleString('en-IN')}
+                          {formatConvertedPrice(payoutINR, currency)}
                         </td>
                         <td className="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
                           <button
@@ -599,8 +613,8 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                 >
                   {plans.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.title} — Fee ₹{p.priceINR.toLocaleString('en-IN')} (₹
-                      {calculateReferralCommissionINR(p.priceINR).toLocaleString('en-IN')} / referral)
+                      {p.title} — Fee {formatConvertedPrice(p.priceINR, currency)} (
+                      {formatConvertedPrice(calculateReferralCommissionINR(p.priceINR), currency)} / referral)
                     </option>
                   ))}
                 </select>
@@ -659,7 +673,7 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                   </span>
                 </div>
                 <span className="text-lg font-black font-mono tabular-nums text-slate-900 dark:text-white">
-                  ₹{calcPerReferralINR.toLocaleString('en-IN')}
+                  {formatConvertedPrice(calcPerReferralINR, currency)}
                 </span>
               </div>
 
@@ -670,7 +684,7 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                     <span>Monthly Income</span>
                   </div>
                   <div className="text-2xl font-black font-mono tabular-nums text-indigo-950 dark:text-white mt-1.5">
-                    ₹{calcMonthlyINR.toLocaleString('en-IN')}
+                    {formatConvertedPrice(calcMonthlyINR, currency)}
                   </div>
                   <div className="text-[11px] text-indigo-700/80 dark:text-indigo-300/80 mt-0.5">
                     {monthlyReferrals} verified signup{monthlyReferrals > 1 ? 's' : ''} / mo
@@ -683,7 +697,7 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
                     <span>Annual Income</span>
                   </div>
                   <div className="text-2xl font-black font-mono tabular-nums text-emerald-950 dark:text-white mt-1.5">
-                    ₹{calcAnnualINR.toLocaleString('en-IN')}
+                    {formatConvertedPrice(calcAnnualINR, currency)}
                   </div>
                   <div className="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">
                     {monthlyReferrals * 12} verified signups / yr
@@ -692,8 +706,8 @@ export function ReferralProgramPage({ currentUser, onNavigate }: ReferralProgram
               </div>
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                Illustrative projection based on 10% commission on base franchise package fee. Actual payouts depend on
-                server-verified Razorpay payment capture of non-refunded, eligible third-party registrations.
+                {INDICATIVE_FX_NOTICE} Actual payouts depend on server-verified Razorpay payment capture of
+                non-refunded, eligible third-party registrations.
               </p>
             </div>
           </div>

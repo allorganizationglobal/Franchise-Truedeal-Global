@@ -16,6 +16,7 @@ import { ApplicantStatusTracker } from './components/portal/ApplicantStatusTrack
 import { PaymentResultView } from './components/portal/PaymentResultView';
 import { ReferralProgramPage } from './components/portal/ReferralProgramPage';
 import { EcosystemPage } from './components/portal/EcosystemPage';
+import { RoyalCarromGame } from './games/carrom/RoyalCarromGame';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AnalyticsView } from './components/admin/AnalyticsView';
 import { ApiDocsView } from './components/docs/ApiDocsView';
@@ -29,13 +30,18 @@ import {
   CancellationPolicyPage,
   FranchiseTermsPage,
   GrievanceRedressalPage,
-  DeliveryPolicyPage
+  DeliveryPolicyPage,
+  EarningsDisclosurePage,
+  KycAmlPolicyPage
 } from './components/legal/LegalPages';
 import { SyncStatusMonitorModal } from './components/common/SyncStatusMonitorModal';
 import { EmailPreviewModal } from './components/common/EmailPreviewModal';
 import { NotificationsDrawer } from './components/common/NotificationsDrawer';
 import { PaymentModal } from './components/common/PaymentModal';
 import { WhatsAppSupportWidget } from './components/common/WhatsAppSupportWidget';
+import { GlobalDiscoveryCallModal, DiscoveryCallPreset } from './components/common/GlobalDiscoveryCallModal';
+import { GlobalProspectusModal } from './components/common/GlobalProspectusModal';
+import { CookieConsentBanner } from './components/common/CookieConsentBanner';
 import { FranchiseStorageService, getPlanById } from './services/storage';
 import { NotificationService } from './services/notificationService';
 import { updateDocumentSeo } from './utils/seo';
@@ -74,6 +80,14 @@ const PATH_TO_TAB: Record<string, string> = {
   '/delivery': 'delivery',
   '/delivery-policy': 'delivery',
   '/shipping-policy': 'delivery',
+  '/earnings-disclosure': 'earnings-disclosure',
+  '/risk-disclosure': 'earnings-disclosure',
+  '/kyc-aml': 'kyc-aml',
+  '/kyc': 'kyc-aml',
+  '/carrom': 'carrom',
+  '/royal-carrom': 'carrom',
+  '/games': 'carrom',
+  '/play': 'carrom',
   '/admin': 'admin',
   '/analytics': 'analytics',
   '/api-docs': 'api',
@@ -88,6 +102,7 @@ const TAB_TO_PATH: Record<string, string> = {
   tracker: '/tracker',
   referral: '/referral',
   ecosystem: '/ecosystem',
+  carrom: '/carrom',
   about: '/about',
   contact: '/contact',
   terms: '/terms',
@@ -97,6 +112,8 @@ const TAB_TO_PATH: Record<string, string> = {
   'franchise-terms': '/franchise-terms',
   grievance: '/grievance-redressal',
   delivery: '/delivery-policy',
+  'earnings-disclosure': '/earnings-disclosure',
+  'kyc-aml': '/kyc-aml',
   admin: '/admin',
   analytics: '/analytics',
   api: '/api-docs',
@@ -104,6 +121,11 @@ const TAB_TO_PATH: Record<string, string> = {
 };
 
 const VALID_TABS = new Set(Object.keys(TAB_TO_PATH));
+
+function isGamesSubdomain(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hostname.toLowerCase().includes('games.truedealglobal.com');
+}
 
 function getTabFromLocation(): string {
   if (typeof window === 'undefined') return 'plans';
@@ -117,6 +139,10 @@ function getTabFromLocation(): string {
   if (hash) {
     if (VALID_TABS.has(hash)) return hash;
     if (PATH_TO_TAB[`/${hash}`]) return PATH_TO_TAB[`/${hash}`];
+  }
+
+  if (isGamesSubdomain()) {
+    return 'carrom';
   }
 
   return 'plans';
@@ -148,6 +174,15 @@ export default function App() {
   const [isNotifDrawerOpen, setIsNotifDrawerOpen] = useState(false);
   const [quickPayApp, setQuickPayApp] = useState<FranchiseApplication | null>(null);
   const [authErrorBanner, setAuthErrorBanner] = useState<string | null>(null);
+  const [discoveryModalOpen, setDiscoveryModalOpen] = useState(false);
+  const [discoveryPreset, setDiscoveryPreset] = useState<DiscoveryCallPreset | null>(null);
+  const [prospectusOpen, setProspectusOpen] = useState(false);
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
+
+  const handleOpenDiscoveryCall = (preset?: DiscoveryCallPreset) => {
+    setDiscoveryPreset(preset || null);
+    setDiscoveryModalOpen(true);
+  };
 
   // Live collections
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
@@ -419,6 +454,15 @@ export default function App() {
 
   const unreadNotifsCount = notifications.filter((n) => !n.read).length;
 
+  // Full-screen luxury VIP arena for TrueDeal Royal Carrom Pro (/carrom or games.truedealglobal.com)
+  if (currentTab === 'carrom') {
+    return (
+      <RoyalCarromGame
+        onBackToPortal={isGamesSubdomain() ? undefined : () => handleNavigate('plans')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Offline Banner when in offline mode */}
@@ -483,6 +527,8 @@ export default function App() {
             onToggleCurrency={setCurrency}
             onNavigate={handleNavigate}
             onQuickPayRazorpay={handleQuickPayRazorpay}
+            onOpenDiscoveryCall={handleOpenDiscoveryCall}
+            onOpenProspectus={() => setProspectusOpen(true)}
             onSelectPlan={(planId) => {
               setWizardPlanId(planId);
               handleNavigate('apply');
@@ -492,8 +538,11 @@ export default function App() {
 
         {currentTab === 'pricing' && (
           <PricingTransparencyPage
+            currency={currency}
+            onToggleCurrency={setCurrency}
             onNavigate={handleNavigate}
             onQuickPayRazorpay={handleQuickPayRazorpay}
+            onOpenDiscoveryCall={handleOpenDiscoveryCall}
             onSelectPlan={(planId) => {
               setWizardPlanId(planId);
               handleNavigate('apply');
@@ -548,7 +597,7 @@ export default function App() {
         )}
 
         {currentTab === 'referral' && (
-          <ReferralProgramPage currentUser={currentUser} onNavigate={handleNavigate} />
+          <ReferralProgramPage currentUser={currentUser} currency={currency} onNavigate={handleNavigate} />
         )}
 
         {currentTab === 'ecosystem' && <EcosystemPage onNavigate={handleNavigate} />}
@@ -562,6 +611,8 @@ export default function App() {
         {currentTab === 'franchise-terms' && <FranchiseTermsPage onNavigate={handleNavigate} />}
         {currentTab === 'grievance' && <GrievanceRedressalPage onNavigate={handleNavigate} />}
         {currentTab === 'delivery' && <DeliveryPolicyPage onNavigate={handleNavigate} />}
+        {currentTab === 'earnings-disclosure' && <EarningsDisclosurePage onNavigate={handleNavigate} />}
+        {currentTab === 'kyc-aml' && <KycAmlPolicyPage onNavigate={handleNavigate} />}
 
         {currentTab === 'admin' && (
           <AdminDashboard
@@ -591,6 +642,8 @@ export default function App() {
         onSelectTab={handleNavigate}
         onOpenEmailModal={() => setIsEmailModalOpen(true)}
         onOpenSyncModal={() => setIsSyncModalOpen(true)}
+        onOpenDiscoveryCall={handleOpenDiscoveryCall}
+        onOpenCookiePreferences={() => setCookiePrefsOpen(true)}
         emailsCount={emails.length}
         syncQueueCount={syncQueue.length}
         flushTop={currentTab === 'ecosystem'}
@@ -653,6 +706,29 @@ export default function App() {
           }}
         />
       )}
+
+      {/* Global Executive Discovery Call Booking Modal */}
+      <GlobalDiscoveryCallModal
+        isOpen={discoveryModalOpen}
+        onClose={() => setDiscoveryModalOpen(false)}
+        currency={currency}
+        preset={discoveryPreset}
+      />
+
+      {/* 2026 Printable / Downloadable Global Franchise Prospectus */}
+      <GlobalProspectusModal
+        isOpen={prospectusOpen}
+        onClose={() => setProspectusOpen(false)}
+        currency={currency}
+        onOpenDiscoveryCall={handleOpenDiscoveryCall}
+      />
+
+      {/* GDPR / UK GDPR Cookie Consent Banner */}
+      <CookieConsentBanner
+        onNavigate={handleNavigate}
+        forceOpen={cookiePrefsOpen}
+        onDismissForce={() => setCookiePrefsOpen(false)}
+      />
 
       {/* Instant WhatsApp & Helpline Floating Connector */}
       <WhatsAppSupportWidget />

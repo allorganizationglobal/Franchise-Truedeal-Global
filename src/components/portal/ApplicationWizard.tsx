@@ -31,6 +31,7 @@ import {
   BiometricEnrollmentData,
   Currency
 } from '../../types/franchise';
+import { CURRENCY_LIST, CURRENCY_META, INDICATIVE_FX_NOTICE, formatConvertedPrice } from '../../utils/currency';
 import { evaluateFranchiseApplication, FranchiseStorageService, USD_INR_RATE, USD_SURCHARGE_PCT } from '../../services/storage';
 import { calculateFeeBreakdownINR, getPlanTransparencyDefaults } from '../../config/complianceConfig';
 import { encryptFilePayload, validateUploadFile } from '../../utils/crypto';
@@ -564,47 +565,36 @@ export function ApplicationWizard({
                   </p>
                 </div>
 
-                {/* Inline Currency Switcher */}
-                <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCurrentCurrency('INR');
-                      onToggleCurrency?.('INR');
-                    }}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
-                      currentCurrency === 'INR'
-                        ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    <span>🇮🇳 INR (₹)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCurrentCurrency('USD');
-                      onToggleCurrency?.('USD');
-                    }}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
-                      currentCurrency === 'USD'
-                        ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    <span>🌐 USD ($)</span>
-                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 px-1 rounded font-normal">
-                      +10%
-                    </span>
-                  </button>
+                {/* Inline 5-Currency Switcher */}
+                <div className="flex flex-wrap items-center bg-[#060911] p-1 rounded-xl border border-amber-500/25 text-xs shrink-0 gap-1">
+                  {CURRENCY_LIST.map((code) => {
+                    const meta = CURRENCY_META[code];
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          setCurrentCurrency(code);
+                          onToggleCurrency?.(code);
+                        }}
+                        className={`px-2.5 py-1.5 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          currentCurrency === code
+                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                            : 'text-slate-300 hover:text-amber-200'
+                        }`}
+                      >
+                        {code} {meta.symbol}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {currentCurrency === 'USD' && (
-                <div className="p-3 bg-indigo-50/80 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
+              {currentCurrency !== 'INR' && (
+                <div className="p-3 bg-amber-50/80 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                   <span>
-                    USD pricing applies 1 USD ≈ ₹{USD_INR_RATE.toFixed(2)} with standard +{USD_SURCHARGE_PCT}% international cross-border processing rate.
+                    {INDICATIVE_FX_NOTICE} Base fee denominated in INR.
                   </span>
                 </div>
               )}
@@ -613,9 +603,9 @@ export function ApplicationWizard({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {plans.map((plan) => {
                   const isSelected = selectedPlanId === plan.id;
-                  const priceFormatted = currentCurrency === 'INR'
-                    ? '₹' + plan.priceINR.toLocaleString('en-IN')
-                    : '$' + plan.priceUSD.toLocaleString('en-US') + ' USD';
+                  const priceFormatted = formatConvertedPrice(plan.priceINR, currentCurrency, {
+                    includeCode: currentCurrency !== 'INR'
+                  });
 
                   return (
                     <button
@@ -943,7 +933,7 @@ export function ApplicationWizard({
                 <div>
                   <span className="text-slate-500 block">Selected Tier Minimums:</span>
                   <span className="font-semibold text-slate-900 dark:text-slate-100">
-                    Joining Fee: {currentCurrency === 'INR' ? '₹' + selectedPlan.priceINR.toLocaleString('en-IN') : '$' + selectedPlan.priceUSD.toLocaleString('en-US') + ' USD'} · Payout Rate: {selectedPlan.commissionRate}
+                    Joining Fee: {formatConvertedPrice(selectedPlan.priceINR, currentCurrency, { includeCode: true })} · Payout Rate: {selectedPlan.commissionRate}
                   </span>
                 </div>
                 <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">

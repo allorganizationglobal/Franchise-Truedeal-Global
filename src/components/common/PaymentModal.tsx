@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { User as FirebaseUser } from 'firebase/auth';
 import { FranchiseApplication, PaymentRecord, Currency, RazorpayPaymentStatus } from '../../types/franchise';
+import { getCurrencySymbol } from '../../utils/currency';
 import { FranchiseStorageService, getPlanById } from '../../services/storage';
 import { calculateFeeBreakdownINR } from '../../config/complianceConfig';
 import { NotificationService } from '../../services/notificationService';
@@ -205,7 +206,7 @@ export function PaymentModal({
 
   if (!isOpen) return null;
 
-  const currencySymbol = currency === 'INR' ? '₹' : '$';
+  const currencySymbol = getCurrencySymbol(currency);
   const totalPayable = currency === 'INR' ? feeBreakdown.totalPayableINR : amount;
 
   const persistLocalRazorpayAttempt = (

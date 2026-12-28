@@ -18,7 +18,7 @@ export interface UserProfile {
   avatarInitials: string;
 }
 
-export type Currency = 'INR' | 'USD';
+export type Currency = 'INR' | 'USD' | 'AED' | 'GBP' | 'EUR';
 
 export type FranchisePlanTier =
   | 'basic'

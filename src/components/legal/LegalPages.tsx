@@ -71,6 +71,8 @@ function LegalPageShell({
           <button type="button" onClick={() => onNavigate('refund')} className="hover:underline cursor-pointer">Refunds</button>
           <button type="button" onClick={() => onNavigate('cancellation')} className="hover:underline cursor-pointer">Cancellations</button>
           <button type="button" onClick={() => onNavigate('franchise-terms')} className="hover:underline cursor-pointer">Franchise Terms</button>
+          <button type="button" onClick={() => onNavigate('earnings-disclosure')} className="hover:underline cursor-pointer">Earnings Disclosure</button>
+          <button type="button" onClick={() => onNavigate('kyc-aml')} className="hover:underline cursor-pointer">KYC / AML Compliance</button>
           <button type="button" onClick={() => onNavigate('delivery')} className="hover:underline cursor-pointer">Service Delivery</button>
           <button type="button" onClick={() => onNavigate('grievance')} className="hover:underline cursor-pointer">Grievance</button>
           <button type="button" onClick={() => onNavigate('contact')} className="hover:underline cursor-pointer">Contact Us</button>
@@ -354,10 +356,10 @@ export function PrivacyPolicyPage({ onNavigate }: LegalPageProps) {
 
   return (
     <LegalPageShell
-      badge="Data Protection · DPDP Act 2023 Compliant"
+      badge="Data Protection · GDPR, UK GDPR & DPDP Act 2023 Compliant"
       icon={Shield}
-      title="Privacy Policy"
-      subtitle={`How ${config.legalName} collects, uses, secures, retains, and protects personal and business information submitted on ${config.franchisePortalUrl}.`}
+      title="Privacy Policy (GDPR & International Data Protection)"
+      subtitle={`How ${config.legalName} collects, uses, secures, transfers, and protects personal and corporate data across India, the UAE/GCC, USA, UK, Canada, Europe, and Australia.`}
       lastUpdated={config.lastUpdatedAt}
       onNavigate={onNavigate}
     >
@@ -436,6 +438,20 @@ export function PrivacyPolicyPage({ onNavigate }: LegalPageProps) {
           </button>
           .
         </p>
+      </SectionCard>
+      <SectionCard title="8. International Transfers & GDPR / UK GDPR Rights">
+        <p>
+          For partners and visitors located in the European Economic Area (EEA), United Kingdom, UAE, Canada, USA, or
+          Australia, personal data may be processed on secure cloud servers and by our corporate headquarters in New
+          Delhi, India under appropriate safeguards including contractual confidentiality obligations and Standard
+          Contractual Clauses (SCCs) where required.
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>Lawful Basis (GDPR Art. 6):</strong> Explicit consent, pre-contractual franchise evaluation, legal/tax compliance, and legitimate business security interests.</li>
+          <li><strong>Data Subject Rights:</strong> Right to access, rectify, erase, restrict processing, data portability, and object to marketing or automated profiling.</li>
+          <li><strong>Cookie Consent Control:</strong> You may accept all cookies or restrict storage to essential cookies only via our bottom Cookie Consent Bar or the Cookie Preferences link in the footer.</li>
+          <li><strong>Privacy Desk:</strong> Contact <a href={`mailto:${config.officialEmail}`} className="text-indigo-600 dark:text-indigo-400 underline font-semibold">{config.officialEmail}</a> with subject <code>GDPR / Privacy Request</code>.</li>
+        </ul>
       </SectionCard>
     </LegalPageShell>
   );
@@ -646,6 +662,17 @@ export function FranchiseTermsPage({ onNavigate }: LegalPageProps) {
           <a href={`mailto:${config.officialEmail}`} className="text-indigo-600 dark:text-indigo-400 underline font-semibold">{config.officialEmail}</a>.
         </p>
       </SectionCard>
+      <SectionCard title="6. Global Territory Rules & International Refunds">
+        <p>
+          For international partners across the UAE/GCC, USA, UK, Canada, Europe, and Australia:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li><strong>Territory Allocation:</strong> Regional or country-level exclusivity applies strictly to tiers with written exclusivity schedules in the executed Master Franchise Agreement. Standard and digital tiers operate non-exclusively.</li>
+          <li><strong>International Currency & Billing:</strong> Displayed USD, AED, GBP, and EUR figures are indicative conversions anchored to our base INR schedule. Binding invoices are settled via SWIFT/International Bank Wire, Corporate Invoice Billing, or authorized card gateways.</li>
+          <li><strong>Cross-Border Refunds:</strong> Approved pre-activation refunds follow our published <button type="button" onClick={() => onNavigate('refund')} className="text-indigo-600 dark:text-indigo-400 underline font-semibold cursor-pointer">Refund Policy</button>. Bank FX spreads or intermediary SWIFT wire charges imposed by receiving banks are outside our control and disclosed transparently.</li>
+          <li><strong>Cross-Border Compliance:</strong> International partners remain responsible for complying with local commercial licensing, tax reporting, and data protection laws in their operating jurisdiction.</li>
+        </ul>
+      </SectionCard>
     </LegalPageShell>
   );
 }
@@ -824,3 +851,116 @@ export function DeliveryPolicyPage({ onNavigate }: LegalPageProps) {
     </LegalPageShell>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/* 9. EARNINGS & RISK DISCLOSURE PAGE (GLOBAL INVESTOR COMPLIANCE)            */
+/* -------------------------------------------------------------------------- */
+export function EarningsDisclosurePage({ onNavigate }: LegalPageProps) {
+  const config = FranchiseStorageService.getComplianceConfig();
+
+  return (
+    <LegalPageShell
+      badge="Investor Compliance · Risk & Unit Economics"
+      icon={AlertTriangle}
+      title="Earnings & Risk Disclosure"
+      subtitle={`Important commercial risk and earnings disclosure governing all illustrative revenue estimators, commission schedules, and international franchise models presented by ${config.legalName}.`}
+      lastUpdated={config.lastUpdatedAt}
+      onNavigate={onNavigate}
+    >
+      <SectionCard title="1. No Guaranteed Earnings or Investment Return">
+        <p>
+          <strong>{config.legalName}</strong> makes <strong>no representation, warranty, or guarantee</strong>—express
+          or implied—regarding specific earnings, monthly revenues, profit margins, client acquisition volumes, or
+          payback periods for any domestic or international franchise tier. Franchise partnerships are independent
+          commercial businesses, not passive financial investments or fixed-salary employment contracts.
+        </p>
+      </SectionCard>
+
+      <SectionCard title="2. Illustrative Partner Revenue Estimator Disclaimer">
+        <p>
+          Figures displayed inside the <em>Illustrative Partner Revenue Estimator</em> (across Cybersecurity, Overseas
+          Jobs, Visa Services, and E-Commerce) are hypothetical unit-economics calculations derived from user-selected
+          monthly client volumes and active service margin bands. They are provided solely for educational scenario
+          planning and <strong>do not constitute historical averages or guaranteed future earnings</strong>.
+        </p>
+      </SectionCard>
+
+      <SectionCard title="3. Key Commercial Factors Affecting Actual Results">
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>Local market demand, competitive pricing, and economic conditions across India, UAE/GCC, USA, UK, Canada, Europe, or Australia.</li>
+          <li>The franchise partner&apos;s sales execution, corporate relationships, operational discipline, and working capital.</li>
+          <li>Regulatory, immigration, licensing, and taxation requirements applicable within the partner&apos;s operating territory.</li>
+          <li>Currency exchange rate fluctuations and cross-border banking fees on international billing.</li>
+        </ul>
+      </SectionCard>
+
+      <SectionCard title="4. Independent Due Diligence Recommendation">
+        <p>
+          Prospective franchisees and Master Franchise investors are strongly encouraged to conduct independent legal,
+          financial, and tax due diligence prior to signing a Franchise Agreement or remitting any onboarding fee. To
+          review commercial terms or schedule a discovery session with our leadership desk, email{' '}
+          <a href="mailto:franchise@truedealglobal.com" className="text-indigo-600 dark:text-indigo-400 underline font-semibold">
+            franchise@truedealglobal.com
+          </a>{' '}
+          or call <span className="font-mono font-bold">+91-8091867890</span>.
+        </p>
+      </SectionCard>
+    </LegalPageShell>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. KYC / AML PARTNER COMPLIANCE POLICY (INTERNATIONAL ONBOARDING)         */
+/* -------------------------------------------------------------------------- */
+export function KycAmlPolicyPage({ onNavigate }: LegalPageProps) {
+  const config = FranchiseStorageService.getComplianceConfig();
+
+  return (
+    <LegalPageShell
+      badge="Institutional Compliance · KYC / AML Governance"
+      icon={Shield}
+      title="KYC / AML Partner Compliance"
+      subtitle={`Mandatory Know Your Customer (KYC), Anti-Money Laundering (AML), and cross-border due-diligence protocols for domestic and international franchise partners of ${config.legalName}.`}
+      lastUpdated={config.lastUpdatedAt}
+      onNavigate={onNavigate}
+    >
+      <SectionCard title="1. Partner Identity & Corporate Verification">
+        <p>
+          Prior to activating any franchise portal, territory reservation, or Master Franchise agreement, every applicant
+          must pass manual KYC verification. Individuals submit valid government-issued photo identification and proof
+          of residential address; corporate entities submit Certificate of Incorporation / Trade License, tax
+          registration, and authorized signatory credentials.
+        </p>
+      </SectionCard>
+
+      <SectionCard title="2. Cross-Border Sanctions & AML Screening">
+        <p>
+          For partners onboarding from the UAE/GCC, USA, UK, Canada, Europe, or Australia, {config.legalName} screens
+          beneficial owners and corporate banking remitter accounts against applicable anti-money laundering and
+          international sanctions obligations. Third-party or anonymous remittances are strictly rejected.
+        </p>
+      </SectionCard>
+
+      <SectionCard title="3. Authorized Payment & SWIFT Settlement Rules">
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>All franchise onboarding payments must originate from an account matching the verified applicant or registered corporate entity.</li>
+          <li>Domestic Indian payments settle through Razorpay Standard Checkout or direct Bank of Baroda NEFT/RTGS/IMPS transfer.</li>
+          <li>International partners settle via Visa, Mastercard, Amex (where enabled), or invoiced corporate SWIFT wire transfers with full remittance purpose codes.</li>
+        </ul>
+      </SectionCard>
+
+      <SectionCard title="4. Ongoing Record Retention & Escalation">
+        <p>
+          Encrypted KYC records and payment verification ledgers are retained securely in accordance with applicable
+          statutory periods under Indian corporate law and international data protection rules (GDPR / UK GDPR). To
+          submit updated corporate KYC documents or report a compliance concern, contact{' '}
+          <a href="mailto:info@truedealglobal.com" className="text-indigo-600 dark:text-indigo-400 underline font-semibold">
+            info@truedealglobal.com
+          </a>{' '}
+          or call/WhatsApp <span className="font-mono font-bold">+91-8091867890</span>.
+        </p>
+      </SectionCard>
+    </LegalPageShell>
+  );
+}
+

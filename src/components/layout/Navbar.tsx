@@ -24,6 +24,7 @@ import {
 import { User as FirebaseUser } from 'firebase/auth';
 import { isUserAdmin } from '../../services/firebase';
 import { UserRole, AppNotification, Currency } from '../../types/franchise';
+import { CURRENCY_LIST, CURRENCY_META } from '../../utils/currency';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -112,51 +113,56 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
-      {/* Top Corporate Utility Ribbon */}
-      <div className="bg-slate-950 text-slate-300 border-b border-slate-800 text-[11px] font-medium w-full">
+      {/* Top Corporate International Utility Ribbon */}
+      <div className="bg-[#060911] text-slate-300 border-b border-amber-500/20 text-[11px] font-medium w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-          {/* Left: Verified Corporate Identity */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold tracking-wide">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="hidden sm:inline">{t('topBar.credentials')}</span>
-              <span className="sm:hidden">TRUEDEAL GLOBAL OPC PVT LTD</span>
+          {/* Left: Global Partner Desk Hours & Identity */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-amber-300 font-semibold tracking-wide min-w-0">
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="hidden xl:inline whitespace-nowrap">
+                Global Desk: 09:00–21:00 IST | 07:30–19:30 GST Dubai | 03:30–15:30 GMT London
+              </span>
+              <span className="hidden md:inline xl:hidden whitespace-nowrap truncate">
+                Global Desk: 09:00–21:00 IST | 07:30–19:30 GST | 03:30–15:30 GMT
+              </span>
+              <span className="md:hidden whitespace-nowrap truncate">TRUEDEAL GLOBAL</span>
             </div>
           </div>
 
-          {/* Right: Hotline, Email, Language, Currency, Sync, Dark Mode */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Right: International Phone, Email, 5-Currency Toggle, Language, Sync, Dark Mode */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
-              href="tel:+919317194033"
-              className="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition-colors py-0.5 text-[11px]"
-              title="Call TRUEDEAL GLOBAL: +91-9317194033"
+              href="tel:+918091667890"
+              className="hidden lg:inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors py-0.5 text-[11px] whitespace-nowrap"
+              title="International Partner Desk: +91-8091667890"
             >
               <Phone className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="font-mono font-medium">+91-9317194033</span>
+              <span className="font-mono font-semibold tabular-nums">+91-8091667890</span>
             </a>
 
             <span className="text-slate-700 hidden lg:inline">|</span>
 
             <a
               href="mailto:info@truedealglobal.com"
-              className="hidden xl:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors py-0.5 text-[11px]"
-              title="Email: info@truedealglobal.com"
+              className="hidden xl:inline-flex items-center gap-1 text-slate-300 hover:text-amber-200 transition-colors py-0.5 text-[11px] whitespace-nowrap"
+              title="Corporate Email: info@truedealglobal.com"
             >
-              <Mail className="w-3 h-3 text-indigo-400 shrink-0" />
+              <Mail className="w-3 h-3 text-amber-400 shrink-0" />
               <span>info@truedealglobal.com</span>
             </a>
 
             <span className="text-slate-700 hidden xl:inline">|</span>
 
             <a
-              href="https://wa.me/918091667890?text=Hello%20TRUEDEAL%20GLOBAL%20Team,%20I%20would%20like%20information%20about%20franchise%20packages."
+              href="https://wa.me/918091667890?text=Hello%20TRUEDEAL%20GLOBAL%20Team,%20I%20would%20like%20information%20about%20international%20franchise%20packages."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-300 hover:text-white transition-all text-[10px] sm:text-[11px] font-bold cursor-pointer shrink-0"
-              title="WhatsApp Support: +91-8091667890"
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 hover:text-white transition-all text-[10px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
+              title="WhatsApp Business Desk: +91-8091667890"
             >
               <WhatsAppIcon className="w-3 h-3 text-emerald-400 shrink-0" />
-              <span className="font-mono font-bold tracking-tight text-white">+91-8091667890</span>
+              <span>WhatsApp</span>
             </a>
 
             {/* Language Switcher Dropdown */}
@@ -217,28 +223,33 @@ export function Navbar({
               )}
             </div>
 
-            {/* Currency Switcher (INR / USD) */}
-            <div className="inline-flex items-center bg-slate-900 border border-slate-700/80 rounded-md p-0.5 text-[10px]">
-              <button
-                type="button"
-                onClick={() => onToggleCurrency('INR')}
-                className={`px-2 py-0.5 rounded transition-all font-semibold cursor-pointer ${
-                  currency === 'INR' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
-                }`}
-                title="Indian Rupees (Domestic INR Schedule)"
-              >
-                INR ₹
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleCurrency('USD')}
-                className={`px-2 py-0.5 rounded transition-all font-semibold cursor-pointer ${
-                  currency === 'USD' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'
-                }`}
-                title="US Dollars (International Reference)"
-              >
-                USD $
-              </button>
+            {/* Multi-Currency Switcher (INR | USD | AED | GBP | EUR) */}
+            <div
+              role="group"
+              aria-label="Select display currency"
+              className="inline-flex items-center bg-white/[0.04] border border-amber-500/25 rounded-md p-0.5 text-[10px]"
+            >
+              {CURRENCY_LIST.map((code) => {
+                const meta = CURRENCY_META[code];
+                const isActive = currency === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => onToggleCurrency(code)}
+                    className={`px-1.5 sm:px-2 py-0.5 rounded transition-all font-semibold cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? 'bg-amber-500 text-slate-950 font-bold'
+                        : 'text-slate-300 hover:text-amber-200'
+                    }`}
+                    title={`${meta.label} — ${meta.regionHint}`}
+                  >
+                    <span className="hidden sm:inline">{code} {meta.symbol}</span>
+                    <span className="sm:hidden">{meta.symbol}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Sync indicator */}
@@ -306,6 +317,7 @@ export function Navbar({
                 { id: 'plans', label: t('nav.plans') },
                 { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
                 { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
+                { id: 'carrom', label: language === 'hi' ? 'रॉयल कैरम' : 'Royal Carrom' },
                 { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
                 { id: 'apply', label: t('nav.apply') },
                 { id: 'tracker', label: t('nav.tracker') },
@@ -582,6 +594,7 @@ export function Navbar({
                 { id: 'plans', label: t('nav.plans') },
                 { id: 'pricing', label: 'Pricing & Packages' },
                 { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम (15 पोर्टल)' : 'Our Ecosystem (15 Portals)' },
+                { id: 'carrom', label: language === 'hi' ? 'रॉयल कैरम प्रो खेलें' : 'TrueDeal Royal Carrom Pro' },
                 { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं (10%)' : 'Refer & Earn (10%)' },
                 { id: 'apply', label: t('nav.apply') },
                 { id: 'tracker', label: t('nav.tracker') },
@@ -620,16 +633,42 @@ export function Navbar({
               )}
             </div>
 
+            {/* Mobile Currency Selector */}
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                Display Currency (Indicative FX)
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {CURRENCY_LIST.map((code) => {
+                  const meta = CURRENCY_META[code];
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => onToggleCurrency(code)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                        currency === code
+                          ? 'bg-amber-500 border-amber-500 text-slate-950'
+                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {meta.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Mobile Contact Quick Actions */}
             <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Direct Support</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Global Partner Desk</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <a
-                  href="tel:+919317194033"
+                  href="tel:+918091867890"
                   className="flex items-center gap-2 p-2 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-semibold"
                 >
                   <Phone className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>+91-9317194033</span>
+                  <span>+91-8091867890</span>
                 </a>
                 <a
                   href="mailto:info@truedealglobal.com"
@@ -639,6 +678,9 @@ export function Navbar({
                   <span>info@truedealglobal.com</span>
                 </a>
               </div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                09:00–21:00 IST | 07:30–19:30 GST (Dubai) | 03:30–15:30 GMT (London)
+              </p>
             </div>
 
             {isAuthenticatedAdmin && (
