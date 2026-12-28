@@ -45,6 +45,7 @@ import {
 import { Currency } from '../../types/franchise';
 import { SuccessStoriesSection } from './SuccessStoriesSection';
 import { CorporateVideoBriefingSection } from './CorporateVideoBriefingSection';
+import { OfficialFranchiseCredentialsSection } from './OfficialFranchiseCredentialsSection';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -507,6 +508,12 @@ export function FranchisePlansView({
           );
         })}
       </div>
+
+      {/* Official Franchise Credentials & Certificate of Appointment */}
+      <OfficialFranchiseCredentialsSection
+        onNavigate={onNavigate}
+        onSelectApply={() => onSelectPlan(selectedPlanId || 'plan_standard')}
+      />
 
       {/* 2. Global Franchise Expansion Models (Ultra-Luxury Obsidian & Metallic Gold) */}
       <section
@@ -996,62 +1003,96 @@ export function FranchisePlansView({
         </div>
       </div>
 
-      {/* Instant Consultation & Direct Helpline Bar */}
-      <div className="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-indigo-950 p-6 sm:p-8 rounded-3xl border border-emerald-500/30 text-white shadow-xl relative overflow-hidden">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
-          <div className="space-y-1.5 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Direct Franchise Support & WhatsApp Desk</span>
+      {/* Instant Consultation & Direct Advisory Lounge */}
+      <div className="relative overflow-hidden max-w-7xl mx-auto rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[#0B1120] via-[#060911] to-[#0F172A] p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
+        {/* Top Gold Hairline & Right Ambient Champagne-Gold Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"
+        />
+
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT COLUMN: Editorial Headline & Advisory Summary */}
+          <div className="lg:col-span-6 space-y-4 text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] sm:text-xs font-semibold tracking-wider uppercase sm:whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+              <span>Direct Franchise Support &amp; WhatsApp Desk</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white">
+
+            <h3
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight max-w-lg text-balance"
+              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+            >
               Need Guidance Choosing Your Franchise Plan?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Connect directly with our senior corporate advisory team via WhatsApp, instant phone call, or email. We typically reply within 5 minutes.
+
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+              Connect directly with our senior corporate advisory team via WhatsApp, executive
+              discovery call, phone, or email. Our global desk typically responds within 5 minutes.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 w-full lg:w-auto shrink-0">
-            {/* Primary WhatsApp Business Button */}
+          {/* RIGHT COLUMN: Symmetrical 2x2 Executive Action Grid */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {/* 1. Primary Gold Button: Schedule 1-on-1 Discovery Call */}
+            <button
+              type="button"
+              onClick={() => (onOpenDiscoveryCall ? onOpenDiscoveryCall() : onNavigate?.('contact'))}
+              className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold text-sm rounded-xl px-5 py-3.5 shadow-lg hover:brightness-110 transition-all cursor-pointer text-center"
+            >
+              <CalendarClock className="w-4 h-4 shrink-0" />
+              <span>Schedule 1-on-1 Discovery Call</span>
+            </button>
+
+            {/* 2. Primary WhatsApp Button */}
             <a
-              href="https://wa.me/918091667890?text=Hello%20TrueDeal%20Global%20Team,%20I%20am%20interested%20in%20a%20franchise%20partnership.%20Please%20guide%20me."
+              href="https://wa.me/918091667890"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl px-5 py-3.5 shadow-lg transition-all text-center"
             >
-              <WhatsAppIcon className="w-4 h-4 text-white" />
-              <span>WhatsApp Business</span>
+              <WhatsAppIcon className="w-4 h-4 shrink-0 text-white" />
+              <span>WhatsApp Business Desk</span>
             </a>
 
-            {/* Equally Prominent Secondary CTA: Schedule Global Executive Call */}
-            {onOpenDiscoveryCall && (
-              <button
-                type="button"
-                onClick={() => onOpenDiscoveryCall()}
-                className="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer"
-              >
-                <CalendarClock className="w-4 h-4" />
-                <span>Schedule 1-on-1 Executive Discovery Call</span>
-              </button>
-            )}
-
-            {/* Phone Button */}
+            {/* 3. Direct Phone Pill Card (Official Number) */}
             <a
-              href="tel:+918091867890"
-              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all"
+              href="tel:+918091667890"
+              className="w-full flex items-center gap-3.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-500/40 rounded-xl px-4 py-3 text-white transition-all group"
             >
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>+91-8091867890</span>
+              <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <Phone className="w-4 h-4 text-amber-400" />
+              </div>
+              <div className="min-w-0 text-left">
+                <span className="block font-mono font-bold text-sm text-white group-hover:text-amber-200 transition-colors tabular-nums truncate">
+                  +91-8091667890
+                </span>
+                <span className="block text-[11px] text-slate-400 font-medium">
+                  Instant Corporate Desk
+                </span>
+              </div>
             </a>
 
-            {/* Email Button */}
+            {/* 4. Official Email Pill Card */}
             <a
               href="mailto:info@truedealglobal.com"
-              className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-2 transition-all"
+              className="w-full flex items-center gap-3.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-500/40 rounded-xl px-4 py-3 text-white transition-all group"
             >
-              <Mail className="w-4 h-4 text-amber-300" />
-              <span>info@truedealglobal.com</span>
+              <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <Mail className="w-4 h-4 text-amber-300" />
+              </div>
+              <div className="min-w-0 text-left">
+                <span className="block font-bold text-sm text-white group-hover:text-amber-200 transition-colors truncate">
+                  info@truedealglobal.com
+                </span>
+                <span className="block text-[11px] text-slate-400 font-medium">
+                  Corporate &amp; Master Inquiries
+                </span>
+              </div>
             </a>
           </div>
         </div>
