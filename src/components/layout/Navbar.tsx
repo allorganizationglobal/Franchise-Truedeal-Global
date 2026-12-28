@@ -26,6 +26,7 @@ import { isUserAdmin } from '../../services/firebase';
 import { UserRole, AppNotification, Currency } from '../../types/franchise';
 import { CURRENCY_LIST, CURRENCY_META } from '../../utils/currency';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
+import { AnimatedBrandLogo } from '../common/AnimatedBrandLogo';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface NavbarProps {
@@ -74,11 +75,13 @@ export function Navbar({
   const [desktopLangOpen, setDesktopLangOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [mobileCurrencyOpen, setMobileCurrencyOpen] = useState(false);
 
   const topLangRef = useRef<HTMLDivElement>(null);
   const desktopLangRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const moreMenuRef = useRef<HTMLDivElement>(null);
+  const mobileCurrencyRef = useRef<HTMLDivElement>(null);
 
   const isAuthenticatedAdmin = Boolean(currentUser && isUserAdmin(currentUser.email));
 
@@ -96,6 +99,9 @@ export function Navbar({
       if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
         setMoreMenuOpen(false);
       }
+      if (mobileCurrencyRef.current && !mobileCurrencyRef.current.contains(e.target as Node)) {
+        setMobileCurrencyOpen(false);
+      }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -103,6 +109,7 @@ export function Navbar({
         setDesktopLangOpen(false);
         setUserMenuOpen(false);
         setMoreMenuOpen(false);
+        setMobileCurrencyOpen(false);
         setRoleMenuOpen(false);
       }
     };
@@ -148,14 +155,15 @@ export function Navbar({
   };
 
   const isMoreActive =
+    currentTab === 'tracker' ||
     currentTab === 'carrom' ||
     currentTab === 'about' ||
     (isAuthenticatedAdmin && (currentTab === 'admin' || currentTab === 'analytics'));
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
-      {/* Top Corporate International Utility Ribbon */}
-      <div className="bg-[#060911] text-slate-300 border-b border-slate-800/80 py-2 px-4 lg:px-6 w-full">
+      {/* Top Corporate International Utility Ribbon (Desktop xl+) */}
+      <div className="hidden xl:block bg-[#060911] text-slate-200 border-b border-slate-800/80 py-2 px-4 lg:px-6 w-full">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
           {/* Left: Global Partner Desk Hours */}
           <div className="flex items-center gap-1.5 text-amber-300 font-medium tracking-wide min-w-0 max-w-full mr-4">
@@ -312,42 +320,42 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 w-full">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 min-h-[4rem] py-2">
+      {/* Main Navigation Bar (Fixed h-20, zero wrapping or clipping) */}
+      <div className="bg-white/95 dark:bg-[#060911]/95 backdrop-blur-xl border-b border-slate-200 dark:border-amber-500/20 w-full">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 h-20">
           {/* Left Brand Block (compact) */}
           <button
             type="button"
             onClick={() => handleNavClick('plans')}
             className="flex items-center gap-2 text-left shrink-0 group focus:outline-none cursor-pointer"
           >
-            <img
-              src="/assets/truedeal_logo.png"
+            <AnimatedBrandLogo
+              variant="rounded"
+              className="w-12 h-12 transition-transform duration-300 group-hover:scale-105"
+              videoClassName="scale-[1.18]"
               alt="TRUEDEAL GLOBAL OPC PVT LTD Logo"
-              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
             />
             <div className="flex flex-col leading-none">
-              <span className="text-sm font-black tracking-tight text-slate-950 dark:text-white whitespace-nowrap">
+              <span className="font-display text-sm sm:text-[15px] font-bold tracking-tight text-slate-950 dark:bg-gradient-to-r dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 dark:bg-clip-text dark:text-transparent whitespace-nowrap">
                 {t('brand.name')}
               </span>
-              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+              <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 mt-1 whitespace-nowrap">
                 {t('brand.type')} <span className="text-slate-400">·</span>{' '}
-                <span className="text-amber-600 dark:text-amber-400">{t('brand.sub')}</span>
+                <span className="text-amber-700 dark:text-amber-400">{t('brand.sub')}</span>
               </span>
             </div>
           </button>
 
-          {/* Center Navigation Links (6 primary + More dropdown, shown >= 1180px) */}
+          {/* Center Navigation Links (max 5 primary + More dropdown, xl+) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden min-[1180px]:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap"
+            className="hidden xl:flex items-center gap-3.5 2xl:gap-5 font-sans text-xs font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.15em] text-slate-700 dark:text-slate-200 whitespace-nowrap"
           >
             {[
               { id: 'plans', label: t('nav.plans') },
               { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
               { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
               { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
-              { id: 'tracker', label: t('nav.tracker') },
               { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact' }
             ].map((item) => (
               <button
@@ -355,7 +363,7 @@ export function Navbar({
                 type="button"
                 onClick={() => handleNavClick(item.id)}
                 className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
-                  currentTab === item.id ? 'text-amber-600 dark:text-amber-400 font-bold' : ''
+                  currentTab === item.id ? 'text-amber-700 dark:text-amber-400 font-bold' : ''
                 }`}
               >
                 <span>{item.label}</span>
@@ -365,7 +373,7 @@ export function Navbar({
               </button>
             ))}
 
-            {/* More Dropdown (Secondary Links: Royal Carrom, About, + Admin/Analytics when signed in as admin) */}
+            {/* More Dropdown (Application Tracker, Royal Carrom, About, + Admin/Analytics when signed in) */}
             <div className="relative shrink-0" ref={moreMenuRef}>
               <button
                 type="button"
@@ -376,7 +384,7 @@ export function Navbar({
                   setRoleMenuOpen(false);
                 }}
                 className={`inline-flex items-center gap-1 py-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap ${
-                  isMoreActive ? 'text-amber-600 dark:text-amber-400 font-bold' : ''
+                  isMoreActive ? 'text-amber-700 dark:text-amber-400 font-bold' : ''
                 }`}
               >
                 <span>{language === 'hi' ? 'अधिक' : 'More'}</span>
@@ -386,14 +394,25 @@ export function Navbar({
               </button>
 
               {moreMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#0B101D] border border-slate-200 dark:border-amber-500/25 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
+                <div className="absolute right-0 mt-2 w-56 bg-[#060911]/98 backdrop-blur-xl border border-amber-500/30 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('tracker')}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                      currentTab === 'tracker'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'text-slate-200 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <span>{t('nav.tracker')}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleNavClick('carrom')}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
                       currentTab === 'carrom'
-                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'text-slate-200 hover:bg-white/[0.08]'
                     }`}
                   >
                     <span>{language === 'hi' ? 'रॉयल कैरम' : 'Royal Carrom'}</span>
@@ -403,22 +422,22 @@ export function Navbar({
                     onClick={() => handleNavClick('about')}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
                       currentTab === 'about'
-                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'text-slate-200 hover:bg-white/[0.08]'
                     }`}
                   >
                     <span>{language === 'hi' ? 'हमारे बारे में' : 'About'}</span>
                   </button>
 
                   {isAuthenticatedAdmin && (
-                    <div className="mt-1 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
+                    <div className="mt-1 pt-1 border-t border-white/10 space-y-0.5">
                       <button
                         type="button"
                         onClick={() => handleNavClick('admin')}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
                           currentTab === 'admin'
-                            ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                            : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'
+                            ? 'bg-indigo-500/20 text-indigo-200'
+                            : 'text-indigo-300 hover:bg-indigo-950/60'
                         }`}
                       >
                         <span>{t('nav.admin')}</span>
@@ -428,8 +447,8 @@ export function Navbar({
                         onClick={() => handleNavClick('analytics')}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
                           currentTab === 'analytics'
-                            ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                            : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'
+                            ? 'bg-indigo-500/20 text-indigo-200'
+                            : 'text-indigo-300 hover:bg-indigo-950/60'
                         }`}
                       >
                         <span>{t('nav.analytics')}</span>
@@ -442,8 +461,49 @@ export function Navbar({
           </nav>
 
           {/* Right Action Cluster */}
-          <div className="shrink-0 flex items-center gap-2.5">
-              {/* Google Sign In / Authenticated Profile */}
+          <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
+            {/* Compact Mobile/Tablet Currency Switcher Pill (< 1280px) */}
+            <div className="relative xl:hidden shrink-0" ref={mobileCurrencyRef}>
+              <button
+                type="button"
+                aria-expanded={mobileCurrencyOpen}
+                aria-label="Select display currency"
+                onClick={() => setMobileCurrencyOpen((o) => !o)}
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#060911] border border-amber-500/40 text-[#F5D076] text-xs font-mono font-bold whitespace-nowrap cursor-pointer"
+              >
+                <span>{currencyPillLabel(currency)}</span>
+                <ChevronDown className={`w-3 h-3 text-amber-400 transition-transform ${mobileCurrencyOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {mobileCurrencyOpen && (
+                <div className="absolute right-0 mt-2 w-40 rounded-xl bg-[#060911]/98 backdrop-blur-xl border border-amber-500/35 shadow-2xl p-1.5 z-50 space-y-0.5">
+                  {CURRENCY_LIST.map((code) => {
+                    const isActive = currency === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          onToggleCurrency(code);
+                          setMobileCurrencyOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono font-bold cursor-pointer ${
+                          isActive
+                            ? 'bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950'
+                            : 'text-slate-200 hover:bg-white/[0.08]'
+                        }`}
+                      >
+                        <span>{currencyPillLabel(code)}</span>
+                        {isActive && <Check className="w-3.5 h-3.5 text-slate-950 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Desktop Sign In / Authenticated Profile (xl+) */}
+            <div className="hidden xl:flex items-center gap-2 shrink-0">
               {currentUser ? (
                 <div className="relative" ref={userMenuRef}>
                   <button
@@ -592,40 +652,58 @@ export function Navbar({
                 </div>
               )}
 
-              {/* Primary Gold/Amber CTA Button */}
+              {/* Primary Gold/Amber CTA Button (Desktop xl+) */}
               <button
                 type="button"
                 onClick={() => handleNavClick(isAuthenticatedAdmin && userRole !== 'applicant' ? 'admin' : 'apply')}
-                className="px-4 py-2 rounded-full font-bold text-xs text-[#060911] bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)] flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-4 py-2 rounded-full font-sans font-bold tracking-wide text-xs text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)] flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <span className="whitespace-nowrap hidden sm:inline">
-                  {isAuthenticatedAdmin && userRole !== 'applicant' ? t('nav.ctaDirector') : t('nav.ctaApplicant')}
-                </span>
-                <span className="whitespace-nowrap sm:hidden">
-                  {isAuthenticatedAdmin && userRole !== 'applicant' ? 'Admin' : language === 'hi' ? 'आवेदन' : 'Apply'}
+                <span className="whitespace-nowrap">
+                  {isAuthenticatedAdmin && userRole !== 'applicant'
+                    ? t('nav.ctaDirector')
+                    : language === 'hi'
+                      ? 'अभी आवेदन करें'
+                      : 'Apply Now'}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
-
-              {/* Mobile / Tablet / Small-Laptop Hamburger (< 1180px) */}
-              <button
-                type="button"
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="min-[1180px]:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-                title="Toggle Menu"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
             </div>
+
+            {/* Mobile / Tablet Hamburger (< 1280px) */}
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="xl:hidden p-2.5 text-slate-800 dark:text-slate-100 hover:text-amber-500 rounded-xl border border-slate-200 dark:border-amber-500/30 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+              title="Toggle Menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile / Tablet Navigation Drawer (< 1180px) */}
+        {/* Sleek Obsidian Glass Mobile / Tablet Navigation Drawer (< 1280px) */}
         {mobileMenuOpen && (
-          <div className="min-[1180px]:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-3 max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <div className="xl:hidden bg-[#060911]/98 backdrop-blur-xl border-b border-amber-500/25 px-4 pt-3 pb-6 space-y-4 max-h-[calc(100vh-5rem)] overflow-y-auto text-slate-200">
+            {/* Mobile Primary Apply Now CTA */}
+            <button
+              type="button"
+              onClick={() => handleNavClick(isAuthenticatedAdmin && userRole !== 'applicant' ? 'admin' : 'apply')}
+              className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 font-sans font-bold tracking-wide text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <span>
+                {isAuthenticatedAdmin && userRole !== 'applicant'
+                  ? t('nav.ctaDirector')
+                  : language === 'hi'
+                    ? 'अभी आवेदन करें'
+                    : 'Apply Now'}
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
             {/* Google Auth Status on Mobile */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between">
               {currentUser ? (
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-2.5">
@@ -685,7 +763,11 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className="px-3 py-2 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 cursor-pointer"
+                  className={`px-3 py-2.5 rounded-lg text-left transition-colors cursor-pointer ${
+                    currentTab === item.id
+                      ? 'bg-amber-500/15 text-amber-300 font-bold'
+                      : 'text-slate-200 hover:bg-white/[0.08]'
+                  }`}
                 >
                   {item.label}
                 </button>
@@ -696,14 +778,14 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={() => handleNavClick('admin')}
-                    className="px-3 py-2 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer"
+                    className="px-3 py-2.5 rounded-lg text-left hover:bg-white/[0.08] text-indigo-300 font-bold cursor-pointer"
                   >
                     {t('nav.admin')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNavClick('analytics')}
-                    className="px-3 py-2 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer"
+                    className="px-3 py-2.5 rounded-lg text-left hover:bg-white/[0.08] text-indigo-300 font-bold cursor-pointer"
                   >
                     {t('nav.analytics')}
                   </button>
@@ -712,25 +794,24 @@ export function Navbar({
             </div>
 
             {/* Mobile Currency Selector */}
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="pt-3 border-t border-white/10 space-y-2">
+              <span className="text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] block">
                 Display Currency (Indicative FX)
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {CURRENCY_LIST.map((code) => {
-                  const meta = CURRENCY_META[code];
                   return (
                     <button
                       key={code}
                       type="button"
                       onClick={() => onToggleCurrency(code)}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                      className={`px-3 py-2 rounded-lg text-xs font-mono font-bold border transition-colors cursor-pointer ${
                         currency === code
-                          ? 'bg-amber-500 border-amber-500 text-slate-950'
-                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                          ? 'bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 border-amber-400 text-slate-950'
+                          : 'bg-white/[0.05] border-white/15 text-slate-200 hover:border-amber-500/40'
                       }`}
                     >
-                      {meta.label}
+                      {currencyPillLabel(code)}
                     </button>
                   );
                 })}
@@ -738,34 +819,34 @@ export function Navbar({
             </div>
 
             {/* Mobile Contact Quick Actions */}
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Global Partner Desk</span>
+            <div className="pt-3 border-t border-white/10 space-y-2">
+              <span className="text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] block">Global Partner Desk</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <a
                   href="tel:+918091667890"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-semibold"
+                  className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-500/10 text-amber-200 border border-amber-500/35 font-mono font-semibold tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-amber-500 shrink-0" />
+                  <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>+91-8091667890</span>
                 </a>
                 <a
                   href="mailto:info@truedealglobal.com"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 font-semibold"
+                  className="flex items-center gap-2 p-2.5 rounded-lg bg-white/[0.05] text-slate-200 border border-white/15 font-semibold"
                 >
-                  <Mail className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>info@truedealglobal.com</span>
+                  <Mail className="w-4 h-4 text-amber-300 shrink-0" />
+                  <span className="truncate">info@truedealglobal.com</span>
                 </a>
               </div>
               <a
                 href="https://wa.me/918091667890?text=Hello%20TRUEDEAL%20GLOBAL%20Team,%20I%20would%20like%20information%20about%20international%20franchise%20packages."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 p-2 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-semibold text-xs"
+                className="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-emerald-600/20 text-emerald-200 border border-emerald-400/40 font-semibold text-xs"
               >
-                <WhatsAppIcon className="w-4 h-4 text-emerald-500 shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 text-emerald-300 shrink-0" />
                 <span>WhatsApp Business Desk (+91-8091667890)</span>
               </a>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-slate-300">
                 09:00–21:00 IST | 07:30–19:30 GST | 03:30–15:30 GMT
               </p>
             </div>

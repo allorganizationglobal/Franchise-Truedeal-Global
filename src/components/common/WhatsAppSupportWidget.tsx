@@ -72,7 +72,7 @@ export function WhatsAppSupportWidget({
 
   return (
     <div
-      className={`fixed right-4 sm:right-5 z-50 flex flex-col items-end transition-all duration-300 ease-out ${
+      className={`fixed right-5 z-40 flex flex-col items-end transition-all duration-300 ease-out ${
         cookieBannerVisible ? 'bottom-32 sm:bottom-20' : 'bottom-5'
       }`}
     >

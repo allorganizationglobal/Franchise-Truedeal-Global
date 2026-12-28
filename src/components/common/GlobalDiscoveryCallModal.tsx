@@ -188,8 +188,7 @@ export function GlobalDiscoveryCallModal({
             </div>
             <h2
               id="discovery-call-modal-title"
-              className="mt-1.5 text-xl font-bold tracking-tight text-white sm:text-2xl"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+              className="mt-1.5 font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
             >
               Schedule 1-on-1 Executive Discovery Call
             </h2>

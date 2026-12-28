@@ -99,21 +99,21 @@ export function EcosystemPage({ onNavigate }: EcosystemPageProps) {
 
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-20 sm:pt-24 lg:px-8 lg:pb-24 lg:pt-28">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/[0.08] px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-amber-300 backdrop-blur-md sm:text-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/[0.08] px-4 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-amber-300 backdrop-blur-md">
               <span>15 SPECIALIZED VERTICALS • ONE GLOBAL ECOSYSTEM</span>
             </div>
 
             <h1
-              className="mt-7 font-bold tracking-tight text-white [text-wrap:balance]"
-              style={{ fontSize: 'clamp(2.35rem, 4.8vw, 4.1rem)', lineHeight: 1.08 }}
+              className="mt-7 font-display font-bold leading-[1.12] tracking-tight text-white [text-wrap:balance]"
+              style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.85rem)' }}
             >
               The TrueDeal Global{' '}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 Universe
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl font-sans text-sm font-normal leading-relaxed text-slate-200 sm:text-base">
               Explore our interconnected network of 15 specialized digital portals. As a TrueDeal
               Global partner or client, you gain access to multiple high-demand products and
               enterprise services under one trusted roof. Click any portal below to explore it in a
@@ -124,26 +124,26 @@ export function EcosystemPage({ onNavigate }: EcosystemPageProps) {
           {/* Crisp Architectural Summary Metrics Row */}
           <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 divide-x divide-amber-500/20 rounded-2xl border border-amber-500/20 bg-white/[0.03] px-4 py-5 backdrop-blur-xl sm:mt-14 sm:px-8 sm:py-6">
             <div className="text-center">
-              <div className="font-mono text-2xl font-bold tabular-nums text-amber-400 sm:text-3xl">
-                15
+              <div className="font-display text-2xl font-bold tracking-tight sm:text-3xl bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                15+
               </div>
-              <div className="mt-1 text-[11px] font-medium text-slate-300 sm:text-xs">
+              <div className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-200 sm:text-xs">
                 Specialized Portals
               </div>
             </div>
             <div className="text-center">
-              <div className="font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">
+              <div className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 5
               </div>
-              <div className="mt-1 text-[11px] font-medium text-slate-300 sm:text-xs">
+              <div className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-200 sm:text-xs">
                 Industry Sectors
               </div>
             </div>
             <div className="text-center">
-              <div className="font-mono text-2xl font-bold tabular-nums text-amber-400 sm:text-3xl">
+              <div className="font-display text-2xl font-bold tracking-tight sm:text-3xl bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 50+
               </div>
-              <div className="mt-1 text-[11px] font-medium text-slate-300 sm:text-xs">
+              <div className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-200 sm:text-xs">
                 B2B Solutions
               </div>
             </div>

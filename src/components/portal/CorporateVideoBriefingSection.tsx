@@ -190,23 +190,22 @@ export function CorporateVideoBriefingSection() {
 
       {/* Section Header */}
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/35 text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#F5D076]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/35 font-sans text-xs font-semibold tracking-[0.15em] uppercase text-[#F5D076]">
           <BadgeCheck className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
           <span>OFFICIAL CORPORATE MEDIA • TRUEDEAL GLOBAL VERIFIED CHANNEL</span>
         </div>
 
         <h2
           id="video-briefing-heading"
-          className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight text-balance"
-          style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+          className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight text-balance"
         >
           Executive Briefings &amp;{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5D076] to-[#F59E0B]">
+          <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
             Global Franchise Pitch
           </span>
         </h2>
 
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto text-balance">
+        <p className="font-sans text-sm sm:text-base font-normal text-slate-200 leading-relaxed max-w-2xl mx-auto text-balance">
           Watch our 60-second English and Hindi executive pitches side-by-side, or dive into our
           full corporate briefings directly from the TRUEDEAL GLOBAL YouTube channel.
         </p>
@@ -221,11 +220,11 @@ export function CorporateVideoBriefingSection() {
           >
             {/* Top Pill Badge & Gold-Trimmed 9:16 Bezel Frame */}
             <div className="flex flex-col items-center gap-4">
-              <div className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37]/20 via-[#F59E0B]/15 to-[#D4AF37]/20 border border-[#F59E0B]/45 text-[10px] sm:text-[11px] font-extrabold tracking-[0.1em] uppercase text-[#F5D076] text-center whitespace-nowrap">
+              <div className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#060911]/85 border border-amber-400/50 text-[10px] sm:text-[11px] font-bold tracking-[0.12em] uppercase text-[#F5D076] text-center whitespace-nowrap">
                 {short.badge}
               </div>
 
-              <div className="relative aspect-[9/16] max-w-[320px] w-full mx-auto rounded-2xl overflow-hidden border border-amber-500/30 bg-black shadow-[0_0_35px_rgba(212,175,55,0.12)] group-hover:shadow-[0_0_45px_rgba(245,158,11,0.22)] transition-shadow duration-300">
+              <div className="relative aspect-[9/16] max-w-[340px] w-full mx-auto rounded-2xl overflow-hidden border border-amber-500/35 bg-black shadow-[0_0_35px_rgba(212,175,55,0.14)] group-hover:shadow-[0_0_45px_rgba(245,158,11,0.24)] transition-shadow duration-300">
                 <iframe
                   src={`${short.embedUrl}?rel=0&modestbranding=1`}
                   title={short.title}
@@ -239,12 +238,12 @@ export function CorporateVideoBriefingSection() {
             </div>
 
             {/* Card Title, Caption & CTA Buttons */}
-            <div className="flex flex-col flex-1 justify-between gap-4 mt-5 text-center">
+            <div className="flex flex-col flex-1 justify-between gap-4 mt-5 text-center rounded-xl bg-[#060911]/85 border border-white/[0.06] p-4">
               <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-[#F5D076] transition-colors">
+                <h3 className="font-sans text-base sm:text-lg font-semibold text-white leading-snug group-hover:text-[#F5D076] transition-colors">
                   {short.title}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
+                <p className="font-sans text-sm font-normal text-slate-200 leading-relaxed">
                   {short.caption}
                 </p>
               </div>
@@ -253,7 +252,7 @@ export function CorporateVideoBriefingSection() {
                 <button
                   type="button"
                   onClick={handleRegisterScroll}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 text-[#060911] text-xs sm:text-sm font-extrabold shadow-[0_10px_28px_-8px_rgba(245,158,11,0.55)] transition-all cursor-pointer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-xs sm:text-sm font-bold tracking-wide shadow-[0_10px_28px_-8px_rgba(245,158,11,0.55)] transition-all cursor-pointer"
                 >
                   <span>{short.primaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
@@ -277,7 +276,7 @@ export function CorporateVideoBriefingSection() {
       {/* Subtle Gold Divider Between Shorts & Widescreen Briefings */}
       <div className="relative z-10 mt-12 mb-8 flex items-center gap-4">
         <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-[#D4AF37]/35" />
-        <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#F5D076] whitespace-nowrap">
+        <span className="font-sans text-xs font-semibold tracking-[0.15em] uppercase text-[#F5D076] whitespace-nowrap">
           FULL WIDESCREEN CORPORATE BRIEFINGS
         </span>
         <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D4AF37]/35 to-[#D4AF37]/35" />
@@ -306,7 +305,7 @@ export function CorporateVideoBriefingSection() {
             >
               {/* Top Meta Strip */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#D4AF37]/20 to-[#F59E0B]/10 border border-[#D4AF37]/40 text-[10px] font-extrabold tracking-[0.12em] uppercase text-[#F5D076]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#060911]/85 border border-amber-400/45 text-[10px] font-bold tracking-[0.12em] uppercase text-[#F5D076]">
                   <Sparkles className="w-3 h-3 text-[#F59E0B]" />
                   {video.badge}
                 </span>
@@ -345,11 +344,11 @@ export function CorporateVideoBriefingSection() {
                     )}
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-[#F5D076] transition-colors">
+                  <h3 className="font-sans text-base sm:text-lg font-semibold text-white leading-snug group-hover:text-[#F5D076] transition-colors">
                     {video.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+                  <p className="font-sans text-sm font-normal text-slate-200 leading-relaxed">
                     {video.description}
                   </p>
                 </div>
@@ -358,7 +357,7 @@ export function CorporateVideoBriefingSection() {
                   <button
                     type="button"
                     onClick={() => handlePlayInline(video.id)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 text-[#060911] text-xs font-extrabold shadow-[0_8px_24px_-8px_rgba(245,158,11,0.5)] transition-all cursor-pointer whitespace-nowrap"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 text-[#060911] text-xs font-bold tracking-wide shadow-[0_8px_24px_-8px_rgba(245,158,11,0.5)] transition-all cursor-pointer whitespace-nowrap"
                   >
                     {isPlaying ? (
                       <>
@@ -398,13 +397,10 @@ export function CorporateVideoBriefingSection() {
               <span>Official Broadcast • TRUEDEAL GLOBAL Verified YouTube Channel</span>
             </div>
 
-            <h3
-              className="text-lg sm:text-xl font-bold text-[#F5D076] tracking-tight"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
+            <h3 className="font-sans text-lg sm:text-xl font-semibold text-[#F5D076] tracking-tight">
               Support Our Global Business Franchise Community 🤝
             </h3>
-            <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+            <p className="font-sans text-sm font-normal text-slate-200 leading-relaxed">
               If you find these business briefings valuable, please{' '}
               <strong className="text-white font-semibold">LIKE</strong>,{' '}
               <strong className="text-white font-semibold">SHARE</strong>, and{' '}

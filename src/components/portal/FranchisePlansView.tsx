@@ -36,6 +36,7 @@ import { FranchiseStorageService } from '../../services/storage';
 import { calculateFeeBreakdownINR } from '../../config/complianceConfig';
 import { ECOSYSTEM_PORTALS } from '../../config/ecosystemPortals';
 import { TERRITORY_MATRIX_ROWS } from '../common/GlobalProspectusModal';
+import { AnimatedBrandLogo } from '../common/AnimatedBrandLogo';
 import {
   CURRENCY_LIST,
   CURRENCY_META,
@@ -184,23 +185,30 @@ export function FranchisePlansView({
     <div className="space-y-20 py-8 max-w-7xl mx-auto px-4 lg:px-6">
       {/* Hero Section */}
       <div className="text-center max-w-4xl mx-auto space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 shadow-xs">
-          <Globe className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+        {/* Animated 3D Brand Crest Medallion */}
+        <div className="flex justify-center pt-1 px-2">
+          <AnimatedBrandLogo
+            variant="rounded"
+            glow
+            className="w-full max-w-[300px] sm:max-w-[380px] aspect-video"
+            alt="TRUEDEAL GLOBAL Official Animated 3D Brand Crest"
+          />
+        </div>
+
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-indigo-700 dark:text-indigo-300 shadow-xs">
+          <Globe className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span>
             {language === 'hi'
               ? 'ट्रूडील ग्लोबल ओपीसी प्रा. लि. · आधिकारिक फ़्रैंचाइज़ी पोर्टल'
-              : 'TRUEDEAL GLOBAL OPC PVT LTD · Official Business Franchise Portal'}
+              : 'TRUEDEAL GLOBAL OPC PVT LTD · Official Franchise Portal'}
           </span>
         </div>
 
-        <h1
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-100 text-balance leading-tight"
-          style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-        >
+        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-slate-900 dark:text-white text-balance">
           {language === 'hi' ? (
             <>
               अपनी आधिकारिक{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#F59E0B]">
+              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 फ़्रैंचाइज़ी योजना
               </span>{' '}
               चुनें
@@ -208,18 +216,46 @@ export function FranchisePlansView({
           ) : (
             <>
               Global Institutional{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#F59E0B]">
+              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
                 Franchise Portal
               </span>
             </>
           )}
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto text-balance">
+        <p className="font-sans text-sm sm:text-base font-normal text-slate-700 dark:text-slate-200 leading-relaxed max-w-3xl mx-auto text-balance">
           {language === 'hi'
             ? 'पारदर्शी INR शुल्क, शून्य वार्षिक रॉयल्टी और केंद्रीकृत बैकएंड सेवा वितरण के साथ स्वीकृत बिज़नेस सेवाओं की फ़्रैंचाइज़ी साझेदारी प्राप्त करें। आवेदन के बाद मैनुअल सत्यापन और लिखित अनुबंध अनिवार्य है।'
             : 'Designed for international partners across UAE/GCC, USA, UK, Canada, Europe, and Australia. Monetize 15 interconnected TrueDeal Global portals with centralized fulfillment, zero recurring royalty, and transparent multi-currency settlement.'}
         </p>
+
+        {/* Executive Hero Stat Callouts */}
+        <div className="mx-auto grid max-w-2xl grid-cols-3 divide-x divide-amber-500/25 rounded-2xl border border-amber-500/30 bg-[#060911] px-2 py-4 sm:px-6 sm:py-5 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.7)]">
+          <div className="px-2 text-center">
+            <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              15+
+            </div>
+            <div className="mt-1 font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-slate-200">
+              {language === 'hi' ? 'ग्लोबल पोर्टल्स' : 'Global Portals'}
+            </div>
+          </div>
+          <div className="px-2 text-center">
+            <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              50+
+            </div>
+            <div className="mt-1 font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-slate-200">
+              {language === 'hi' ? 'एंटरप्राइज़ सेवाएं' : 'Business Services'}
+            </div>
+          </div>
+          <div className="px-2 text-center">
+            <div className="font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums whitespace-nowrap bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              {formatConvertedPrice(2500, currency)}
+            </div>
+            <div className="mt-1 font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-slate-200">
+              {language === 'hi' ? 'प्रारंभिक प्रवेश' : 'Starting Entry'}
+            </div>
+          </div>
+        </div>
 
         {onNavigate && (
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
@@ -253,9 +289,9 @@ export function FranchisePlansView({
             <button
               type="button"
               onClick={() => onOpenDiscoveryCall()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#060911] hover:bg-[#0D1322] text-[#F5D076] border border-[#D4AF37]/60 hover:border-amber-400 text-sm font-bold shadow-[0_10px_30px_rgba(212,175,55,0.18)] transition-all cursor-pointer"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-sm font-bold tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.22)] transition-all cursor-pointer"
             >
-              <CalendarClock className="w-4 h-4 shrink-0 text-amber-400" />
+              <CalendarClock className="w-4 h-4 shrink-0 text-slate-950" />
               <span>Schedule 1-on-1 Executive Discovery Call</span>
             </button>
           )}
@@ -263,7 +299,7 @@ export function FranchisePlansView({
             href="https://wa.me/918091667890?text=Hello%20TrueDeal%20Global%20Partner%20Desk,%20I%20am%20interested%20in%20exploring%20an%20international%20franchise."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg transition-all cursor-pointer"
+            className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold tracking-wide shadow-lg transition-all cursor-pointer"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>WhatsApp Business Desk</span>
@@ -272,9 +308,9 @@ export function FranchisePlansView({
             <button
               type="button"
               onClick={onOpenProspectus}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-200 border border-[#D4AF37]/50 text-sm font-bold transition-all cursor-pointer"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#060911]/90 hover:bg-[#0D1322] text-[#F5D076] border border-[#D4AF37]/50 text-sm font-bold tracking-wide transition-all cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <FileSpreadsheet className="w-4 h-4 shrink-0 text-amber-400" />
               <span>Download 2026 Global Franchise Prospectus</span>
             </button>
           )}
@@ -390,7 +426,7 @@ export function FranchisePlansView({
       <CorporateVideoBriefingSection />
 
       {/* 8 Official TrueDeal Global Franchise Plan Cards Grid - Perfectly Justified for Mobile, Tablet, Laptop, and Desktop */}
-      <div id="plans-catalog" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch scroll-mt-24">
+      <div id="plans-catalog" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch scroll-mt-24">
         {filteredPlans.map((plan) => {
           const isSelected = selectedPlanId === plan.id;
           const displayPrice = formatConvertedPrice(plan.priceINR, currency);
@@ -417,10 +453,10 @@ export function FranchisePlansView({
                   <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{plan.validity}</span>
                 </div>
 
-                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-1.5">
+                <h3 className="font-sans text-xl font-semibold text-slate-900 dark:text-white mb-1.5">
                   {plan.title}
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mb-4 min-h-[36px] leading-relaxed">
+                <p className="font-sans text-sm font-normal text-slate-600 dark:text-slate-200 mb-4 min-h-[40px] leading-relaxed">
                   {plan.subtitle}
                 </p>
 
@@ -429,11 +465,11 @@ export function FranchisePlansView({
                   <span className="text-[10px] text-slate-500 dark:text-gray-400 uppercase tracking-wider block font-semibold">
                     {language === 'hi' ? 'फ़्रैंचाइज़ी प्रवेश शुल्क' : 'Franchise Joining Fee'}
                   </span>
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-2xl sm:text-[26px] font-bold font-mono tabular-nums whitespace-nowrap text-slate-900 dark:text-white">
                       {displayPrice}
                     </span>
-                    <span className="text-[11px] text-slate-500 dark:text-gray-400 font-mono">
+                    <span className="text-[11px] text-slate-600 dark:text-slate-300 font-mono tabular-nums whitespace-nowrap">
                       {altPrice}
                     </span>
                   </div>
@@ -527,14 +563,17 @@ export function FranchisePlansView({
         />
 
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-amber-300">
-            <Globe className="h-3.5 w-3.5 text-amber-400" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-amber-300">
+            <Globe className="h-3.5 w-3.5 text-amber-400 shrink-0" />
             <span>UAE / GCC · USA · UK · Canada · Europe · Australia</span>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
-            Global Franchise Expansion Models
+          <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+            Global Franchise{' '}
+            <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              Expansion Models
+            </span>
           </h2>
-          <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="font-sans text-sm font-normal leading-relaxed text-slate-200 sm:text-base">
             Structured territory partnerships built for international investors, B2B consultancies, and regional operators seeking centralized fulfillment from TRUEDEAL GLOBAL OPC PVT LTD.
           </p>
         </div>
@@ -646,17 +685,17 @@ export function FranchisePlansView({
         <div className="space-y-5">
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end">
             <div className="max-w-3xl space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+              <div className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
                 <Globe className="h-4 w-4" />
                 <span>Unified Portfolio Monetization</span>
               </div>
-              <h2
-                className="text-2xl font-bold text-white sm:text-3xl"
-                style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-              >
-                One Partnership · All 15 TrueDeal Global Portals
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                One Partnership · All 15{' '}
+                <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                  TrueDeal Global Portals
+                </span>
               </h2>
-              <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="font-sans text-sm font-normal leading-relaxed text-slate-200 sm:text-base">
                 Cross-sell enterprise consulting, technology, mobility, lifestyle, and digital services across our 15 specialized portals with centralized corporate execution. Every portal opens in a new browser tab.
               </p>
             </div>
@@ -704,13 +743,10 @@ export function FranchisePlansView({
         {/* Territory Rights & Tier Comparison Matrix */}
         <div className="space-y-4 border-t border-white/10 pt-8">
           <div className="space-y-1">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <div className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
               Institutional Comparison
             </div>
-            <h3
-              className="text-xl font-bold text-white sm:text-2xl"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
+            <h3 className="font-sans text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Territory Rights &amp; Tier Comparison Matrix
             </h3>
             <p className="text-xs text-slate-400">
@@ -752,17 +788,17 @@ export function FranchisePlansView({
       >
         <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-center">
           <div>
-            <div className="mb-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <div className="mb-1 inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
               <Calculator className="h-4 w-4" />
               <span>Unit Economics Simulator</span>
             </div>
-            <h2
-              className="text-2xl font-bold text-white sm:text-3xl"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
-              Illustrative Partner Commission Simulator
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Illustrative Partner{' '}
+              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                Commission Simulator
+              </span>
             </h2>
-            <p className="mt-1 max-w-2xl text-xs text-slate-300 sm:text-sm">
+            <p className="mt-1 max-w-2xl font-sans text-sm font-normal text-slate-200 sm:text-base leading-relaxed">
               Adjust monthly deals closed across Cybersecurity, Overseas Recruitment, Visa Consulting, and E-Commerce to model illustrative partner margin.
             </p>
           </div>
@@ -935,14 +971,14 @@ export function FranchisePlansView({
       {/* 20+ High-Demand Multi-Industry Services */}
       <div className="p-8 sm:p-10 bg-[#001a33] text-white rounded-3xl shadow-xl border border-white/10 space-y-8">
         <div className="max-w-3xl space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 font-sans text-xs font-semibold text-amber-400 uppercase tracking-[0.15em]">
             <Briefcase className="w-4 h-4" />
             <span>Multi-Industry Portfolio</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
             One TrueDeal Franchise · 20+ Business Verticals to Monetize
           </h2>
-          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          <p className="font-sans text-sm sm:text-base font-normal text-slate-200 leading-relaxed">
             TrueDeal Global franchisees can sell and earn commissions across multiple high-demand industries without needing prior technical expertise. Our backend teams execute the deliverables while you earn twice-weekly payouts.
           </p>
         </div>
@@ -973,14 +1009,14 @@ export function FranchisePlansView({
       {/* Global Offices Presence */}
       <div className="p-8 sm:p-10 bg-slate-100 dark:bg-[#002244] rounded-3xl border border-slate-200 dark:border-white/10 shadow-lg space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 font-sans text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.15em]">
             <Building className="w-4 h-4" />
             <span>Worldwide Corporate Footprint</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Headquartered in India · Operating Across 6 Countries
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <p className="font-sans text-sm sm:text-base font-normal text-slate-600 dark:text-slate-200 leading-relaxed">
             TrueDeal Global operates physical headquarters and international representation desks to support partners worldwide.
           </p>
         </div>
@@ -1018,19 +1054,16 @@ export function FranchisePlansView({
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT COLUMN: Editorial Headline & Advisory Summary */}
           <div className="lg:col-span-6 space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] sm:text-xs font-semibold tracking-wider uppercase sm:whitespace-nowrap">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-sans text-xs font-semibold tracking-[0.15em] uppercase sm:whitespace-nowrap">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
               <span>Direct Franchise Support &amp; WhatsApp Desk</span>
             </div>
 
-            <h3
-              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight max-w-lg text-balance"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
+            <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight max-w-lg text-balance">
               Need Guidance Choosing Your Franchise Plan?
             </h3>
 
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            <p className="font-sans text-slate-200 font-normal text-sm sm:text-base leading-relaxed max-w-xl">
               Connect directly with our senior corporate advisory team via WhatsApp, executive
               discovery call, phone, or email. Our global desk typically responds within 5 minutes.
             </p>
@@ -1042,7 +1075,7 @@ export function FranchisePlansView({
             <button
               type="button"
               onClick={() => (onOpenDiscoveryCall ? onOpenDiscoveryCall() : onNavigate?.('contact'))}
-              className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold text-sm rounded-xl px-5 py-3.5 shadow-lg hover:brightness-110 transition-all cursor-pointer text-center"
+              className="w-full min-h-[48px] flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 font-bold tracking-wide text-sm rounded-xl px-5 py-3.5 shadow-lg hover:brightness-110 transition-all cursor-pointer text-center"
             >
               <CalendarClock className="w-4 h-4 shrink-0" />
               <span>Schedule 1-on-1 Discovery Call</span>
@@ -1053,7 +1086,7 @@ export function FranchisePlansView({
               href="https://wa.me/918091667890"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl px-5 py-3.5 shadow-lg transition-all text-center"
+              className="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold tracking-wide text-sm rounded-xl px-5 py-3.5 shadow-lg transition-all text-center"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0 text-white" />
               <span>WhatsApp Business Desk</span>
@@ -1112,10 +1145,10 @@ export function FranchisePlansView({
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>Official Government Registrations & Verified Compliance</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100">
-            Company Legals, Certificates & Banking Credentials
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Company Legals, Certificates &amp; Banking Credentials
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p className="font-sans text-sm sm:text-base font-normal text-slate-600 dark:text-slate-200 leading-relaxed">
             TrueDeal Global operates under full statutory registration with the Ministry of Corporate Affairs (MCA), DPIIT Startup India, and MSME Government of India. Click any document below to inspect in high resolution.
           </p>
         </div>
@@ -1298,10 +1331,10 @@ export function FranchisePlansView({
       {/* Frequently Asked Questions Accordion */}
       <div id="faq" className="max-w-4xl mx-auto space-y-4 scroll-mt-24">
         <div className="text-center space-y-2 mb-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
             Frequently Asked Questions
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p className="font-sans text-sm sm:text-base font-normal text-slate-600 dark:text-slate-200 leading-relaxed">
             Everything you need to know about joining TrueDeal Global Franchise worldwide.
           </p>
         </div>

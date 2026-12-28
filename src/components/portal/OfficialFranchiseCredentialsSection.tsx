@@ -113,23 +113,22 @@ export function OfficialFranchiseCredentialsSection({
 
       {/* Section Header */}
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-[11px] font-bold tracking-[0.15em] uppercase text-[#F5D076]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 font-sans text-xs font-semibold tracking-[0.15em] uppercase text-[#F5D076]">
           <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
           <span>CORPORATE CREDENTIALS &amp; TRUST ANCHOR</span>
         </div>
 
         <h2
           id="official-credentials-heading"
-          className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight text-balance"
-          style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+          className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight text-balance"
         >
           Official Franchise{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5D076] to-[#F59E0B]">
+          <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
             Appointment &amp; Governance
           </span>
         </h2>
 
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto text-balance">
+        <p className="font-sans text-sm sm:text-base font-normal text-slate-200 leading-relaxed max-w-2xl mx-auto text-balance">
           Every registered partner receives a legally authorized, digitally verifiable Certificate
           of Franchise Appointment issued by TRUEDEAL GLOBAL OPC PVT. LTD.
         </p>
@@ -140,13 +139,10 @@ export function OfficialFranchiseCredentialsSection({
         {/* LEFT COLUMN (6/12): Authentic Credentials & Partner Governance Content */}
         <div className="lg:col-span-6 rounded-2xl bg-[#0B101D]/85 backdrop-blur-xl border border-[#D4AF37]/25 p-6 sm:p-8 space-y-6 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.75)]">
           <div className="space-y-2 border-b border-white/[0.08] pb-4">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400 block">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-amber-400 block">
               Institutional Authority &amp; Verification
             </span>
-            <h3
-              className="text-xl sm:text-2xl font-bold text-white leading-snug"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
+            <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-tight text-white leading-snug">
               Recognized Worldwide. Governed Locally.
             </h3>
           </div>
@@ -160,8 +156,8 @@ export function OfficialFranchiseCredentialsSection({
                     <Icon className="w-4 h-4 text-[#F5D076]" />
                   </div>
                   <div className="space-y-0.5 min-w-0">
-                    <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                    <p className="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed">
+                    <h4 className="font-sans text-sm font-semibold text-white">{item.title}</h4>
+                    <p className="font-sans text-sm font-normal text-slate-200 leading-relaxed">
                       {item.body}
                     </p>
                   </div>
@@ -176,7 +172,7 @@ export function OfficialFranchiseCredentialsSection({
               <button
                 type="button"
                 onClick={handleRegister}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 text-[#060911] text-xs sm:text-sm font-extrabold shadow-[0_10px_28px_-8px_rgba(245,158,11,0.55)] transition-all cursor-pointer whitespace-nowrap"
+                className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-xs sm:text-sm font-bold tracking-wide shadow-[0_10px_28px_-8px_rgba(245,158,11,0.55)] transition-all cursor-pointer whitespace-nowrap"
               >
                 <span>Register &amp; Secure Your License</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -185,13 +181,13 @@ export function OfficialFranchiseCredentialsSection({
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4AF37]/40 hover:border-amber-400/70 text-slate-100 hover:text-[#F5D076] text-xs sm:text-sm font-bold backdrop-blur-md transition-all cursor-pointer whitespace-nowrap"
+                className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#060911]/85 hover:bg-white/[0.12] border border-[#D4AF37]/45 hover:border-amber-400/70 text-slate-100 hover:text-[#F5D076] text-xs sm:text-sm font-bold tracking-wide backdrop-blur-md transition-all cursor-pointer whitespace-nowrap"
               >
                 <span>View Sample Certificate 🔍</span>
               </button>
             </div>
 
-            <p className="text-[11px] text-slate-400 text-center sm:text-left font-medium">
+            <p className="text-[11px] text-slate-300 text-center sm:text-left font-medium">
               Issued within 48 hours of successful onboarding and compliance verification.
             </p>
           </div>
@@ -252,7 +248,7 @@ export function OfficialFranchiseCredentialsSection({
             </button>
           </div>
 
-          <p className="text-xs text-slate-300/90 text-center font-medium px-2">
+          <p className="inline-block rounded-full bg-[#060911]/85 border border-amber-500/30 px-4 py-1.5 text-xs text-slate-200 text-center font-medium">
             Sample Specimen • Issued to{' '}
             <strong className="text-[#F5D076] font-semibold">Geetanjali Thakur</strong> (National
             Master Partner)
@@ -298,14 +294,11 @@ export function OfficialFranchiseCredentialsSection({
             {/* Modal Header */}
             <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#D4AF37]/25 bg-[#0B101D]">
               <div className="min-w-0">
-                <h3
-                  className="text-sm sm:text-base font-bold text-[#F5D076] truncate"
-                  style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-                >
+                <h3 className="font-sans text-sm sm:text-base font-semibold text-[#F5D076] truncate">
                   Official Certificate of Franchise Appointment (Specimen)
                 </h3>
-                <p className="text-[11px] text-slate-400 truncate">
-                  CIN: U74999DL2021OPC384129 · Certificate No: TDG-FRAN-2026-8492 · Issued to Geetanjali Thakur
+                <p className="text-[11px] text-slate-300 font-sans font-bold tabular-nums truncate">
+                  CIN: U74999DL2021OPC384129 · Cert. No: TDG-FRAN-2026-8492 · Issued to Geetanjali Thakur
                 </p>
               </div>
 

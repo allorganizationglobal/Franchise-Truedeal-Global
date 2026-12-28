@@ -206,8 +206,7 @@ export function GlobalProspectusModal({
               Institutional Investor Dossier
             </div>
             <h2
-              className="text-lg font-bold text-white sm:text-xl"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+              className="font-display text-lg font-bold text-white sm:text-xl"
             >
               2026 Global Franchise Prospectus
             </h2>
@@ -251,8 +250,7 @@ export function GlobalProspectusModal({
                 <span>UAE/GCC · USA · UK · Canada · Europe · Australia</span>
               </div>
               <h1
-                className="text-2xl font-bold tracking-wide text-white sm:text-3xl"
-                style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+                className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
               >
                 TRUEDEAL GLOBAL OPC PVT LTD
               </h1>
@@ -274,8 +272,7 @@ export function GlobalProspectusModal({
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3
-                className="text-lg font-bold text-amber-200"
-                style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+                className="font-display text-lg font-bold text-amber-200"
               >
                 01. Lifetime Franchise Investment Tiers
               </h3>
@@ -324,8 +321,7 @@ export function GlobalProspectusModal({
           {/* 2. Territory Rights & Tier Comparison Matrix */}
           <section className="space-y-3">
             <h3
-              className="text-lg font-bold text-amber-200"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+              className="font-display text-lg font-bold text-amber-200"
             >
               02. Territory Rights &amp; Partner Governance
             </h3>
@@ -358,8 +354,7 @@ export function GlobalProspectusModal({
           {/* 3. All 15 TrueDeal Global Ecosystem Portals */}
           <section className="space-y-3">
             <h3
-              className="text-lg font-bold text-amber-200"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+              className="font-display text-lg font-bold text-amber-200"
             >
               03. Interconnected 15-Portal Ecosystem
             </h3>

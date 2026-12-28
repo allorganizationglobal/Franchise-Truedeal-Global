@@ -65,16 +65,16 @@ export function Footer({
       <div className="border-b border-white/10 bg-gradient-to-r from-[#060911] via-[#0B101C] to-[#060911] px-4 py-10 lg:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 lg:flex-row">
           <div className="max-w-2xl space-y-2 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-              <ShieldCheck className="h-4 w-4" />
+            <div className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-amber-400">
+              <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>{config.legalName} · Institutional Global Partner Desk</span>
             </div>
-            <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
               {language === 'hi'
                 ? 'पारदर्शी वैश्विक फ़्रैंचाइज़ी साझेदारी'
                 : 'Investor-Ready Global Franchise Partnerships'}
             </h2>
-            <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <p className="font-sans text-sm font-normal leading-relaxed text-slate-200 sm:text-base">
               Serving entrepreneurs and corporate partners across India, UAE/GCC, USA, UK, Canada, Europe, and Australia with SWIFT/wire billing, corporate invoicing, and centralized delivery across 15 specialized portals.
             </p>
           </div>
@@ -84,7 +84,7 @@ export function Footer({
               href="https://wa.me/918091667890?text=Hello%20TrueDeal%20Global%20Partner%20Desk,%20I%20would%20like%20to%20discuss%20global%20franchise%20opportunities."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-emerald-500 sm:w-auto sm:text-sm"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold tracking-wide text-white transition-all hover:bg-emerald-500 sm:w-auto sm:text-sm"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>WhatsApp Business</span>
@@ -93,7 +93,7 @@ export function Footer({
               <button
                 type="button"
                 onClick={() => onOpenDiscoveryCall()}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 transition-all hover:bg-amber-400 sm:w-auto sm:text-sm"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold tracking-wide text-slate-950 transition-all hover:bg-amber-400 sm:w-auto sm:text-sm"
               >
                 <CalendarClock className="h-4 w-4" />
                 <span>Schedule Global Executive Call</span>
@@ -451,14 +451,14 @@ export function Footer({
       </div>
 
       {/* 5. Corporate Copyright & Statutory Notice Bar */}
-      <div className="border-t border-white/10 bg-[#04060C] px-4 py-6 text-[11px] text-slate-400 lg:px-6">
+      <div className="border-t border-white/10 bg-[#04060C] px-4 pt-6 pb-24 text-[11px] text-slate-300 lg:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-center md:text-left">
             <span className="font-bold text-white">TRUEDEAL GLOBAL OPC PVT LTD</span>
             <span className="mx-1.5">·</span>
             <span>DDA Sheds, Okhla Phase – 1, New Delhi, India</span>
-            {config.cin && <span className="ml-2 font-mono">CIN: {config.cin}</span>}
-            {config.gstin && <span className="ml-2 font-mono">GSTIN: {config.gstin}</span>}
+            {config.cin && <span className="ml-2 font-mono tabular-nums text-amber-200">CIN: {config.cin}</span>}
+            {config.gstin && <span className="ml-2 font-mono tabular-nums text-amber-200">GSTIN: {config.gstin}</span>}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
