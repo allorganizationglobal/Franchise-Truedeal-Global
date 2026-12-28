@@ -24,25 +24,28 @@ interface CookieConsentBannerProps {
   onNavigate: (tab: string) => void;
   forceOpen?: boolean;
   onDismissForce?: () => void;
+  onVisibilityChange?: (visible: boolean) => void;
 }
 
 export function CookieConsentBanner({
   onNavigate,
   forceOpen = false,
-  onDismissForce
+  onDismissForce,
+  onVisibilityChange
 }: CookieConsentBannerProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (forceOpen) {
       setVisible(true);
+      onVisibilityChange?.(true);
       return;
     }
     const existing = getSavedCookieConsent();
-    if (!existing) {
-      setVisible(true);
-    }
-  }, [forceOpen]);
+    const shouldShow = !existing;
+    setVisible(shouldShow);
+    onVisibilityChange?.(shouldShow);
+  }, [forceOpen, onVisibilityChange]);
 
   if (!visible) return null;
 
@@ -59,6 +62,7 @@ export function CookieConsentBanner({
       // Ignore storage quota errors cleanly
     }
     setVisible(false);
+    onVisibilityChange?.(false);
     onDismissForce?.();
   };
 
@@ -66,9 +70,9 @@ export function CookieConsentBanner({
     <div
       role="region"
       aria-label="Cookie and Privacy Preferences"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-amber-500/25 bg-[#060911]/95 px-4 py-3 text-slate-200 shadow-[0_-10px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-6"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-amber-500/25 bg-[#060911]/95 py-3 text-slate-200 shadow-[0_-10px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pr-4 sm:flex-row sm:items-center sm:justify-between lg:px-6 sm:pr-56 lg:pr-56">
         <div className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <p>
@@ -104,6 +108,7 @@ export function CookieConsentBanner({
               type="button"
               onClick={() => {
                 setVisible(false);
+                onVisibilityChange?.(false);
                 onDismissForce?.();
               }}
               aria-label="Close cookie preferences"

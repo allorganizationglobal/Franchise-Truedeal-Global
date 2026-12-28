@@ -73,10 +73,12 @@ export function Navbar({
   const [topLangMenuOpen, setTopLangMenuOpen] = useState(false);
   const [desktopLangOpen, setDesktopLangOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
 
   const topLangRef = useRef<HTMLDivElement>(null);
   const desktopLangRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
 
   const isAuthenticatedAdmin = Boolean(currentUser && isUserAdmin(currentUser.email));
 
@@ -91,9 +93,25 @@ export function Navbar({
       if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
         setUserMenuOpen(false);
       }
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setTopLangMenuOpen(false);
+        setDesktopLangOpen(false);
+        setUserMenuOpen(false);
+        setMoreMenuOpen(false);
+        setRoleMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const roles: { id: UserRole; label: string; desc: string; icon: any }[] = [
@@ -109,263 +127,322 @@ export function Navbar({
   const handleNavClick = (tab: string) => {
     onSelectTab(tab);
     setMobileMenuOpen(false);
+    setMoreMenuOpen(false);
   };
+
+  const currencyPillLabel = (code: Currency): string => {
+    switch (code) {
+      case 'INR':
+        return 'INR ₹';
+      case 'USD':
+        return 'USD $';
+      case 'AED':
+        return 'AED';
+      case 'GBP':
+        return 'GBP £';
+      case 'EUR':
+        return 'EUR €';
+      default:
+        return code;
+    }
+  };
+
+  const isMoreActive =
+    currentTab === 'carrom' ||
+    currentTab === 'about' ||
+    (isAuthenticatedAdmin && (currentTab === 'admin' || currentTab === 'analytics'));
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
       {/* Top Corporate International Utility Ribbon */}
-      <div className="bg-[#060911] text-slate-300 border-b border-amber-500/20 text-[11px] font-medium w-full">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-          {/* Left: Global Partner Desk Hours & Identity */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="inline-flex items-center gap-1.5 text-amber-300 font-semibold tracking-wide min-w-0">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span className="hidden xl:inline whitespace-nowrap">
-                Global Desk: 09:00–21:00 IST | 07:30–19:30 GST Dubai | 03:30–15:30 GMT London
-              </span>
-              <span className="hidden md:inline xl:hidden whitespace-nowrap truncate">
-                Global Desk: 09:00–21:00 IST | 07:30–19:30 GST | 03:30–15:30 GMT
-              </span>
-              <span className="md:hidden whitespace-nowrap truncate">TRUEDEAL GLOBAL</span>
-            </div>
+      <div className="bg-[#060911] text-slate-300 border-b border-slate-800/80 py-2 px-4 lg:px-6 w-full">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
+          {/* Left: Global Partner Desk Hours */}
+          <div className="flex items-center gap-1.5 text-amber-300 font-medium tracking-wide min-w-0 max-w-full mr-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span className="truncate hidden sm:inline">
+              Global Desk: 09:00–21:00 IST | 07:30–19:30 GST | 03:30–15:30 GMT
+            </span>
+            <span className="truncate sm:hidden font-semibold">TRUEDEAL GLOBAL</span>
           </div>
 
-          {/* Right: International Phone, Email, 5-Currency Toggle, Language, Sync, Dark Mode */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a
-              href="tel:+918091667890"
-              className="hidden lg:inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors py-0.5 text-[11px] whitespace-nowrap"
-              title="International Partner Desk: +91-8091667890"
-            >
-              <Phone className="w-3 h-3 text-amber-400 shrink-0" />
-              <span className="font-mono font-semibold tabular-nums">+91-8091667890</span>
-            </a>
+          {/* Center-right Contacts & Right Controls */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0 ml-auto">
+            {/* Contacts */}
+            <div className="flex items-center gap-4 shrink-0">
+              <a
+                href="tel:+918091667890"
+                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0"
+                title="International Partner Desk: +91-8091667890"
+              >
+                <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="font-mono font-semibold tabular-nums">+91-8091667890</span>
+              </a>
 
-            <span className="text-slate-700 hidden lg:inline">|</span>
+              <a
+                href="mailto:info@truedealglobal.com"
+                className="hidden md:inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
+                title="Corporate Email: info@truedealglobal.com"
+              >
+                <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>info@truedealglobal.com</span>
+              </a>
+            </div>
 
-            <a
-              href="mailto:info@truedealglobal.com"
-              className="hidden xl:inline-flex items-center gap-1 text-slate-300 hover:text-amber-200 transition-colors py-0.5 text-[11px] whitespace-nowrap"
-              title="Corporate Email: info@truedealglobal.com"
-            >
-              <Mail className="w-3 h-3 text-amber-400 shrink-0" />
-              <span>info@truedealglobal.com</span>
-            </a>
+            {/* Right Controls: Language + Currency Pills + Sync + Theme */}
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Language Switcher Dropdown */}
+              <div className="relative shrink-0" ref={topLangRef}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopLangMenuOpen(!topLangMenuOpen);
+                    setDesktopLangOpen(false);
+                    setRoleMenuOpen(false);
+                    setMoreMenuOpen(false);
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-xs font-semibold text-slate-200 hover:text-white hover:border-slate-500 transition-all cursor-pointer whitespace-nowrap"
+                  title="Change Language"
+                >
+                  <Globe className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{language === 'hi' ? 'हिन्दी' : 'EN'}</span>
+                  <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${topLangMenuOpen ? 'rotate-180' : ''}`} />
+                </button>
 
-            <span className="text-slate-700 hidden xl:inline">|</span>
+                {topLangMenuOpen && (
+                  <div className="absolute right-0 mt-1.5 w-48 bg-slate-950/98 backdrop-blur-md border border-slate-800 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
+                    <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                      {t('nav.selectLanguage')}
+                    </div>
+                    <div className="space-y-1 mt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLanguage('en');
+                          setTopLangMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+                          language === 'en'
+                            ? 'bg-indigo-950/80 border border-indigo-700/70 text-indigo-200 font-bold'
+                            : 'text-slate-300 hover:bg-slate-900'
+                        }`}
+                      >
+                        <span>English</span>
+                        {language === 'en' && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLanguage('hi');
+                          setTopLangMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+                          language === 'hi'
+                            ? 'bg-indigo-950/80 border border-indigo-700/70 text-indigo-200 font-bold'
+                            : 'text-slate-300 hover:bg-slate-900'
+                        }`}
+                      >
+                        <span>हिन्दी (Hindi)</span>
+                        {language === 'hi' && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
 
-            <a
-              href="https://wa.me/918091667890?text=Hello%20TRUEDEAL%20GLOBAL%20Team,%20I%20would%20like%20information%20about%20international%20franchise%20packages."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 hover:text-white transition-all text-[10px] font-bold cursor-pointer shrink-0 whitespace-nowrap"
-              title="WhatsApp Business Desk: +91-8091667890"
-            >
-              <WhatsAppIcon className="w-3 h-3 text-emerald-400 shrink-0" />
-              <span>WhatsApp</span>
-            </a>
+              {/* Multi-Currency Switcher Pills (INR ₹ | USD $ | AED | GBP £ | EUR €) */}
+              <div
+                role="group"
+                aria-label="Select display currency"
+                className="inline-flex items-center bg-white/[0.04] border border-amber-500/25 rounded-md p-0.5 text-[11px] shrink-0"
+              >
+                {CURRENCY_LIST.map((code) => {
+                  const meta = CURRENCY_META[code];
+                  const isActive = currency === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => onToggleCurrency(code)}
+                      className={`px-2 sm:px-2.5 py-1 rounded transition-all font-semibold cursor-pointer whitespace-nowrap shrink-0 leading-none ${
+                        isActive
+                          ? 'bg-amber-500 text-slate-950 font-bold'
+                          : 'text-slate-300 hover:text-amber-200'
+                      }`}
+                      title={`${meta.label} — ${meta.regionHint}`}
+                    >
+                      <span className="hidden sm:inline">{currencyPillLabel(code)}</span>
+                      <span className="sm:hidden">{code === 'AED' ? 'AED' : meta.symbol}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-            {/* Language Switcher Dropdown */}
-            <div className="relative" ref={topLangRef}>
+              {/* Sync indicator */}
               <button
                 type="button"
-                onClick={() => {
-                  setTopLangMenuOpen(!topLangMenuOpen);
-                  setDesktopLangOpen(false);
-                  setRoleMenuOpen(false);
-                }}
-                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700/80 text-[10px] font-semibold text-slate-200 hover:text-white hover:border-slate-500 transition-all cursor-pointer"
-                title="Change Language"
+                onClick={onOpenSyncModal}
+                title={isOffline ? 'Offline Mode Active' : 'Connection & Sync Status'}
+                className={`hidden sm:inline-flex items-center gap-1 p-1 rounded transition-colors cursor-pointer shrink-0 ${
+                  isOffline
+                    ? 'bg-amber-950/80 text-amber-300 border border-amber-800'
+                    : 'text-slate-400 hover:text-emerald-400'
+                }`}
               >
-                <Globe className="w-3 h-3 text-amber-400 shrink-0" />
-                <span className="font-medium">{language === 'hi' ? 'हिन्दी' : 'EN'}</span>
-                <ChevronDown className={`w-2.5 h-2.5 text-slate-400 transition-transform ${topLangMenuOpen ? 'rotate-180' : ''}`} />
+                {isOffline ? <WifiOff className="w-3.5 h-3.5 text-amber-400" /> : <Wifi className="w-3.5 h-3.5 text-emerald-400" />}
+                {pendingSyncCount > 0 && (
+                  <span className="bg-indigo-500 text-white px-1 rounded-full font-mono text-[9px]">
+                    {pendingSyncCount}
+                  </span>
+                )}
               </button>
 
-              {topLangMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-56 bg-slate-950/98 backdrop-blur-md border border-slate-800 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
-                  <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800">
-                    {t('nav.selectLanguage')}
-                  </div>
-                  <div className="space-y-1 mt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLanguage('en');
-                        setTopLangMenuOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
-                        language === 'en'
-                          ? 'bg-indigo-950/80 border border-indigo-700/70 text-indigo-200 font-bold'
-                          : 'text-slate-300 hover:bg-slate-900'
-                      }`}
-                    >
-                      <span>English</span>
-                      {language === 'en' && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLanguage('hi');
-                        setTopLangMenuOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
-                        language === 'hi'
-                          ? 'bg-indigo-950/80 border border-indigo-700/70 text-indigo-200 font-bold'
-                          : 'text-slate-300 hover:bg-slate-900'
-                      }`}
-                    >
-                      <span>हिन्दी (Hindi)</span>
-                      {language === 'hi' && <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
-                    </button>
-                  </div>
-                </div>
-              )}
+              {/* Theme Toggle */}
+              <button
+                type="button"
+                onClick={onToggleDarkMode}
+                className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              >
+                {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
             </div>
-
-            {/* Multi-Currency Switcher (INR | USD | AED | GBP | EUR) */}
-            <div
-              role="group"
-              aria-label="Select display currency"
-              className="inline-flex items-center bg-white/[0.04] border border-amber-500/25 rounded-md p-0.5 text-[10px]"
-            >
-              {CURRENCY_LIST.map((code) => {
-                const meta = CURRENCY_META[code];
-                const isActive = currency === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => onToggleCurrency(code)}
-                    className={`px-1.5 sm:px-2 py-0.5 rounded transition-all font-semibold cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-amber-500 text-slate-950 font-bold'
-                        : 'text-slate-300 hover:text-amber-200'
-                    }`}
-                    title={`${meta.label} — ${meta.regionHint}`}
-                  >
-                    <span className="hidden sm:inline">{code} {meta.symbol}</span>
-                    <span className="sm:hidden">{meta.symbol}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Sync indicator */}
-            <button
-              type="button"
-              onClick={onOpenSyncModal}
-              title={isOffline ? 'Offline Mode Active' : 'Connection & Sync Status'}
-              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] transition-colors cursor-pointer ${
-                isOffline
-                  ? 'bg-amber-950/80 text-amber-300 border border-amber-800'
-                  : 'text-slate-400 hover:text-emerald-400'
-              }`}
-            >
-              {isOffline ? <WifiOff className="w-3 h-3 text-amber-400" /> : <Wifi className="w-3 h-3 text-emerald-400" />}
-              {pendingSyncCount > 0 && (
-                <span className="bg-indigo-500 text-white px-1 rounded-full font-mono text-[9px]">
-                  {pendingSyncCount}
-                </span>
-              )}
-            </button>
-
-            {/* Theme Toggle */}
-            <button
-              type="button"
-              onClick={onToggleDarkMode}
-              className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
-              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
       <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 w-full">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 min-h-[4rem] py-2">
-            {/* Brand Emblem */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('plans')}
-              className="flex items-center gap-2 sm:gap-2.5 text-left shrink-0 group focus:outline-none cursor-pointer"
-            >
-              <img
-                src="/assets/truedeal_logo.png"
-                alt="TRUEDEAL GLOBAL OPC PVT LTD Logo"
-                className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
-              />
-              <div className="flex flex-col">
-                <span className="text-sm sm:text-base font-black tracking-tight text-slate-950 dark:text-white leading-none">
-                  {t('brand.name')}
-                </span>
-                <div className="flex items-center gap-1.5 mt-0.5 text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                  <span>{t('brand.type')}</span>
-                  <span>·</span>
-                  <span className="text-indigo-600 dark:text-indigo-400">{t('brand.sub')}</span>
-                </div>
-              </div>
-            </button>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 min-h-[4rem] py-2">
+          {/* Left Brand Block (compact) */}
+          <button
+            type="button"
+            onClick={() => handleNavClick('plans')}
+            className="flex items-center gap-2 text-left shrink-0 group focus:outline-none cursor-pointer"
+          >
+            <img
+              src="/assets/truedeal_logo.png"
+              alt="TRUEDEAL GLOBAL OPC PVT LTD Logo"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
+            />
+            <div className="flex flex-col leading-none">
+              <span className="text-sm font-black tracking-tight text-slate-950 dark:text-white whitespace-nowrap">
+                {t('brand.name')}
+              </span>
+              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                {t('brand.type')} <span className="text-slate-400">·</span>{' '}
+                <span className="text-amber-600 dark:text-amber-400">{t('brand.sub')}</span>
+              </span>
+            </div>
+          </button>
 
-            {/* Primary Customer Navigation */}
-            <nav className="hidden lg:flex items-center gap-2 xl:gap-3.5 text-xs xl:text-[13px] font-semibold text-slate-600 dark:text-slate-300">
-              {[
-                { id: 'plans', label: t('nav.plans') },
-                { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
-                { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
-                { id: 'carrom', label: language === 'hi' ? 'रॉयल कैरम' : 'Royal Carrom' },
-                { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
-                { id: 'apply', label: t('nav.apply') },
-                { id: 'tracker', label: t('nav.tracker') },
-                { id: 'about', label: language === 'hi' ? 'हमारे बारे में' : 'About' },
-                { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact' }
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1 px-1 cursor-pointer whitespace-nowrap shrink-0 ${
-                    currentTab === item.id ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {currentTab === item.id && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 dark:bg-indigo-400 rounded-full" />
+          {/* Center Navigation Links (6 primary + More dropdown, shown >= 1180px) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden min-[1180px]:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap"
+          >
+            {[
+              { id: 'plans', label: t('nav.plans') },
+              { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
+              { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
+              { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
+              { id: 'tracker', label: t('nav.tracker') },
+              { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact' }
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  currentTab === item.id ? 'text-amber-600 dark:text-amber-400 font-bold' : ''
+                }`}
+              >
+                <span>{item.label}</span>
+                {currentTab === item.id && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-500 rounded-full" />
+                )}
+              </button>
+            ))}
+
+            {/* More Dropdown (Secondary Links: Royal Carrom, About, + Admin/Analytics when signed in as admin) */}
+            <div className="relative shrink-0" ref={moreMenuRef}>
+              <button
+                type="button"
+                aria-expanded={moreMenuOpen}
+                onClick={() => {
+                  setMoreMenuOpen(!moreMenuOpen);
+                  setTopLangMenuOpen(false);
+                  setRoleMenuOpen(false);
+                }}
+                className={`inline-flex items-center gap-1 py-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap ${
+                  isMoreActive ? 'text-amber-600 dark:text-amber-400 font-bold' : ''
+                }`}
+              >
+                <span>{language === 'hi' ? 'अधिक' : 'More'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${moreMenuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {moreMenuOpen && (
+                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-[#0B101D] border border-slate-200 dark:border-amber-500/25 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('carrom')}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                      currentTab === 'carrom'
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    <span>{language === 'hi' ? 'रॉयल कैरम' : 'Royal Carrom'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('about')}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                      currentTab === 'about'
+                        ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    <span>{language === 'hi' ? 'हमारे बारे में' : 'About'}</span>
+                  </button>
+
+                  {isAuthenticatedAdmin && (
+                    <div className="mt-1 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick('admin')}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                          currentTab === 'admin'
+                            ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                            : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'
+                        }`}
+                      >
+                        <span>{t('nav.admin')}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick('analytics')}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                          currentTab === 'analytics'
+                            ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                            : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'
+                        }`}
+                      >
+                        <span>{t('nav.analytics')}</span>
+                      </button>
+                    </div>
                   )}
-                </button>
-              ))}
-
-              {/* Admin & Analytics shown in main bar ONLY for authenticated admins */}
-              {isAuthenticatedAdmin && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick('admin')}
-                    className={`hover:text-slate-950 dark:hover:text-white transition-colors py-1 px-1 cursor-pointer whitespace-nowrap ${
-                      currentTab === 'admin' ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''
-                    }`}
-                  >
-                    <span>{t('nav.admin')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick('analytics')}
-                    className={`hover:text-slate-950 dark:hover:text-white transition-colors py-1 px-1 cursor-pointer whitespace-nowrap ${
-                      currentTab === 'analytics' ? 'text-indigo-600 dark:text-indigo-400 font-bold' : ''
-                    }`}
-                  >
-                    <span>{t('nav.analytics')}</span>
-                  </button>
-                </>
+                </div>
               )}
-            </nav>
+            </div>
+          </nav>
 
-            {/* Right Controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Right Action Cluster */}
+          <div className="shrink-0 flex items-center gap-2.5">
               {/* Google Sign In / Authenticated Profile */}
               {currentUser ? (
                 <div className="relative" ref={userMenuRef}>
@@ -439,7 +516,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={onSignInGoogle}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:border-indigo-400 dark:hover:border-indigo-500 transition-all cursor-pointer shrink-0"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:border-amber-400 dark:hover:border-amber-500 transition-all cursor-pointer shrink-0 whitespace-nowrap"
                   title="Sign In with Google"
                 >
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -467,7 +544,7 @@ export function Navbar({
 
               {/* RBAC Role Switcher — RESTRICTED strictly to authenticated admins */}
               {isAuthenticatedAdmin && (
-                <div className="relative hidden xl:block shrink-0">
+                <div className="relative hidden 2xl:block shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -515,11 +592,11 @@ export function Navbar({
                 </div>
               )}
 
-              {/* Primary CTA Button */}
+              {/* Primary Gold/Amber CTA Button */}
               <button
                 type="button"
                 onClick={() => handleNavClick(isAuthenticatedAdmin && userRole !== 'applicant' ? 'admin' : 'apply')}
-                className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-bold text-xs text-white bg-indigo-600 hover:bg-indigo-700 transition-all shadow-sm flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2 rounded-full font-bold text-xs text-[#060911] bg-gradient-to-r from-[#D4AF37] via-[#E5BE4D] to-[#F59E0B] hover:brightness-110 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)] flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <span className="whitespace-nowrap hidden sm:inline">
                   {isAuthenticatedAdmin && userRole !== 'applicant' ? t('nav.ctaDirector') : t('nav.ctaApplicant')}
@@ -527,25 +604,26 @@ export function Navbar({
                 <span className="whitespace-nowrap sm:hidden">
                   {isAuthenticatedAdmin && userRole !== 'applicant' ? 'Admin' : language === 'hi' ? 'आवेदन' : 'Apply'}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
 
-              {/* Mobile Hamburger */}
+              {/* Mobile / Tablet / Small-Laptop Hamburger (< 1180px) */}
               <button
                 type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                className="min-[1180px]:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                 title="Toggle Menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
-          </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile / Tablet Navigation Drawer (< 1180px) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-3">
+          <div className="min-[1180px]:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-3 max-h-[calc(100vh-7rem)] overflow-y-auto">
             {/* Google Auth Status on Mobile */}
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
               {currentUser ? (
@@ -664,11 +742,11 @@ export function Navbar({
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Global Partner Desk</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <a
-                  href="tel:+918091867890"
+                  href="tel:+918091667890"
                   className="flex items-center gap-2 p-2 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-semibold"
                 >
                   <Phone className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>+91-8091867890</span>
+                  <span>+91-8091667890</span>
                 </a>
                 <a
                   href="mailto:info@truedealglobal.com"
@@ -678,8 +756,17 @@ export function Navbar({
                   <span>info@truedealglobal.com</span>
                 </a>
               </div>
+              <a
+                href="https://wa.me/918091667890?text=Hello%20TRUEDEAL%20GLOBAL%20Team,%20I%20would%20like%20information%20about%20international%20franchise%20packages."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 p-2 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-semibold text-xs"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>WhatsApp Business Desk (+91-8091667890)</span>
+              </a>
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                09:00–21:00 IST | 07:30–19:30 GST (Dubai) | 03:30–15:30 GMT (London)
+                09:00–21:00 IST | 07:30–19:30 GST | 03:30–15:30 GMT
               </p>
             </div>
 

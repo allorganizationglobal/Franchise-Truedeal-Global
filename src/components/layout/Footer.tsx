@@ -62,7 +62,7 @@ export function Footer({
       }`}
     >
       {/* 1. Executive Global Onboarding Banner */}
-      <div className="border-b border-white/10 bg-gradient-to-r from-[#060911] via-[#0B101C] to-[#060911] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="border-b border-white/10 bg-gradient-to-r from-[#060911] via-[#0B101C] to-[#060911] px-4 py-10 lg:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 lg:flex-row">
           <div className="max-w-2xl space-y-2 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
@@ -113,7 +113,7 @@ export function Footer({
       </div>
 
       {/* 2. Verifiable Corporate Registration Credentials Strip */}
-      <div className="border-b border-white/10 bg-white/[0.02] px-4 py-4 sm:px-6 lg:px-8">
+      <div className="border-b border-white/10 bg-white/[0.02] px-4 py-4 lg:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-amber-300">
             <ShieldCheck className="h-4 w-4 text-amber-400" />
@@ -132,7 +132,7 @@ export function Footer({
       </div>
 
       {/* 3. Institutional 5-Column Directory */}
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {/* Column 1: International Legal & Compliance Policies (All 10 Mandatory + Earnings Disclosure) */}
           <div className="space-y-3.5">
@@ -451,7 +451,7 @@ export function Footer({
       </div>
 
       {/* 5. Corporate Copyright & Statutory Notice Bar */}
-      <div className="border-t border-white/10 bg-[#04060C] px-4 py-6 text-[11px] text-slate-400 sm:px-6 lg:px-8">
+      <div className="border-t border-white/10 bg-[#04060C] px-4 py-6 text-[11px] text-slate-400 lg:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-center md:text-left">
             <span className="font-bold text-white">TRUEDEAL GLOBAL OPC PVT LTD</span>

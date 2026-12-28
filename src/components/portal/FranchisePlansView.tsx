@@ -180,7 +180,7 @@ export function FranchisePlansView({
   ];
 
   return (
-    <div className="space-y-20 py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="space-y-20 py-8 max-w-7xl mx-auto px-4 lg:px-6">
       {/* Hero Section */}
       <div className="text-center max-w-4xl mx-auto space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 shadow-xs">

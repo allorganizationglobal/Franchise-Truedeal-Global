@@ -178,6 +178,7 @@ export default function App() {
   const [discoveryPreset, setDiscoveryPreset] = useState<DiscoveryCallPreset | null>(null);
   const [prospectusOpen, setProspectusOpen] = useState(false);
   const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
+  const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
 
   const handleOpenDiscoveryCall = (preset?: DiscoveryCallPreset) => {
     setDiscoveryPreset(preset || null);
@@ -728,10 +729,11 @@ export default function App() {
         onNavigate={handleNavigate}
         forceOpen={cookiePrefsOpen}
         onDismissForce={() => setCookiePrefsOpen(false)}
+        onVisibilityChange={setCookieBannerVisible}
       />
 
       {/* Instant WhatsApp & Helpline Floating Connector */}
-      <WhatsAppSupportWidget />
+      <WhatsAppSupportWidget cookieBannerVisible={cookieBannerVisible} />
     </div>
   );
 }
