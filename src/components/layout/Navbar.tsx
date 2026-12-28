@@ -323,23 +323,23 @@ export function Navbar({
       {/* Main Navigation Bar (Fixed h-20, zero wrapping or clipping) */}
       <div className="bg-white/95 dark:bg-[#060911]/95 backdrop-blur-xl border-b border-slate-200 dark:border-amber-500/20 w-full">
         <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 h-20">
-          {/* Left Brand Block (compact) */}
+          {/* Left Brand Block (uncropped 16:9 logo + compact wordmark) */}
           <button
             type="button"
             onClick={() => handleNavClick('plans')}
-            className="flex items-center gap-2 text-left shrink-0 group focus:outline-none cursor-pointer"
+            className="flex items-center gap-2 text-left shrink-0 group focus:outline-none cursor-pointer min-w-0"
           >
             <AnimatedBrandLogo
-              variant="rounded"
-              className="w-12 h-12 transition-transform duration-300 group-hover:scale-105"
-              videoClassName="scale-[1.18]"
+              variant="compact"
+              fit="contain"
+              className="w-[71px] h-[40px] sm:w-[86px] sm:h-[48px] transition-transform duration-300 group-hover:scale-105"
               alt="TRUEDEAL GLOBAL OPC PVT LTD Logo"
             />
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-sm sm:text-[15px] font-bold tracking-tight text-slate-950 dark:bg-gradient-to-r dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 dark:bg-clip-text dark:text-transparent whitespace-nowrap">
+            <div className="flex flex-col leading-none min-w-0">
+              <span className="font-display text-xs sm:text-[15px] font-bold tracking-normal text-slate-950 dark:bg-gradient-to-r dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 dark:bg-clip-text dark:text-transparent whitespace-nowrap">
                 {t('brand.name')}
               </span>
-              <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 mt-1 whitespace-nowrap">
+              <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 mt-1 whitespace-nowrap truncate max-w-[125px] sm:max-w-none">
                 {t('brand.type')} <span className="text-slate-400">·</span>{' '}
                 <span className="text-amber-700 dark:text-amber-400">{t('brand.sub')}</span>
               </span>

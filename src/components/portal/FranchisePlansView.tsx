@@ -185,12 +185,13 @@ export function FranchisePlansView({
     <div className="space-y-20 py-8 max-w-7xl mx-auto px-4 lg:px-6">
       {/* Hero Section */}
       <div className="text-center max-w-4xl mx-auto space-y-6">
-        {/* Animated 3D Brand Crest Medallion */}
+        {/* Animated 3D Brand Crest Showcase (Full Uncropped Frame) */}
         <div className="flex justify-center pt-1 px-2">
           <AnimatedBrandLogo
             variant="rounded"
+            fit="contain"
             glow
-            className="w-full max-w-[300px] sm:max-w-[380px] aspect-video"
+            className="w-full max-w-[340px] sm:max-w-[520px] lg:max-w-[600px] aspect-video"
             alt="TRUEDEAL GLOBAL Official Animated 3D Brand Crest"
           />
         </div>

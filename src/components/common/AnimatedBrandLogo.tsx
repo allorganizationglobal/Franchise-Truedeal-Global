@@ -2,11 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 
 /**
  * Default animated 3D brand logo video bundled in /public/assets/aistudio/.
- * Can be overridden at deploy time via VITE_ANIMATED_LOGO_URL.
+ * Native resolution: 1920x1080 Full HD (16:9) with balanced safe margins.
+ * Can be overridden via VITE_ANIMATED_LOGO_URL.
  */
 export const ANIMATED_LOGO_VIDEO_URL: string =
   (import.meta.env.VITE_ANIMATED_LOGO_URL as string | undefined)?.trim() ||
-  '/assets/aistudio/Untitled_design__2__c714d211.mp4';
+  '/assets/aistudio/TRUEDEAL_GLOBAL_Animated_Logo_FullHD_63686b97.mp4';
 
 export const BRAND_LOGO_POSTER = '/assets/truedeal_logo.png';
 
@@ -15,17 +16,19 @@ interface AnimatedBrandLogoProps {
   src?: string;
   /** Override poster/fallback image path */
   poster?: string;
-  /** Shape of the gold-rimmed obsidian medallion frame */
-  variant?: 'rounded' | 'circle';
+  /** Frame corner style */
+  variant?: 'rounded' | 'compact' | 'circle';
+  /** Video fit mode: defaults to 'contain' so every pixel stays visible */
+  fit?: 'contain' | 'cover';
   /** Blending mode: use 'normal' for full-frame rich backdrops, 'screen' for pure black backgrounds */
   blendMode?: 'normal' | 'screen';
-  /** Additional sizing / positioning classes (e.g. w-12 h-12 or aspect-video w-full max-w-[360px]) */
+  /** Additional sizing / positioning classes on the outer frame */
   className?: string;
   /** Accessible label for the brand emblem */
   alt?: string;
   /** Show an extra ambient champagne-gold halo behind the frame */
   glow?: boolean;
-  /** Optional subtle zoom class for tight square medallions */
+  /** Optional extra classes on the video element */
   videoClassName?: string;
 }
 
@@ -33,8 +36,9 @@ export function AnimatedBrandLogo({
   src = ANIMATED_LOGO_VIDEO_URL,
   poster = BRAND_LOGO_POSTER,
   variant = 'rounded',
+  fit = 'contain',
   blendMode = 'normal',
-  className = 'w-12 h-12',
+  className = 'w-[71px] h-[40px]',
   alt = 'TRUEDEAL GLOBAL Animated 3D Brand Logo',
   glow = false,
   videoClassName = ''
@@ -64,7 +68,13 @@ export function AnimatedBrandLogo({
     }
   }, [showVideo, src]);
 
-  const shapeClass = variant === 'circle' ? 'rounded-full' : 'rounded-2xl';
+  const shapeClass =
+    variant === 'circle'
+      ? 'rounded-full'
+      : variant === 'compact'
+        ? 'rounded-lg'
+        : 'rounded-2xl';
+  const fitClass = fit === 'cover' ? 'object-cover' : 'object-contain';
   const blendClass = blendMode === 'screen' ? 'mix-blend-screen' : '';
 
   return (
@@ -77,7 +87,7 @@ export function AnimatedBrandLogo({
       )}
 
       <div
-        className={`relative w-full h-full ${shapeClass} bg-[#060911] border border-amber-500/40 shadow-[0_0_28px_rgba(212,175,55,0.24)] overflow-hidden flex items-center justify-center`}
+        className={`relative w-full h-full ${shapeClass} bg-[#060911] border border-amber-500/45 shadow-[0_0_26px_rgba(212,175,55,0.22)] overflow-hidden flex items-center justify-center`}
       >
         {showVideo ? (
           <video
@@ -93,7 +103,7 @@ export function AnimatedBrandLogo({
             controlsList="nodownload nofullscreen noremoteplayback"
             aria-label={alt}
             onError={() => setVideoFailed(true)}
-            className={`w-full h-full object-cover object-center ${blendClass} pointer-events-none select-none ${videoClassName}`}
+            className={`block w-full h-full ${fitClass} object-center ${blendClass} pointer-events-none select-none ${videoClassName}`}
           />
         ) : (
           <img
@@ -103,10 +113,10 @@ export function AnimatedBrandLogo({
           />
         )}
 
-        {/* Subtle Inner Gold Specular Rim */}
+        {/* Crisp Hairline Gold Inner Rim */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 ${shapeClass} ring-1 ring-inset ring-amber-200/20 shadow-[inset_0_0_18px_rgba(6,9,17,0.35)]`}
+          className={`pointer-events-none absolute inset-0 ${shapeClass} ring-1 ring-inset ring-amber-200/15`}
         />
       </div>
     </div>
