@@ -47,6 +47,9 @@ import { Currency } from '../../types/franchise';
 import { SuccessStoriesSection } from './SuccessStoriesSection';
 import { CorporateVideoBriefingSection } from './CorporateVideoBriefingSection';
 import { OfficialFranchiseCredentialsSection } from './OfficialFranchiseCredentialsSection';
+import { TerritoryAvailabilityChecker } from './TerritoryAvailabilityChecker';
+import { PartnerRoiCalculatorSection } from './PartnerRoiCalculatorSection';
+import { OnboardingRoadmapSection } from './OnboardingRoadmapSection';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -425,6 +428,29 @@ export function FranchisePlansView({
 
       {/* Official Corporate & Franchise Video Briefing Section */}
       <CorporateVideoBriefingSection />
+
+      {/* Module 1: Live Global Territory Availability Checker */}
+      <TerritoryAvailabilityChecker
+        onScrollToPlans={() =>
+          document.getElementById('plans-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      />
+
+      {/* Module 2: Interactive Partner Commission & ROI Calculator */}
+      <PartnerRoiCalculatorSection
+        currency={currency}
+        onScrollToPlans={() =>
+          document.getElementById('plans-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      />
+
+      {/* Module 3: Streamlined 3-Step 48-Hour Partner Onboarding Roadmap */}
+      <OnboardingRoadmapSection
+        currency={currency}
+        onScrollToPlans={() =>
+          document.getElementById('plans-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      />
 
       {/* 8 Official TrueDeal Global Franchise Plan Cards Grid - Perfectly Justified for Mobile, Tablet, Laptop, and Desktop */}
       <div id="plans-catalog" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch scroll-mt-24">

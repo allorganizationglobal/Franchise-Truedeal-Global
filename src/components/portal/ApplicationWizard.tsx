@@ -46,6 +46,7 @@ import {
   setStoredReferralCode,
   normalizeReferralCodeClient
 } from '../../utils/referralTracking';
+import { RESERVED_TERRITORY_STORAGE_KEY } from './TerritoryAvailabilityChecker';
 import confetti from 'canvas-confetti';
 
 interface ApplicationWizardProps {
@@ -94,6 +95,19 @@ export function ApplicationWizard({
   const [postalCode, setPostalCode] = useState('');
   const [referralCode, setReferralCode] = useState<string>(() => getStoredReferralCode());
   const [referralAutoApplied] = useState<boolean>(() => Boolean(getStoredReferralCode()));
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(RESERVED_TERRITORY_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { territoryLabel?: string; city?: string; country?: string };
+      if (parsed.territoryLabel) setTerritoryRequested(parsed.territoryLabel);
+      if (parsed.city) setCity(parsed.city);
+      if (parsed.country) setCountry(parsed.country);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // Biometric Enrollment State
   const [showBiometricSetupModal, setShowBiometricSetupModal] = useState<boolean>(false);
