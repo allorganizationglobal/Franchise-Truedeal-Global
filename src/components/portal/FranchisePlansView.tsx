@@ -34,7 +34,6 @@ import {
 } from 'lucide-react';
 import { FranchiseStorageService } from '../../services/storage';
 import { calculateFeeBreakdownINR } from '../../config/complianceConfig';
-import { ECOSYSTEM_PORTALS } from '../../config/ecosystemPortals';
 import { TERRITORY_MATRIX_ROWS } from '../common/GlobalProspectusModal';
 import { AnimatedBrandLogo } from '../common/AnimatedBrandLogo';
 import {
@@ -50,6 +49,8 @@ import { OfficialFranchiseCredentialsSection } from './OfficialFranchiseCredenti
 import { TerritoryAvailabilityChecker } from './TerritoryAvailabilityChecker';
 import { PartnerRoiCalculatorSection } from './PartnerRoiCalculatorSection';
 import { OnboardingRoadmapSection } from './OnboardingRoadmapSection';
+import { EcosystemExplorerSection } from './EcosystemExplorerSection';
+import { ExecutiveFaqSection } from './ExecutiveFaqSection';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -708,64 +709,10 @@ export function FranchisePlansView({
 
       {/* 3.5. Interactive 15-Portal Ecosystem & Territory Exclusivity Matrix */}
       <section className="rounded-3xl border border-[#D4AF37]/25 bg-[#060911] p-6 text-slate-100 shadow-2xl space-y-10 sm:p-8 lg:p-10">
-        {/* 15-Portal Grid */}
-        <div className="space-y-5">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end">
-            <div className="max-w-3xl space-y-1.5">
-              <div className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-[#D4AF37]">
-                <Globe className="h-4 w-4" />
-                <span>Unified Portfolio Monetization</span>
-              </div>
-              <h2 className="font-display text-2xl font-bold leading-[1.28] tracking-normal text-white sm:text-4xl">
-                One Partnership · All 15{' '}
-                <span className="inline-block pb-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                  TrueDeal Global Portals
-                </span>
-              </h2>
-              <p className="font-sans text-sm font-normal leading-relaxed text-slate-200 sm:text-base">
-                Cross-sell enterprise consulting, technology, mobility, lifestyle, and digital services across our 15 specialized portals with centralized corporate execution. Every portal opens in a new browser tab.
-              </p>
-            </div>
-            {onNavigate && (
-              <button
-                type="button"
-                onClick={() => onNavigate('ecosystem')}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-white/[0.04] px-4 py-2 text-xs font-bold text-[#F5D076] transition-colors hover:bg-amber-500/15"
-              >
-                <span>Open Full Ecosystem Showcase</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {ECOSYSTEM_PORTALS.map((portal) => (
-              <a
-                key={portal.id}
-                href={portal.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:bg-amber-500/[0.06]"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#D4AF37]">
-                    <span>{portal.indexLabel}</span>
-                    <ExternalLink className="h-3 w-3 opacity-70 transition-opacity group-hover:opacity-100" />
-                  </div>
-                  <div className="text-xs font-bold text-white group-hover:text-[#F5D076]">
-                    {portal.title}
-                  </div>
-                  <div className="line-clamp-2 text-[11px] leading-snug text-slate-400">
-                    {portal.description}
-                  </div>
-                </div>
-                <div className="mt-3 truncate border-t border-white/[0.06] pt-2 font-mono text-[10px] text-slate-400 group-hover:text-amber-300/90">
-                  {portal.domain}
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+        {/* Interactive 15-Portal Global Ecosystem & Partner Revenue Explorer */}
+        <EcosystemExplorerSection
+          onOpenFullEcosystem={onNavigate ? () => onNavigate('ecosystem') : undefined}
+        />
 
         {/* Territory Rights & Tier Comparison Matrix */}
         <div className="space-y-4 border-t border-white/10 pt-8">
@@ -1065,6 +1012,9 @@ export function FranchisePlansView({
           ))}
         </div>
       </div>
+
+      {/* Executive Franchise & Payout FAQ Accordion */}
+      <ExecutiveFaqSection />
 
       {/* Instant Consultation & Direct Advisory Lounge */}
       <div className="relative overflow-hidden max-w-7xl mx-auto rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[#0B1120] via-[#060911] to-[#0F172A] p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">

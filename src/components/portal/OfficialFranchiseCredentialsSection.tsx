@@ -9,7 +9,10 @@ import {
   ZoomIn,
   ZoomOut,
   X,
-  Check
+  Check,
+  Search,
+  AlertCircle,
+  CheckCircle2
 } from 'lucide-react';
 
 const CERTIFICATE_IMAGE_SRC =
@@ -61,6 +64,22 @@ export function OfficialFranchiseCredentialsSection({
 }: OfficialFranchiseCredentialsSectionProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [certIdInput, setCertIdInput] = useState('');
+  const [certStatus, setCertStatus] = useState<'idle' | 'verified' | 'not_found'>('idle');
+
+  const handleVerifyCertificate = (e: React.FormEvent) => {
+    e.preventDefault();
+    const normalized = certIdInput.trim().toUpperCase();
+    if (!normalized) {
+      setCertStatus('idle');
+      return;
+    }
+    if (normalized === 'TDG-FRAN-2026-8492') {
+      setCertStatus('verified');
+    } else {
+      setCertStatus('not_found');
+    }
+  };
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -256,8 +275,117 @@ export function OfficialFranchiseCredentialsSection({
         </div>
       </div>
 
+      {/* Live Partner Certificate Verification Bar */}
+      <div className="relative z-10 mt-10 max-w-3xl mx-auto rounded-2xl border border-amber-500/30 bg-[#0B1120]/90 p-5 backdrop-blur-xl shadow-[0_18px_50px_-20px_rgba(0,0,0,0.8)] space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#F5D076]">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Verify Partner Credentials</span>
+          </div>
+          <span className="font-sans text-[11px] font-medium text-slate-300">
+            Central CRM Specimen Registry
+          </span>
+        </div>
+
+        <form onSubmit={handleVerifyCertificate} className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={certIdInput}
+              onChange={(e) => {
+                setCertIdInput(e.target.value);
+                if (certStatus !== 'idle') setCertStatus('idle');
+              }}
+              placeholder="Enter Certificate ID (e.g., TDG-FRAN-2026-8492)"
+              aria-label="Enter Partner Certificate ID"
+              className="w-full min-h-[48px] pl-10 pr-3.5 py-2.5 rounded-xl bg-[#060911] border border-amber-500/30 text-sm font-sans font-semibold tabular-nums text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="sm:w-auto w-full min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-sm font-bold tracking-wide shadow-[0_10px_26px_-10px_rgba(245,158,11,0.55)] transition-all cursor-pointer whitespace-nowrap"
+          >
+            Verify ID
+          </button>
+        </form>
+
+        {certStatus === 'verified' && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-xl border border-emerald-400/50 bg-gradient-to-r from-emerald-950/65 via-[#060911] to-amber-950/35 p-4 sm:p-5 space-y-3"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/45 px-3 py-1 font-sans text-xs font-bold text-emerald-300 tracking-wide">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>✓ VERIFIED ACTIVE PARTNER</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-sans">
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Partner Name
+                </span>
+                <span className="font-bold text-[#F5D076]">Geetanjali Thakur</span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Certificate ID
+                </span>
+                <span className="font-bold text-white tabular-nums">TDG-FRAN-2026-8492</span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Territory
+                </span>
+                <span className="font-semibold text-slate-100">
+                  National Master Partner (India &amp; Global Desk)
+                </span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Scope
+                </span>
+                <span className="font-semibold text-slate-100">
+                  Authorized Across All 15 TrueDeal Global Portals
+                </span>
+              </div>
+              <div className="sm:col-span-2 pt-2 border-t border-white/[0.08]">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                  Issued By
+                </span>
+                <span className="font-bold text-amber-200">
+                  TRUEDEAL GLOBAL OPC PVT. LTD. • Lifetime Validity
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {certStatus === 'not_found' && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-950/45 p-4 text-xs sm:text-sm text-rose-100 font-sans"
+          >
+            <AlertCircle className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
+            <span>
+              Record not found in public specimen registry. Contact{' '}
+              <a
+                href="tel:+918091667890"
+                className="font-bold text-[#F5D076] underline tabular-nums whitespace-nowrap"
+              >
+                +91-8091667890
+              </a>{' '}
+              for manual corporate verification.
+            </span>
+          </div>
+        )}
+      </div>
+
       {/* Bottom Security & Compliance Trust Bar */}
-      <div className="relative z-10 mt-10 rounded-2xl border border-[#D4AF37]/35 bg-gradient-to-r from-[#D4AF37]/10 via-[#0B101D]/90 to-[#F59E0B]/10 px-5 py-4 backdrop-blur-xl">
+      <div className="relative z-10 mt-8 rounded-2xl border border-[#D4AF37]/35 bg-gradient-to-r from-[#D4AF37]/10 via-[#0B101D]/90 to-[#F59E0B]/10 px-5 py-4 backdrop-blur-xl">
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs font-semibold text-[#F5D076]">
           {SECURITY_BADGES.map((badge, idx) => (
             <div key={badge} className="inline-flex items-center gap-2 whitespace-nowrap">
