@@ -518,6 +518,8 @@ export function Navbar({
                         alt={currentUser.displayName ? `${currentUser.displayName} profile avatar` : 'Authenticated user profile avatar'}
                         width={24}
                         height={24}
+                        loading="lazy"
+                        decoding="async"
                         className="w-6 h-6 rounded-full object-cover ring-1 ring-emerald-500 shrink-0"
                       />
                     ) : (
@@ -715,6 +717,8 @@ export function Navbar({
                         alt={currentUser.displayName ? `${currentUser.displayName} profile avatar` : 'Authenticated user profile avatar'}
                         width={32}
                         height={32}
+                        loading="lazy"
+                        decoding="async"
                         className="w-8 h-8 rounded-full object-cover ring-1 ring-emerald-500"
                       />
                     ) : (

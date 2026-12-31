@@ -86,6 +86,7 @@ export function EcosystemPage({ onNavigate }: EcosystemPageProps) {
             sizes="100vw"
             width={1280}
             height={720}
+            loading="lazy"
             decoding="async"
             alt="TrueDeal Global dark architectural obsidian network backdrop"
             className="h-full w-full object-cover object-center opacity-65"

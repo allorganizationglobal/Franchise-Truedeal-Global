@@ -870,6 +870,8 @@ export function ApplicationWizard({
                           <img
                             src={applicantBiometrics.facePhotoUrl}
                             alt="Applicant Biometric Portrait"
+                            loading="lazy"
+                            decoding="async"
                             className="w-12 h-12 rounded-xl object-cover border-2 border-emerald-500 shadow-sm"
                           />
                           <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shadow">
@@ -1402,6 +1404,8 @@ export function ApplicationWizard({
                       <img
                         src={applicantBiometrics.facePhotoUrl}
                         alt="Applicant Face"
+                        loading="lazy"
+                        decoding="async"
                         className="w-6 h-6 rounded-full object-cover border border-emerald-500 shadow-sm"
                       />
                     )}

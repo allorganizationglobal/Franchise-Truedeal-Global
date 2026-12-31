@@ -124,6 +124,7 @@ export function AnimatedBrandLogo({
           sizes="(max-width: 640px) 340px, 600px"
           width={960}
           height={540}
+          loading="eager"
           decoding="async"
           fetchPriority="high"
           alt={alt}

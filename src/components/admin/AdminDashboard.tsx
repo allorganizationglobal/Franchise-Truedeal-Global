@@ -1988,6 +1988,8 @@ export function AdminDashboard({
                   <img
                     src={selectedApp.applicantBiometricEnrollment.facePhotoUrl}
                     alt="Applicant Photo"
+                    loading="lazy"
+                    decoding="async"
                     className="w-12 h-12 rounded-xl object-cover border-2 border-emerald-500 shadow-sm"
                   />
                 )}

@@ -463,6 +463,7 @@ export function OfficialFranchiseCredentialsSection({
                 sizes="(max-width: 1024px) 95vw, 1024px"
                 width={1200}
                 height={900}
+                loading="lazy"
                 decoding="async"
                 alt="TRUEDEAL GLOBAL Official Certificate of Franchise Appointment Specimen (High Resolution — Geetanjali Thakur)"
                 onClick={() => setZoomed((z) => !z)}

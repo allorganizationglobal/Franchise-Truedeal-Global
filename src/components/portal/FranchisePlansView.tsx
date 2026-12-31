@@ -1414,6 +1414,7 @@ export function FranchisePlansView({
                 src={previewDoc.image}
                 width={820}
                 height={615}
+                loading="lazy"
                 decoding="async"
                 alt={`High-resolution preview of ${previewDoc.title} for TRUEDEAL GLOBAL OPC PVT LTD`}
                 className="max-h-[65vh] w-auto object-contain rounded-lg shadow-lg"

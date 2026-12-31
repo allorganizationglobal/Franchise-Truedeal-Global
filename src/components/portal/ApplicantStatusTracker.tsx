@@ -788,6 +788,8 @@ export function ApplicantStatusTracker({
                       <img
                         src={currentApp.applicantBiometricEnrollment.facePhotoUrl}
                         alt="Applicant Biometric Portrait"
+                        loading="lazy"
+                        decoding="async"
                         className="w-6 h-6 rounded-full object-cover border border-emerald-500 shadow-sm"
                       />
                     )}

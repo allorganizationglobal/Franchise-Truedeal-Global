@@ -563,6 +563,8 @@ export function BiometricSetupModal({
                         <img
                           src={capturedFaceUrl}
                           alt="Captured Live Biometric Portrait"
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute top-3 left-3 bg-emerald-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow">
@@ -851,6 +853,8 @@ export function BiometricSetupModal({
                 <img
                   src={capturedFaceUrl}
                   alt="Verified Biometric Snapshot"
+                  loading="lazy"
+                  decoding="async"
                   className="w-12 h-12 rounded-lg object-cover border border-emerald-400"
                 />
                 <div>
@@ -949,6 +953,8 @@ export function BiometricSetupModal({
                   <img
                     src={capturedFaceUrl}
                     alt="Enrolled Face Portrait"
+                    loading="lazy"
+                    decoding="async"
                     className="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-500 shadow-md"
                   />
                   <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow">
