@@ -15,8 +15,10 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
-const CERTIFICATE_IMAGE_SRC =
-  '/assets/aistudio/Gemini_Generated_Image_b7b04a4ae42be9c8__1__5fe52ed9.png';
+const CERTIFICATE_IMAGE_SRC = '/assets/opt/certificate-specimen-1200.webp';
+const CERTIFICATE_IMAGE_LIGHTBOX = '/assets/opt/certificate-specimen-1600.webp';
+const CERTIFICATE_IMAGE_SRCSET =
+  '/assets/opt/certificate-specimen-640.webp 640w, /assets/opt/certificate-specimen-1200.webp 1200w';
 
 interface OfficialFranchiseCredentialsSectionProps {
   onNavigate?: (tab: string) => void;
@@ -222,37 +224,27 @@ export function OfficialFranchiseCredentialsSection({
               aria-label="Inspect sample Certificate of Franchise Appointment in full view"
               className="group relative block w-full text-left rounded-2xl p-3 sm:p-4 bg-gradient-to-br from-[#F5D076] via-[#B8860B] to-[#6E4F0E] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.92),0_0_48px_rgba(212,175,55,0.22)] hover:shadow-[0_34px_90px_-18px_rgba(0,0,0,0.95),0_0_64px_rgba(245,158,11,0.34)] transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
             >
-              {/* Ornate Outer Bevel Ring */}
-              <div className="relative rounded-xl p-[2px] bg-gradient-to-br from-[#4D3609] via-[#F5D076]/80 to-[#4D3609] shadow-inner">
-                {/* Executive Dark Obsidian/Navy Matted Border with Gold Fillet Trim */}
-                <div className="relative rounded-[10px] bg-gradient-to-b from-[#0E1629] via-[#060911] to-[#0A1020] p-3 sm:p-4 border border-[#D4AF37]/30 overflow-hidden">
-                  {/* Gold Fillet Inner Trim Frame */}
-                  <div className="relative rounded-md p-[2px] bg-gradient-to-br from-[#F5D076]/90 via-[#D4AF37]/50 to-[#9A7116]/90 shadow-[0_12px_30px_rgba(0,0,0,0.75)] overflow-hidden">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-[#FAF6EC]">
-                      <img
-                        src={CERTIFICATE_IMAGE_SRC}
-                        alt="Sample Official Certificate of Franchise Appointment issued to Geetanjali Thakur by TRUEDEAL GLOBAL OPC PVT. LTD."
-                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
+              {/* Streamlined Museum-Framed Gold Border + Obsidian Mat */}
+              <div className="relative rounded-xl bg-gradient-to-b from-[#0E1629] via-[#060911] to-[#0A1020] p-3 sm:p-4 border-2 border-[#D4AF37]/50 ring-1 ring-inset ring-[#F5D076]/40 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#F5D076]/60 bg-[#FAF6EC] shadow-[0_12px_30px_rgba(0,0,0,0.75)]">
+                  <img
+                    src={CERTIFICATE_IMAGE_SRC}
+                    srcSet={CERTIFICATE_IMAGE_SRCSET}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 84vw, 560px"
+                    width={1120}
+                    height={840}
+                    loading="lazy"
+                    decoding="async"
+                    alt="TRUEDEAL GLOBAL Official Certificate of Franchise Appointment Specimen (Geetanjali Thakur)"
+                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
 
-                      {/* Fine Diagonal Glass Glare Overlay */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-white/[0.16] opacity-70 group-hover:opacity-90 transition-opacity duration-300"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-1/2 -left-1/4 w-[70%] h-[200%] rotate-12 bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
-                      />
-
-                      {/* Hover Magnifying Glass Overlay */}
-                      <div className="absolute inset-0 bg-[#060911]/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
-                        <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#060911]/90 border border-[#F5D076]/70 text-[#F5D076] text-xs font-bold shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
-                          <ZoomIn className="w-4 h-4 shrink-0" />
-                          <span>Click to Inspect Security Details</span>
-                        </div>
-                      </div>
-                    </div>
+                  {/* Hover Magnifying Glass Overlay */}
+                  <div className="absolute inset-0 bg-[#060911]/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                    <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#060911]/90 border border-[#F5D076]/70 text-[#F5D076] text-xs font-bold shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+                      <ZoomIn className="w-4 h-4 shrink-0" />
+                      <span>Click to Inspect Security Details</span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -466,8 +458,13 @@ export function OfficialFranchiseCredentialsSection({
             {/* Modal Body */}
             <div className="flex-1 overflow-auto p-4 sm:p-6 bg-[#05070D] flex items-center justify-center">
               <img
-                src={CERTIFICATE_IMAGE_SRC}
-                alt="High-resolution sample Certificate of Franchise Appointment"
+                src={CERTIFICATE_IMAGE_LIGHTBOX}
+                srcSet={`${CERTIFICATE_IMAGE_SRC} 1120w, ${CERTIFICATE_IMAGE_LIGHTBOX} 1200w`}
+                sizes="(max-width: 1024px) 95vw, 1024px"
+                width={1200}
+                height={900}
+                decoding="async"
+                alt="TRUEDEAL GLOBAL Official Certificate of Franchise Appointment Specimen (High Resolution — Geetanjali Thakur)"
                 onClick={() => setZoomed((z) => !z)}
                 className={`rounded-lg border border-[#D4AF37]/40 shadow-2xl transition-transform duration-300 cursor-zoom-in ${
                   zoomed

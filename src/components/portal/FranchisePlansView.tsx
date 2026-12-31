@@ -1202,15 +1202,21 @@ export function FranchisePlansView({
                 onClick={() =>
                   setPreviewDoc({
                     title: 'Bank of Baroda Corporate UPI QR',
-                    image: '/assets/bank_of_baroda_qr.png',
+                    image: '/assets/opt/bank_of_baroda_qr.webp',
                     desc: 'Official Current Account QR for TRUEDEAL GLOBAL OPC PVT LTD (A/C: 26290200001514, IFSC: BARB0NOIDAX)'
                   })
                 }
                 className="cursor-pointer group relative p-3 bg-white dark:bg-slate-900 rounded-2xl shadow-md border-2 border-orange-500/40 hover:border-orange-500 transition-all hover:scale-105"
               >
                 <img
-                  src="/assets/bank_of_baroda_qr.png"
-                  alt="Bank of Baroda QR Code"
+                  src="/assets/opt/bank_of_baroda_qr.webp"
+                  srcSet="/assets/opt/bank_of_baroda_qr-sm.webp 390w, /assets/opt/bank_of_baroda_qr.webp 420w"
+                  sizes="176px"
+                  width={390}
+                  height={420}
+                  loading="lazy"
+                  decoding="async"
+                  alt="TRUEDEAL GLOBAL OPC PVT LTD Bank of Baroda Corporate Current Account UPI QR Code"
                   className="w-44 h-44 object-contain rounded-xl"
                 />
                 <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex items-center justify-center text-white text-xs font-bold gap-1.5 backdrop-blur-[2px]">
@@ -1231,37 +1237,61 @@ export function FranchisePlansView({
             {
               title: 'Startup India Recognition',
               badge: 'DPIIT Certified',
-              image: '/assets/cert_startup_india.png',
+              image: '/assets/opt/cert_startup_india.webp',
+              srcSet: '/assets/opt/cert_startup_india-sm.webp 420w, /assets/opt/cert_startup_india.webp 610w',
+              width: 610,
+              height: 432,
+              alt: 'DPIIT Startup India Certificate of Recognition for TRUEDEAL GLOBAL OPC PVT LTD',
               desc: 'Official Certificate of Recognition granted by Department for Promotion of Industry and Internal Trade (DPIIT), Govt. of India.'
             },
             {
               title: 'Udyam MSME Registration',
               badge: 'Govt. of India MSME',
-              image: '/assets/cert_udyam_msme.png',
+              image: '/assets/opt/cert_udyam_msme.webp',
+              srcSet: '/assets/opt/cert_udyam_msme-sm.webp 420w, /assets/opt/cert_udyam_msme.webp 790w',
+              width: 790,
+              height: 793,
+              alt: 'Government of India Udyam MSME Enterprise Registration Certificate for TRUEDEAL GLOBAL',
               desc: 'Ministry of Micro, Small and Medium Enterprises official Udyam enterprise certificate for TrueDeal Global.'
             },
             {
               title: 'Permanent Account Number (PAN)',
               badge: 'Income Tax Dept.',
-              image: '/assets/cert_pan_card.png',
+              image: '/assets/opt/cert_pan_card.webp',
+              srcSet: '/assets/opt/cert_pan_card-sm.webp 420w, /assets/opt/cert_pan_card.webp 641w',
+              width: 641,
+              height: 205,
+              alt: 'Official Income Tax Department Corporate PAN Card for TRUEDEAL GLOBAL OPC PVT LTD',
               desc: 'Official Government of India PAN Card registered under corporate entity TRUEDEAL GLOBAL OPC PVT LTD.'
             },
             {
               title: 'e-MOA (Memorandum of Association)',
               badge: 'MCA Registered',
-              image: '/assets/cert_e_moa.png',
+              image: '/assets/opt/cert_e_moa.webp',
+              srcSet: '/assets/opt/cert_e_moa-sm.webp 420w, /assets/opt/cert_e_moa.webp 808w',
+              width: 808,
+              height: 609,
+              alt: 'MCA Registered e-MOA Memorandum of Association for TRUEDEAL GLOBAL OPC PVT LTD',
               desc: 'Official Electronic Memorandum of Association under Companies Act 2013 registered with Registrar of Companies (ROC).'
             },
             {
               title: 'e-AOA (Articles of Association)',
               badge: 'MCA Registered',
-              image: '/assets/cert_e_aoa.png',
+              image: '/assets/opt/cert_e_aoa.webp',
+              srcSet: '/assets/opt/cert_e_aoa-sm.webp 420w, /assets/opt/cert_e_aoa.webp 812w',
+              width: 812,
+              height: 688,
+              alt: 'MCA Registered e-AOA Articles of Association for TRUEDEAL GLOBAL OPC PVT LTD',
               desc: 'Articles of Association regulating commercial operations, governance, and franchise authority of the company.'
             },
             {
               title: 'Bank of Baroda Corporate Gateway',
               badge: 'Verified Current A/C',
-              image: '/assets/bank_of_baroda_qr.png',
+              image: '/assets/opt/bank_of_baroda_qr.webp',
+              srcSet: '/assets/opt/bank_of_baroda_qr-sm.webp 390w, /assets/opt/bank_of_baroda_qr.webp 420w',
+              width: 390,
+              height: 420,
+              alt: 'Bank of Baroda Corporate Current Account Merchant UPI QR Code for TRUEDEAL GLOBAL',
               desc: 'Certified Merchant Banking UPI QR Code for instantaneous onboarding fee clearance and territory locks.'
             }
           ].map((cert, idx) => (
@@ -1273,7 +1303,13 @@ export function FranchisePlansView({
               <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800/60 overflow-hidden flex items-center justify-center p-3">
                 <img
                   src={cert.image}
-                  alt={cert.title}
+                  srcSet={cert.srcSet}
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px"
+                  width={cert.width}
+                  height={cert.height}
+                  loading="lazy"
+                  decoding="async"
+                  alt={cert.alt}
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-400/30">
@@ -1376,7 +1412,10 @@ export function FranchisePlansView({
             <div className="my-4 flex-1 overflow-auto rounded-2xl bg-slate-100 dark:bg-slate-950 p-4 flex items-center justify-center">
               <img
                 src={previewDoc.image}
-                alt={previewDoc.title}
+                width={820}
+                height={615}
+                decoding="async"
+                alt={`High-resolution preview of ${previewDoc.title} for TRUEDEAL GLOBAL OPC PVT LTD`}
                 className="max-h-[65vh] w-auto object-contain rounded-lg shadow-lg"
               />
             </div>

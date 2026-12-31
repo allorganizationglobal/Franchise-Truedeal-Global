@@ -19,7 +19,6 @@ import {
   ShoppingBag,
   TrendingUp
 } from 'lucide-react';
-import ecosystemHeroBg from '../../assets/images/ecosystem_hero_obsidian_1798044378143.jpg';
 import {
   ECOSYSTEM_CATEGORIES,
   ECOSYSTEM_PORTALS,
@@ -82,9 +81,13 @@ export function EcosystemPage({ onNavigate }: EcosystemPageProps) {
       <section className="relative overflow-hidden border-b border-amber-500/15">
         <div className="absolute inset-0 bg-[#060911]">
           <img
-            src={ecosystemHeroBg}
+            src="/assets/opt/ecosystem-hero-obsidian.webp"
+            srcSet="/assets/opt/ecosystem-hero-obsidian-sm.webp 640w, /assets/opt/ecosystem-hero-obsidian.webp 1280w"
+            sizes="100vw"
+            width={1280}
+            height={720}
+            decoding="async"
             alt="TrueDeal Global dark architectural obsidian network backdrop"
-            referrerPolicy="no-referrer"
             className="h-full w-full object-cover object-center opacity-65"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#060911]/85 via-[#060911]/65 to-[#060911]" />

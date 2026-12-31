@@ -466,6 +466,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-amber-500 focus:text-slate-950 focus:font-bold focus:text-sm focus:shadow-2xl focus:outline-none"
+      >
+        Skip to main content
+      </a>
       {/* Offline Banner when in offline mode */}
       {isOffline && (
         <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-semibold text-center flex items-center justify-center gap-2">
@@ -521,7 +527,7 @@ export default function App() {
       )}
 
       {/* Main Viewport Content */}
-      <main className="flex-1 w-full max-w-full overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-full overflow-x-hidden focus:outline-none">
         {currentTab === 'plans' && (
           <FranchisePlansView
             currency={currency}

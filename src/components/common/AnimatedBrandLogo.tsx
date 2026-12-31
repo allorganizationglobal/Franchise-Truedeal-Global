@@ -1,15 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 
 /**
- * Default animated 3D brand logo video bundled in /public/assets/aistudio/.
- * Native resolution: 1920x1080 Full HD (16:9) with balanced safe margins.
+ * Compressed animated 3D brand logo video bundled in /public/assets/opt/.
+ * Resolution: 960x540 H.264 (599 KB, stripped audio, +faststart).
+ * Loaded lazily on user interaction so initial mobile page load stays under 1.5 MB.
  * Can be overridden via VITE_ANIMATED_LOGO_URL.
  */
 export const ANIMATED_LOGO_VIDEO_URL: string =
   (import.meta.env.VITE_ANIMATED_LOGO_URL as string | undefined)?.trim() ||
-  '/assets/aistudio/TRUEDEAL_GLOBAL_Animated_Logo_FullHD_63686b97.mp4';
+  '/assets/opt/truedeal-animated-logo-opt.mp4';
 
-export const BRAND_LOGO_POSTER = '/assets/truedeal_logo.png';
+export const BRAND_LOGO_POSTER = '/assets/opt/truedeal-hero-poster.webp';
+export const BRAND_LOGO_POSTER_SM = '/assets/opt/truedeal-hero-poster-sm.webp';
 
 interface AnimatedBrandLogoProps {
   /** Override video source URL; defaults to ANIMATED_LOGO_VIDEO_URL */
@@ -39,19 +41,34 @@ export function AnimatedBrandLogo({
   fit = 'contain',
   blendMode = 'normal',
   className = 'w-[71px] h-[40px]',
-  alt = 'TRUEDEAL GLOBAL Animated 3D Brand Logo',
+  alt = 'TRUEDEAL GLOBAL OPC PVT LTD Official Brand Crest',
   glow = false,
   videoClassName = ''
 }: AnimatedBrandLogoProps) {
   const [videoFailed, setVideoFailed] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const hasValidVideo = Boolean(src && (src.startsWith('http') || src.startsWith('/')));
-  const showVideo = hasValidVideo && !videoFailed;
+  const showVideo = hasValidVideo && shouldLoadVideo && !videoFailed;
 
   useEffect(() => {
     setVideoFailed(false);
   }, [src]);
+
+  // Wait for first user gesture (or click) so zero MP4 bytes auto-download on initial mobile paint.
+  useEffect(() => {
+    if (!hasValidVideo || shouldLoadVideo) return;
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const activate = () => setShouldLoadVideo(true);
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+    events.forEach((evt) => window.addEventListener(evt, activate, { once: true, passive: true }));
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, activate));
+    };
+  }, [hasValidVideo, shouldLoadVideo]);
 
   useEffect(() => {
     if (!showVideo || !videoRef.current) return;
@@ -78,47 +95,41 @@ export function AnimatedBrandLogo({
   const blendClass = blendMode === 'screen' ? 'mix-blend-screen' : '';
 
   return (
-    <div className={`relative shrink-0 ${className}`}>
-      {glow && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute -inset-3 ${shapeClass} bg-gradient-to-br from-amber-400/25 via-yellow-500/15 to-amber-600/20 blur-2xl opacity-90`}
+    <div
+      className={`relative shrink-0 ${className} ${shapeClass} bg-[#060911] border border-amber-500/45 shadow-[0_0_26px_rgba(212,175,55,0.22)] ${
+        glow ? 'ring-1 ring-amber-300/20 shadow-[0_0_48px_rgba(212,175,55,0.3)]' : ''
+      } overflow-hidden flex items-center justify-center`}
+    >
+      {showVideo ? (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          width={960}
+          height={540}
+          loop
+          muted
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
+          aria-label={alt}
+          onError={() => setVideoFailed(true)}
+          className={`block w-full h-full ${fitClass} object-center ${blendClass} pointer-events-none select-none ${videoClassName}`}
+        />
+      ) : (
+        <img
+          src={poster}
+          srcSet={poster === BRAND_LOGO_POSTER ? `${BRAND_LOGO_POSTER_SM} 640w, ${BRAND_LOGO_POSTER} 960w` : undefined}
+          sizes="(max-width: 640px) 340px, 600px"
+          width={960}
+          height={540}
+          decoding="async"
+          fetchPriority="high"
+          alt={alt}
+          className={`block w-full h-full ${fitClass} object-center ${blendClass} select-none ${videoClassName}`}
         />
       )}
-
-      <div
-        className={`relative w-full h-full ${shapeClass} bg-[#060911] border border-amber-500/45 shadow-[0_0_26px_rgba(212,175,55,0.22)] overflow-hidden flex items-center justify-center`}
-      >
-        {showVideo ? (
-          <video
-            ref={videoRef}
-            src={src}
-            poster={poster}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            controlsList="nodownload nofullscreen noremoteplayback"
-            aria-label={alt}
-            onError={() => setVideoFailed(true)}
-            className={`block w-full h-full ${fitClass} object-center ${blendClass} pointer-events-none select-none ${videoClassName}`}
-          />
-        ) : (
-          <img
-            src={poster}
-            alt={alt}
-            className="w-full h-full object-contain p-1.5 drop-shadow-[0_0_12px_rgba(212,175,55,0.28)] select-none"
-          />
-        )}
-
-        {/* Crisp Hairline Gold Inner Rim */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 ${shapeClass} ring-1 ring-inset ring-amber-200/15`}
-        />
-      </div>
     </div>
   );
 }

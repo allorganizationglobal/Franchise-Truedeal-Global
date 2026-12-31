@@ -1271,8 +1271,26 @@ export function PaymentModal({
                     </div>
                     <div className="flex justify-center">
                       <img
-                        src={selectedQrTab === 'bob' ? '/assets/bank_of_baroda_qr.png' : '/assets/idbi_qr.png'}
-                        alt={selectedQrTab === 'bob' ? 'Bank of Baroda Corporate UPI QR' : 'IDBI Bank Corporate UPI QR'}
+                        src={
+                          selectedQrTab === 'bob'
+                            ? '/assets/opt/bank_of_baroda_qr.webp'
+                            : '/assets/opt/idbi_qr.webp'
+                        }
+                        srcSet={
+                          selectedQrTab === 'bob'
+                            ? '/assets/opt/bank_of_baroda_qr-sm.webp 390w, /assets/opt/bank_of_baroda_qr.webp 420w'
+                            : '/assets/opt/idbi_qr-sm.webp 420w, /assets/opt/idbi_qr.webp 820w'
+                        }
+                        sizes="160px"
+                        width={160}
+                        height={160}
+                        loading="lazy"
+                        decoding="async"
+                        alt={
+                          selectedQrTab === 'bob'
+                            ? 'TRUEDEAL GLOBAL OPC PVT LTD Bank of Baroda Corporate UPI QR Code'
+                            : 'TRUEDEAL GLOBAL OPC PVT LTD IDBI Bank Corporate UPI QR Code'
+                        }
                         className="w-40 h-40 object-contain rounded-xl bg-white p-2 border border-slate-200"
                       />
                     </div>

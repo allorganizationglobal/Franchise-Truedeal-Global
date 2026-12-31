@@ -426,26 +426,86 @@ export function Footer({
             ))}
           </div>
         </div>
-        {/* 4.5. International Payment & Settlement Credentials */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-            Accepted International Settlement Rails
+        {/* 4.5. International Payment & Settlement Credentials + Official Social Channels */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-6 lg:flex-row lg:items-center">
+          <div className="space-y-2">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+              Accepted International Settlement Rails
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-wider">
+              {[
+                { label: 'VISA', tone: 'text-sky-200 border-sky-400/30 bg-sky-500/10' },
+                { label: 'MASTERCARD', tone: 'text-amber-200 border-amber-400/30 bg-amber-500/10' },
+                { label: 'AMEX', tone: 'text-cyan-200 border-cyan-400/30 bg-cyan-500/10' },
+                { label: 'SWIFT WIRE', tone: 'text-amber-100 border-amber-500/40 bg-amber-500/15' },
+                { label: 'RAZORPAY INTERNATIONAL', tone: 'text-emerald-200 border-emerald-400/30 bg-emerald-500/10' }
+              ].map((rail) => (
+                <span
+                  key={rail.label}
+                  className={`rounded-md border px-2.5 py-1 font-mono text-[10px] ${rail.tone}`}
+                >
+                  {rail.label}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-bold tracking-wider">
-            {[
-              { label: 'VISA', tone: 'text-sky-200 border-sky-400/30 bg-sky-500/10' },
-              { label: 'MASTERCARD', tone: 'text-amber-200 border-amber-400/30 bg-amber-500/10' },
-              { label: 'AMEX', tone: 'text-cyan-200 border-cyan-400/30 bg-cyan-500/10' },
-              { label: 'SWIFT WIRE', tone: 'text-amber-100 border-amber-500/40 bg-amber-500/15' },
-              { label: 'RAZORPAY INTERNATIONAL', tone: 'text-emerald-200 border-emerald-400/30 bg-emerald-500/10' }
-            ].map((rail) => (
-              <span
-                key={rail.label}
-                className={`rounded-md border px-2.5 py-1 font-mono text-[10px] ${rail.tone}`}
+
+          <div className="space-y-2 lg:text-right">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+              Official Social &amp; Corporate Channels
+            </div>
+            <nav aria-label="Official TRUEDEAL GLOBAL Social Profiles" className="flex flex-wrap items-center gap-2 lg:justify-end">
+              <a
+                href="https://www.youtube.com/@TRUEDEALGLOBAL"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL Official YouTube Channel"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-1.5 text-[11px] font-bold text-red-200 transition-colors hover:border-red-400 hover:bg-red-500/20"
               >
-                {rail.label}
-              </span>
-            ))}
+                <span>YouTube</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://truedealglobal.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL Corporate Headquarters Website"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/35 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold text-amber-200 transition-colors hover:border-amber-300 hover:bg-amber-500/20"
+              >
+                <span>Corporate HQ</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/truedealglobal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL on LinkedIn"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition-colors hover:border-sky-300 hover:bg-sky-500/20"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://www.instagram.com/truedealglobal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL on Instagram"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-fuchsia-400/35 bg-fuchsia-500/10 px-3 py-1.5 text-[11px] font-bold text-fuchsia-200 transition-colors hover:border-fuchsia-300 hover:bg-fuchsia-500/20"
+              >
+                <span>Instagram</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://wa.me/918091667890"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL WhatsApp Business Desk"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-bold text-emerald-200 transition-colors hover:border-emerald-300 hover:bg-emerald-500/20"
+              >
+                <WhatsAppIcon className="h-3 w-3 shrink-0" />
+                <span>WhatsApp Desk</span>
+              </a>
+            </nav>
           </div>
         </div>
       </div>
@@ -459,6 +519,10 @@ export function Footer({
             <span>DDA Sheds, Okhla Phase – 1, New Delhi, India</span>
             {config.cin && <span className="ml-2 font-mono tabular-nums text-amber-200">CIN: {config.cin}</span>}
             {config.gstin && <span className="ml-2 font-mono tabular-nums text-amber-200">GSTIN: {config.gstin}</span>}
+            <span className="mx-1.5">·</span>
+            <span className="text-amber-200/90 font-medium">
+              Last Updated: <time dateTime="2026-12-29">December 29, 2026</time>
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

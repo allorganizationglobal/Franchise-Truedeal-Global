@@ -515,7 +515,9 @@ export function Navbar({
                     {currentUser.photoURL ? (
                       <img
                         src={currentUser.photoURL}
-                        alt=""
+                        alt={currentUser.displayName ? `${currentUser.displayName} profile avatar` : 'Authenticated user profile avatar'}
+                        width={24}
+                        height={24}
                         className="w-6 h-6 rounded-full object-cover ring-1 ring-emerald-500 shrink-0"
                       />
                     ) : (
@@ -708,7 +710,13 @@ export function Navbar({
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-2.5">
                     {currentUser.photoURL ? (
-                      <img src={currentUser.photoURL} alt="" className="w-8 h-8 rounded-full object-cover ring-1 ring-emerald-500" />
+                      <img
+                        src={currentUser.photoURL}
+                        alt={currentUser.displayName ? `${currentUser.displayName} profile avatar` : 'Authenticated user profile avatar'}
+                        width={32}
+                        height={32}
+                        className="w-8 h-8 rounded-full object-cover ring-1 ring-emerald-500"
+                      />
                     ) : (
                       <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">
                         {currentUser.displayName ? currentUser.displayName[0] : 'U'}

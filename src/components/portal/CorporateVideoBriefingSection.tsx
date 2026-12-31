@@ -228,6 +228,8 @@ export function CorporateVideoBriefingSection() {
                 <iframe
                   src={`${short.embedUrl}?rel=0&modestbranding=1`}
                   title={short.title}
+                  width={340}
+                  height={604}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
@@ -322,6 +324,8 @@ export function CorporateVideoBriefingSection() {
                   key={`${video.id}-${nonce}`}
                   src={iframeSrc}
                   title={video.title}
+                  width={560}
+                  height={315}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen

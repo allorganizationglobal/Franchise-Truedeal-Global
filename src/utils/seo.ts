@@ -19,9 +19,9 @@ const NOINDEX_ROBOTS = 'noindex, nofollow, noarchive, nosnippet';
 
 export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   plans: {
-    title: 'TRUEDEAL GLOBAL Franchise Opportunities | Explore Franchise Plans',
+    title: 'TRUEDEAL GLOBAL Franchise | 15 Portals & Global Plans',
     description:
-      'Explore TRUEDEAL GLOBAL OPC PVT LTD franchise opportunities, compare transparent INR plans, review eligibility and policies, and apply online.',
+      'Launch your TRUEDEAL GLOBAL franchise across 15 portals & 50+ B2B/B2C services. Zero royalties, twice-weekly payouts & 20% referral bonus. Start at ₹2,500.',
     canonicalUrl: `${CANONICAL_BASE_URL}/`,
     robots: INDEX_ROBOTS,
     ogType: 'website'
@@ -234,10 +234,10 @@ export function updateDocumentSeo(tab: string): void {
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', config.canonicalUrl);
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', config.ogType || 'website');
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'TRUEDEAL GLOBAL Franchise Network');
-  setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${CANONICAL_BASE_URL}/assets/truedeal_logo.png`);
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${CANONICAL_BASE_URL}/assets/opt/certificate-og-1200x630.jpg`);
 
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', config.title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', config.description);
-  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', `${CANONICAL_BASE_URL}/assets/truedeal_logo.png`);
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', `${CANONICAL_BASE_URL}/assets/opt/certificate-og-1200x630.jpg`);
 }
