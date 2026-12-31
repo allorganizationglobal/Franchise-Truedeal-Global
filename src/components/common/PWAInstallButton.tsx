@@ -46,7 +46,7 @@ export function PWAInstallButton({
         className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0B1120] border border-amber-400/50 text-amber-200 hover:bg-[#111A2E] hover:border-amber-300 text-sm font-bold flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-[0_8px_24px_-12px_rgba(212,175,55,0.45)]"
       >
         <img
-          src="/assets/truedeal_logo_192.png"
+          src="/assets/truedeal_logo_192.png?v=2027"
           alt="TRUEDEAL GLOBAL App Icon"
           width={22}
           height={22}
@@ -64,7 +64,7 @@ export function PWAInstallButton({
         className="xl:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#060911] border border-amber-400/50 text-amber-200 hover:border-amber-300 text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap shrink-0"
       >
         <img
-          src="/assets/truedeal_logo_192.png"
+          src="/assets/truedeal_logo_192.png?v=2027"
           alt=""
           aria-hidden="true"
           width={18}
@@ -82,7 +82,7 @@ export function PWAInstallButton({
         title="Install TRUEDEAL GLOBAL Franchise App"
       >
         <img
-          src="/assets/truedeal_logo_192.png"
+          src="/assets/truedeal_logo_192.png?v=2027"
           alt="TRUEDEAL GLOBAL App Icon"
           width={20}
           height={20}
@@ -109,7 +109,7 @@ export function PWAInstallButton({
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <img
-                    src="/assets/truedeal_logo_192.png"
+                    src="/assets/truedeal_logo_192.png?v=2027"
                     alt="TRUEDEAL GLOBAL Official App Icon"
                     width={52}
                     height={52}

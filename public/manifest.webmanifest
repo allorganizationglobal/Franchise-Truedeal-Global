@@ -11,19 +11,19 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/assets/truedeal_logo_192.png",
+      "src": "/assets/truedeal_logo_192.png?v=2027",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/truedeal_logo.png",
+      "src": "/assets/truedeal_logo.png?v=2027",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/truedeal_logo.png",
+      "src": "/assets/truedeal_logo.png?v=2027",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

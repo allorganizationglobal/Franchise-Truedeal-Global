@@ -1,10 +1,10 @@
 /* TRUEDEAL GLOBAL Franchise — Lightweight Network-First Service Worker */
-const CACHE_NAME = 'tdg-franchise-shell-v1';
+const CACHE_NAME = 'tdg-franchise-shell-v2';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
-  '/assets/truedeal_logo.png',
-  '/assets/truedeal_logo_192.png'
+  '/assets/truedeal_logo.png?v=2027',
+  '/assets/truedeal_logo_192.png?v=2027'
 ];
 
 self.addEventListener('install', (event) => {

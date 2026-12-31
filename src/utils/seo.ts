@@ -234,10 +234,11 @@ export function updateDocumentSeo(tab: string): void {
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', config.canonicalUrl);
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', config.ogType || 'website');
   setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'TRUEDEAL GLOBAL Franchise Network');
-  setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${CANONICAL_BASE_URL}/assets/opt/certificate-og-1200x630.jpg`);
+  setMetaTag('meta[property="og:image"]', 'property', 'og:image', `${CANONICAL_BASE_URL}/assets/truedeal-og-2027.jpg?v=2027`);
+  setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', `${CANONICAL_BASE_URL}/assets/truedeal-og-2027.jpg?v=2027`);
 
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', config.title);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', config.description);
-  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', `${CANONICAL_BASE_URL}/assets/opt/certificate-og-1200x630.jpg`);
+  setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', `${CANONICAL_BASE_URL}/assets/truedeal-og-2027.jpg?v=2027`);
 }
