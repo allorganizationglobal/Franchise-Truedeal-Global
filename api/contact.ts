@@ -1,4 +1,4 @@
-import { ingestLeadToCrm } from '../src/server/leadService.js';
+import { ingestLeadToCrm, sendSendgridNotification } from '../src/server/leadService.js';
 
 // Lightweight in-memory rate limit map per serverless warm instance
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -119,7 +119,7 @@ export default async function handler(req: any, res: any) {
           email,
           phone,
           service: `Contact Inquiry (${inquiryType}): ${subject}`,
-          sourceWebsite: 'https://businessfranchise.truedealglobal.com/contact',
+          sourceWebsite: 'https://businessfranchise.truedealglobal.com/',
           message,
           consent: true
         },
@@ -133,7 +133,27 @@ export default async function handler(req: any, res: any) {
     } catch {
       crmNotice = 'CRM dispatch temporarily unavailable; inquiry logged locally.';
     }
-  } else {
+  }
+
+  // Ensure email notification reaches info@truedealglobal.com even if CRM API key is absent
+  if (!emailDispatched && process.env.SENDGRID_API_KEY && process.env.SENDGRID_FROM_EMAIL) {
+    try {
+      const mailRes = await sendSendgridNotification({
+        name,
+        email,
+        phone,
+        service: subject,
+        sourceWebsite: 'https://businessfranchise.truedealglobal.com/',
+        message: `[Ref: ${referenceCode}]\n${message}`
+      });
+      emailDispatched = mailRes.sent;
+      if (!mailRes.sent && mailRes.error) {
+        crmNotice = crmNotice || mailRes.error;
+      }
+    } catch {
+      crmNotice = crmNotice || 'Email dispatch temporarily unavailable.';
+    }
+  } else if (!emailDispatched && !process.env.TRUEDEAL_LEAD_API_KEY) {
     crmNotice = 'Direct server email/CRM key not configured in this environment; inquiry logged in portal.';
   }
 

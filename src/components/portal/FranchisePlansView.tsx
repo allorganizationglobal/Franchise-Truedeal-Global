@@ -47,6 +47,12 @@ import { SuccessStoriesSection } from './SuccessStoriesSection';
 import { CorporateVideoBriefingSection } from './CorporateVideoBriefingSection';
 import { OfficialFranchiseCredentialsSection } from './OfficialFranchiseCredentialsSection';
 import { TerritoryAvailabilityChecker } from './TerritoryAvailabilityChecker';
+import {
+  LiveBriefingStrip,
+  FoundingPartnerPrivilegesSection,
+  MonthlyIncomeBlueprintsSection,
+  DayOneLaunchPackSection
+} from './ConversionModules2027';
 import { PartnerRoiCalculatorSection } from './PartnerRoiCalculatorSection';
 import { OnboardingRoadmapSection } from './OnboardingRoadmapSection';
 import { EcosystemExplorerSection } from './EcosystemExplorerSection';
@@ -427,8 +433,14 @@ export function FranchisePlansView({
         </div>
       </div>
 
+      {/* Module A: Live Founder Discovery Briefing Seat Reservation Strip */}
+      <LiveBriefingStrip />
+
       {/* Official Corporate & Franchise Video Briefing Section */}
       <CorporateVideoBriefingSection />
+
+      {/* Module B: New Year 2027 Founding Partner Privileges (First 100 Territories) */}
+      <FoundingPartnerPrivilegesSection />
 
       {/* Module 1: Live Global Territory Availability Checker */}
       <TerritoryAvailabilityChecker
@@ -452,6 +464,9 @@ export function FranchisePlansView({
           document.getElementById('plans-catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
       />
+
+      {/* Module C: 3 Real Monthly Income & Profit Blueprints */}
+      <MonthlyIncomeBlueprintsSection currency={currency} />
 
       {/* 8 Official TrueDeal Global Franchise Plan Cards Grid - Perfectly Justified for Mobile, Tablet, Laptop, and Desktop */}
       <div id="plans-catalog" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch scroll-mt-24">
@@ -572,6 +587,9 @@ export function FranchisePlansView({
           );
         })}
       </div>
+
+      {/* Module D: Day-1 Partner Launch Pack & Corporate Deal-Closing Support */}
+      <DayOneLaunchPackSection />
 
       {/* Official Franchise Credentials & Certificate of Appointment */}
       <OfficialFranchiseCredentialsSection

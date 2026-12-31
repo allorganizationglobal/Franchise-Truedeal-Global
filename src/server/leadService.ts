@@ -158,6 +158,15 @@ export function validateLeadPayload(payload: any): { valid: boolean; error?: str
  * Optional server-side SendGrid notification dispatch
  * Note: Failure of email MUST NEVER fail or erase the saved CRM lead.
  */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function sendSendgridNotification(lead: {
   name: string;
   email: string;
@@ -168,38 +177,48 @@ export async function sendSendgridNotification(lead: {
 }): Promise<{ sent: boolean; error?: string }> {
   const apiKey = process.env.SENDGRID_API_KEY;
   const fromEmail = process.env.SENDGRID_FROM_EMAIL;
-  const toEmail = process.env.SENDGRID_TO_EMAIL;
+  const toEmail = process.env.SENDGRID_TO_EMAIL || 'info@truedealglobal.com';
 
-  if (!apiKey || !fromEmail || !toEmail) {
+  if (!apiKey || !fromEmail) {
     return { sent: false, error: 'SendGrid not configured on server (skipping email dispatch)' };
   }
+
+  const safeName = escapeHtml(lead.name);
+  const safeEmail = escapeHtml(lead.email);
+  const safePhone = escapeHtml(lead.phone);
+  const safeService = escapeHtml(lead.service);
+  const safeWebsite = escapeHtml(lead.sourceWebsite);
+  const safeMessage = escapeHtml(lead.message || 'No additional notes provided').replace(/\n/g, '<br/>');
 
   try {
     const emailPayload = {
       personalizations: [
         {
           to: [{ email: toEmail.trim() }],
-          subject: `[TRUEDEAL CRM] New Franchise Lead: ${lead.name} (${lead.service})`
+          subject: `[TRUEDEAL CRM] ${lead.service}: ${lead.name}`
         }
       ],
       from: {
         email: fromEmail.trim(),
         name: 'TRUEDEAL GLOBAL Lead Ingest System'
       },
+      reply_to: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email.trim())
+        ? { email: lead.email.trim(), name: lead.name.trim() }
+        : undefined,
       content: [
         {
           type: 'text/html',
           value: `
             <div style="font-family: system-ui, sans-serif; max-width: 600px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
-              <h2 style="color: #0f172a; margin-top: 0;">New Verified Franchise Lead Ingested</h2>
-              <p>A new applicant submitted an enquiry through <strong>${lead.sourceWebsite}</strong>.</p>
+              <h2 style="color: #0f172a; margin-top: 0;">New Verified Franchise Lead / Briefing Seat</h2>
+              <p>A new submission arrived from <strong>${safeWebsite}</strong>.</p>
               <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Name:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${lead.name}</td></tr>
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Email:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${lead.email}">${lead.email}</a></td></tr>
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Phone:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;"><a href="tel:${lead.phone}">${lead.phone}</a></td></tr>
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Service / Plan:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${lead.service}</td></tr>
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Website:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${lead.sourceWebsite}</td></tr>
-                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Notes:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${lead.message || 'No additional notes provided'}</td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Name:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${safeName}</td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Email:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Phone / WhatsApp:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;"><a href="tel:${safePhone}">${safePhone}</a></td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Service / Session:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${safeService}</td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Website:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${safeWebsite}</td></tr>
+                <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Details:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;">${safeMessage}</td></tr>
                 <tr><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; font-weight: bold;">Consent Verified:</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9; color: #16a34a; font-weight: bold;">Yes (consent=true)</td></tr>
               </table>
               <p style="font-size: 11px; color: #64748b;">This notification was dispatched securely via server-side SendGrid integration.</p>
