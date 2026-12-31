@@ -42,6 +42,7 @@ import { WhatsAppSupportWidget } from './components/common/WhatsAppSupportWidget
 import { GlobalDiscoveryCallModal, DiscoveryCallPreset } from './components/common/GlobalDiscoveryCallModal';
 import { GlobalProspectusModal } from './components/common/GlobalProspectusModal';
 import { CookieConsentBanner } from './components/common/CookieConsentBanner';
+import { NewYear2027Bar, NewYear2027Overlay } from './components/common/NewYear2027Experience';
 import { FranchiseStorageService, getPlanById } from './services/storage';
 import { NotificationService } from './services/notificationService';
 import { updateDocumentSeo } from './utils/seo';
@@ -179,6 +180,18 @@ export default function App() {
   const [prospectusOpen, setProspectusOpen] = useState(false);
   const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [cookieBannerVisible, setCookieBannerVisible] = useState(false);
+  const [fireworksBurstKey, setFireworksBurstKey] = useState(0);
+
+  const handleScrollToTerritoryChecker = () => {
+    if (currentTab !== 'plans') {
+      handleNavigate('plans');
+      window.setTimeout(() => {
+        document.getElementById('territory-checker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+      return;
+    }
+    document.getElementById('territory-checker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const handleOpenDiscoveryCall = (preset?: DiscoveryCallPreset) => {
     setDiscoveryPreset(preset || null);
@@ -488,6 +501,12 @@ export default function App() {
         </div>
       )}
 
+      {/* Top Festive New Year 2027 Founders' Edition Announcement Bar */}
+      <NewYear2027Bar
+        onClaim={handleScrollToTerritoryChecker}
+        onReplay={() => setFireworksBurstKey((k) => k + 1)}
+      />
+
       {/* Top Navbar */}
       <Navbar
         currentTab={currentTab}
@@ -740,6 +759,12 @@ export default function App() {
 
       {/* Instant WhatsApp & Helpline Floating Connector */}
       <WhatsAppSupportWidget cookieBannerVisible={cookieBannerVisible} />
+
+      {/* Client-side Only New Year 2027 Executive Welcome Overlay & Fireworks Replay Layer */}
+      <NewYear2027Overlay
+        onCheckTerritories={handleScrollToTerritoryChecker}
+        burstKey={fireworksBurstKey}
+      />
     </div>
   );
 }
