@@ -17,32 +17,18 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/api/referrals/register",
-      "destination": "/api/referrals"
-    },
-    {
-      "source": "/api/referrals/status",
-      "destination": "/api/referrals"
-    },
-    {
-      "source": "/api/leads",
-      "destination": "/api/leads/ingest"
-    },
-    {
-      "source": "/api/webhooks/payment",
-      "destination": "/api/webhooks/razorpay"
-    },
-    {
-      "source": "/((?!api/|assets/|.*\\..*).*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
@@ -52,8 +38,16 @@
           "value": "strict-origin-when-cross-origin"
         },
         {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(self), geolocation=()"
+        },
+        {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; frame-src 'self' https://www.youtube.com https://youtube.com https://api.razorpay.com https://*.firebaseapp.com; img-src 'self' data: https:;"
         }
       ]
     },
@@ -74,6 +68,28 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/referrals/register",
+      "destination": "/api/referrals"
+    },
+    {
+      "source": "/api/referrals/status",
+      "destination": "/api/referrals"
+    },
+    {
+      "source": "/api/leads",
+      "destination": "/api/leads/ingest"
+    },
+    {
+      "source": "/api/webhooks/payment",
+      "destination": "/api/webhooks/razorpay"
+    },
+    {
+      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|llms\\.txt|\\.well-known/|.*\\..*).*)",
+      "destination": "/index.html"
     }
   ]
 }

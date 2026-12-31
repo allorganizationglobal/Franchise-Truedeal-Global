@@ -4,6 +4,8 @@
 User-agent: *
 Allow: /
 Allow: /assets/
+Allow: /sitemap.xml
+Allow: /llms.txt
 Allow: /about
 Allow: /pricing
 Allow: /contact
@@ -16,11 +18,17 @@ Allow: /grievance-redressal
 Allow: /delivery-policy
 Allow: /apply
 Allow: /tracker
+Allow: /referral
+Allow: /ecosystem
+Allow: /#portals
+Allow: /#territory-checker
 Allow: /#plans
+Allow: /#certificate
 Allow: /#apply
 Allow: /#tracker
 Allow: /#faq
 Allow: /#calculator
+Allow: /#contact
 
 # Disallow internal administrative, API documentation, and private payment return routes
 Disallow: /admin
