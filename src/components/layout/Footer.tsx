@@ -476,23 +476,43 @@ export function Footer({
                 <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
               <a
-                href="https://www.linkedin.com/company/truedealglobal"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TRUEDEAL GLOBAL on LinkedIn"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition-colors hover:border-sky-300 hover:bg-sky-500/20"
-              >
-                <span>LinkedIn</span>
-                <ExternalLink className="h-3 w-3 shrink-0" />
-              </a>
-              <a
-                href="https://www.instagram.com/truedealglobal"
+                href="https://www.instagram.com/truedeal_global?bqrl=MTBiYWd5ZzE2YjRiNw=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TRUEDEAL GLOBAL on Instagram"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-fuchsia-400/35 bg-fuchsia-500/10 px-3 py-1.5 text-[11px] font-bold text-fuchsia-200 transition-colors hover:border-fuchsia-300 hover:bg-fuchsia-500/20"
               >
                 <span>Instagram</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://www.facebook.com/share/1hmbfRwcZF/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL on Facebook"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-400/35 bg-blue-500/10 px-3 py-1.5 text-[11px] font-bold text-blue-200 transition-colors hover:border-blue-300 hover:bg-blue-500/20"
+              >
+                <span>Facebook</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://t.me/truedeal_global_official"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL Official Telegram Channel"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-sky-500/10 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition-colors hover:border-sky-300 hover:bg-sky-500/20"
+              >
+                <span>Telegram</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+              <a
+                href="https://t.me/+p0GFNa-7h5gxMmNl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TRUEDEAL GLOBAL Telegram Community Group"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition-colors hover:border-cyan-300 hover:bg-cyan-500/20"
+              >
+                <span>Telegram Group</span>
                 <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
               <a

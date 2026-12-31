@@ -53,6 +53,16 @@ import {
   MonthlyIncomeBlueprintsSection,
   DayOneLaunchPackSection
 } from './ConversionModules2027';
+import {
+  FranchisePlanMatcherQuiz,
+  CorporateDeliverablesSection,
+  PayoutLedgerVisualizerSection
+} from './TrustConversionModules';
+import {
+  FirstClientPitchGenerator,
+  ExpandableEightTierMatrix,
+  CorporateLeadershipVault
+} from './HighTrustConversionModules';
 import { PartnerRoiCalculatorSection } from './PartnerRoiCalculatorSection';
 import { OnboardingRoadmapSection } from './OnboardingRoadmapSection';
 import { EcosystemExplorerSection } from './EcosystemExplorerSection';
@@ -468,6 +478,16 @@ export function FranchisePlansView({
       {/* Module C: 3 Real Monthly Income & Profit Blueprints */}
       <MonthlyIncomeBlueprintsSection currency={currency} />
 
+      {/* Interactive 30-Second Franchise Plan Matcher Quiz */}
+      <FranchisePlanMatcherQuiz
+        currency={currency}
+        plans={plans}
+        onSelectPlan={(planId) => {
+          setSelectedPlanId(planId);
+          onSelectPlan(planId);
+        }}
+      />
+
       {/* 8 Official TrueDeal Global Franchise Plan Cards Grid - Perfectly Justified for Mobile, Tablet, Laptop, and Desktop */}
       <div id="plans-catalog" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch scroll-mt-24">
         {filteredPlans.map((plan) => {
@@ -587,6 +607,16 @@ export function FranchisePlansView({
           );
         })}
       </div>
+
+      {/* Expandable Compare All 8 Lifetime Franchise Tiers Matrix */}
+      <ExpandableEightTierMatrix
+        plans={plans}
+        currency={currency}
+        onSelectPlan={(planId) => {
+          setSelectedPlanId(planId);
+          onSelectPlan(planId);
+        }}
+      />
 
       {/* Module D: Day-1 Partner Launch Pack & Corporate Deal-Closing Support */}
       <DayOneLaunchPackSection />
@@ -772,6 +802,19 @@ export function FranchisePlansView({
           </div>
         </div>
       </section>
+
+      {/* Interactive First-Client WhatsApp Pitch Generator */}
+      <FirstClientPitchGenerator
+        onActivateLicense={() => {
+          onSelectPlan(selectedPlanId || 'plan_standard');
+        }}
+      />
+
+      {/* Inside the Corporate Desk: Sample Client Deliverables (4-Column Specimen Grid) */}
+      <CorporateDeliverablesSection />
+
+      {/* Transparent Twice-Weekly IMPS & SWIFT Payout Ledger Visualizer */}
+      <PayoutLedgerVisualizerSection currency={currency} />
 
       {/* 4. Compliance-Safe Illustrative Partner Commission Simulator */}
       <div
@@ -1453,6 +1496,9 @@ export function FranchisePlansView({
           </div>
         </div>
       )}
+
+      {/* Corporate Leadership & Compliance Vault (Directly Above Footer) */}
+      <CorporateLeadershipVault />
     </div>
   );
 }

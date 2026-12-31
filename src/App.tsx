@@ -43,6 +43,7 @@ import { GlobalDiscoveryCallModal, DiscoveryCallPreset } from './components/comm
 import { GlobalProspectusModal } from './components/common/GlobalProspectusModal';
 import { CookieConsentBanner } from './components/common/CookieConsentBanner';
 import { NewYear2027Bar, NewYear2027Overlay } from './components/common/NewYear2027Experience';
+import { FreeSampleFlyerBar } from './components/portal/HighTrustConversionModules';
 import { FranchiseStorageService, getPlanById } from './services/storage';
 import { NotificationService } from './services/notificationService';
 import { updateDocumentSeo } from './utils/seo';
@@ -755,6 +756,12 @@ export default function App() {
         forceOpen={cookiePrefsOpen}
         onDismissForce={() => setCookiePrefsOpen(false)}
         onVisibilityChange={setCookieBannerVisible}
+      />
+
+      {/* Dismissible Free Custom Sample Flyer Sticky Lead Bar */}
+      <FreeSampleFlyerBar
+        visible={currentTab === 'plans' || currentTab === 'pricing'}
+        cookieBannerVisible={cookieBannerVisible}
       />
 
       {/* Instant WhatsApp & Helpline Floating Connector */}
