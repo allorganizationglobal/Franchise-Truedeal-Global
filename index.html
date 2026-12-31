@@ -62,13 +62,11 @@
       fetchpriority="high"
     />
 
-    <!-- Non-Render-Blocking Preloaded Fonts (SRI-protected static cdnfonts stylesheet) -->
+    <!-- Non-Render-Blocking Preloaded Fonts -->
     <link
       rel="preload"
       as="style"
       href="https://fonts.cdnfonts.com/css/tangosans"
-      integrity="sha384-WxhTeD+VyqTZU4ckmsZtSTe/hRWaxQnBeO44FXokZQqGDyjJADcuCyeeEr87MKzy"
-      crossorigin="anonymous"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <link
@@ -78,12 +76,7 @@
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
-      <link
-        href="https://fonts.cdnfonts.com/css/tangosans"
-        rel="stylesheet"
-        integrity="sha384-WxhTeD+VyqTZU4ckmsZtSTe/hRWaxQnBeO44FXokZQqGDyjJADcuCyeeEr87MKzy"
-        crossorigin="anonymous"
-      />
+      <link href="https://fonts.cdnfonts.com/css/tangosans" rel="stylesheet" />
       <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap"
         rel="stylesheet"
@@ -295,8 +288,11 @@
       Skip to main content
     </a>
 
-    <!-- Prerendered Semantic Fallback Shell inside #root (read by AI crawlers & non-JS bots before React hydrates) -->
-    <div id="root">
+    <!-- Clean, unobstructed React SPA mount point -->
+    <div id="root"></div>
+
+    <!-- Crawlable Fallback Content for Non-JS Agents -->
+    <noscript>
       <div style="background:#060911;color:#e2e8f0;padding:32px 20px;max-width:980px;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;">
         <header>
           <img
@@ -315,71 +311,47 @@
             TRUEDEAL GLOBAL Business Franchise Opportunities &mdash; 15 Specialized Global Portals &amp; 50+ B2B/B2C Services
           </h1>
           <p style="color:#cbd5e1;font-size:16px;margin:0 0 8px;">
-            TRUEDEAL GLOBAL OPC PVT. LTD. (Government of India MCA Registered) operates a turnkey multi-industry franchise network spanning 15 live customer-facing portals and over 50 high-demand B2B and B2C services. Territories are currently open worldwide across India, United Arab Emirates (UAE), United Kingdom, United States, Canada, Europe, and Australia.
-          </p>
-          <p style="color:#94a3b8;font-size:13px;margin:0 0 24px;">
-            Last Updated: <time datetime="2026-12-30">December 30, 2026</time> &bull; Online Application Fee: ₹0 INR &bull; Lifetime Validity Plans
+            TRUEDEAL GLOBAL OPC PVT. LTD. (Government of India MCA Registered) operates a turnkey multi-industry franchise network spanning 15 live customer-facing portals and over 50 high-demand B2B and B2C services. Territories are open worldwide across India, UAE, UK, USA, Canada, Europe, and Australia.
           </p>
         </header>
 
-        <main id="main-content">
-          <section aria-labelledby="prerender-plans">
-            <h2 id="prerender-plans" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">Official Franchise Plans &amp; Partner Economics</h2>
-            <p>
-              Every TRUEDEAL GLOBAL franchise license is issued after manual KYC review and a signed Franchise Agreement, accompanied by a digitally verifiable Certificate of Franchise Appointment within 48 hours of onboarding. All plans include lifetime validity, zero annual royalties, centralized corporate delivery, twice-weekly IMPS/SWIFT bank payouts, and a 20% direct sub-franchise referral bonus:
-            </p>
+        <main>
+          <section aria-labelledby="noscript-plans">
+            <h2 id="noscript-plans" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">Official Franchise Plans &amp; Partner Economics</h2>
             <ul>
-              <li><strong>Basic Plan (Starter):</strong> ₹2,500 INR (~$30 USD) &mdash; Entry access to 5+ business services including Web Development and Digital Marketing, 10&ndash;15% commission, lifetime validity.</li>
-              <li><strong>Standard Plan (Most Popular):</strong> ₹4,999 INR (~$60 USD) &mdash; Commercial rights across 20+ franchise packages spanning IT, Travel, Real Estate Advisory, and Digital Marketing with 15&ndash;25% commission.</li>
-              <li><strong>Corporate Plan (High Growth):</strong> ₹14,999 INR (~$180 USD) &mdash; Expanded rights covering custom software, media production, e-commerce storefronts, and consulting with 25&ndash;35% commission.</li>
-              <li><strong>Platinum Plan (Master Partner):</strong> ₹49,999 INR (~$600 USD) &mdash; City and multi-city territory exclusivity, white-label options, dedicated account coordination, and 35&ndash;45% commission.</li>
-              <li><strong>Entrepreneur Plan (State Authority):</strong> ₹99,999 INR (~$1,200 USD) &mdash; State-level territory coordination, partner CRM access, executive onboarding, and 45&ndash;55% commission.</li>
-              <li><strong>Legacy &amp; Succession Plan:</strong> ₹1,49,999 INR (~$1,800 USD) &mdash; Long-term transferable commercial franchise license governed by written agreement.</li>
-              <li><strong>Enterprise, National &amp; Global Master Rights:</strong> ₹4,99,999 to ₹9,99,999 INR &mdash; Full regional, national, or global exclusive rights across all 15 TrueDeal Global portals.</li>
+              <li><strong>Basic Plan (Starter):</strong> ₹2,500 INR (~$30 USD) &mdash; 5+ core services, 10&ndash;15% commission, lifetime validity.</li>
+              <li><strong>Standard Plan (Most Popular):</strong> ₹4,999 INR (~$60 USD) &mdash; 20+ packages across IT, Travel, Real Estate &amp; Digital Marketing, 15&ndash;25% commission.</li>
+              <li><strong>Corporate Plan (High Growth):</strong> ₹14,999 INR (~$180 USD) &mdash; Custom software, media, e-commerce &amp; consulting, 25&ndash;35% commission.</li>
+              <li><strong>Platinum Plan (Master Partner):</strong> ₹49,999 INR (~$600 USD) &mdash; Multi-city territory rights &amp; white-label options, 35&ndash;45% commission.</li>
+              <li><strong>Entrepreneur Plan (State Authority):</strong> ₹99,999 INR (~$1,200 USD) &mdash; State-level coordination &amp; CRM, 45&ndash;55% commission.</li>
+              <li><strong>Legacy &amp; Global Master Rights:</strong> ₹1,49,999 to ₹9,99,999 INR &mdash; Full regional, national, or global exclusive rights across all 15 portals.</li>
             </ul>
-            <p><em>Commercial Disclosure:</em> Online franchise application submission costs ₹0 INR. Franchise approval requires manual KYC verification and written acceptance. Earnings depend solely on partner effort, client acquisition, and realized service orders; no fixed income is guaranteed.</p>
+            <p>Zero annual royalties &bull; Twice-weekly IMPS/SWIFT payouts &bull; 20% direct referral bonus &bull; Online Application Fee: ₹0 INR.</p>
           </section>
 
-          <section aria-labelledby="prerender-ecosystem">
-            <h2 id="prerender-ecosystem" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">15 Live Global Portals Directory</h2>
-            <p>
-              One registered franchise license unlocks commercial monetization across all 15 live TrueDeal Global portals while our central corporate desk handles backend fulfillment, engineering, documentation, and client delivery:
-            </p>
+          <section aria-labelledby="noscript-ecosystem">
+            <h2 id="noscript-ecosystem" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">15 Live Global Portals Directory</h2>
             <ol>
-              <li><a href="https://truedealglobal.com/" style="color:#fde68a;">truedealglobal.com</a> &mdash; TrueDeal Global Corporate HQ uniting 50+ enterprise consulting, IT, and digital business services.</li>
-              <li><a href="https://businessfranchise.truedealglobal.com/" style="color:#fde68a;">businessfranchise.truedealglobal.com</a> &mdash; Official Business Franchise Registration Portal with live territory checker, pricing tiers, and online KYC application.</li>
-              <li><a href="https://franchise.truedealglobal.com/" style="color:#fde68a;">franchise.truedealglobal.com</a> &mdash; Dedicated franchise expansion hub connecting regional entrepreneurs to turnkey TrueDeal Global business ownership.</li>
-              <li><a href="https://cybersecurity.truedealglobal.com/" style="color:#fde68a;">cybersecurity.truedealglobal.com</a> &mdash; Enterprise VAPT security audits, cloud protection, endpoint defense, and cyber threat monitoring.</li>
-              <li><a href="https://visa.truedealglobal.com/" style="color:#fde68a;">visa.truedealglobal.com</a> &mdash; Global work permits, business visas, tourist permits, study visas, and embassy documentation support.</li>
-              <li><a href="https://overseasjob.truedealglobal.com/" style="color:#fde68a;">overseasjob.truedealglobal.com</a> &mdash; International talent recruitment and verified overseas employment placements across GCC, Europe, UK, and North America.</li>
-              <li><a href="https://tourandtravel.truedealglobal.com/" style="color:#fde68a;">tourandtravel.truedealglobal.com</a> &mdash; Domestic and international holiday packages, corporate travel desks, flights, and hotel reservations.</li>
-              <li><a href="https://legals.truedealglobal.com/" style="color:#fde68a;">legals.truedealglobal.com</a> &mdash; Company incorporation, GST/tax filings, trademark and IP protection, contracts, and statutory compliance.</li>
-              <li><a href="https://certification.truedealglobal.com/" style="color:#fde68a;">certification.truedealglobal.com</a> &mdash; Business quality certifications, compliance documentation, audit readiness, and MSME/regulatory registrations.</li>
-              <li><a href="https://branding.truedealglobal.com/" style="color:#fde68a;">branding.truedealglobal.com</a> &mdash; Corporate identity design, 3D visuals, packaging, video production, and full-funnel digital marketing.</li>
-              <li><a href="https://ecommerce.truedealglobal.com/" style="color:#fde68a;">ecommerce.truedealglobal.com</a> &mdash; B2B wholesale supply chain and D2C retail digital marketplace solutions for global sellers.</li>
-              <li><a href="https://signals.truedealglobal.com/" style="color:#fde68a;">signals.truedealglobal.com</a> &mdash; Real-time market analytics, quantitative research intelligence, and data-driven trend dashboards.</li>
-              <li><a href="https://games.truedealglobal.com/" style="color:#fde68a;">games.truedealglobal.com</a> &mdash; Browser, mobile, and casual interactive gaming experiences engineered for high audience engagement.</li>
-              <li><a href="https://live100years.truedealglobal.com/" style="color:#fde68a;">live100years.truedealglobal.com</a> &mdash; Holistic longevity, preventive wellness, fitness, nutrition, and healthy lifestyle advisory programs.</li>
-              <li><a href="https://occult.truedealglobal.com/" style="color:#fde68a;">occult.truedealglobal.com</a> &mdash; Vastu Shastra, numerology, spiritual alignment, and traditional wellness consultations.</li>
+              <li><a href="https://truedealglobal.com/" style="color:#fde68a;">truedealglobal.com</a> &mdash; Corporate HQ &amp; 50+ enterprise services.</li>
+              <li><a href="https://businessfranchise.truedealglobal.com/" style="color:#fde68a;">businessfranchise.truedealglobal.com</a> &mdash; Official Business Franchise Registration Portal.</li>
+              <li><a href="https://franchise.truedealglobal.com/" style="color:#fde68a;">franchise.truedealglobal.com</a> &mdash; Regional franchise expansion hub.</li>
+              <li><a href="https://cybersecurity.truedealglobal.com/" style="color:#fde68a;">cybersecurity.truedealglobal.com</a> &mdash; VAPT audits, cloud security &amp; threat monitoring.</li>
+              <li><a href="https://visa.truedealglobal.com/" style="color:#fde68a;">visa.truedealglobal.com</a> &mdash; Work permits, business &amp; tourist visas.</li>
+              <li><a href="https://overseasjob.truedealglobal.com/" style="color:#fde68a;">overseasjob.truedealglobal.com</a> &mdash; International talent recruitment &amp; placements.</li>
+              <li><a href="https://tourandtravel.truedealglobal.com/" style="color:#fde68a;">tourandtravel.truedealglobal.com</a> &mdash; Holiday packages, flights &amp; hotels.</li>
+              <li><a href="https://legals.truedealglobal.com/" style="color:#fde68a;">legals.truedealglobal.com</a> &mdash; Incorporation, trademark &amp; compliance.</li>
+              <li><a href="https://certification.truedealglobal.com/" style="color:#fde68a;">certification.truedealglobal.com</a> &mdash; Quality certifications &amp; audit readiness.</li>
+              <li><a href="https://branding.truedealglobal.com/" style="color:#fde68a;">branding.truedealglobal.com</a> &mdash; Corporate identity, 3D visuals &amp; marketing.</li>
+              <li><a href="https://ecommerce.truedealglobal.com/" style="color:#fde68a;">ecommerce.truedealglobal.com</a> &mdash; B2B wholesale &amp; D2C marketplace.</li>
+              <li><a href="https://signals.truedealglobal.com/" style="color:#fde68a;">signals.truedealglobal.com</a> &mdash; Real-time market analytics &amp; intelligence.</li>
+              <li><a href="https://games.truedealglobal.com/" style="color:#fde68a;">games.truedealglobal.com</a> &mdash; Interactive browser &amp; mobile games.</li>
+              <li><a href="https://live100years.truedealglobal.com/" style="color:#fde68a;">live100years.truedealglobal.com</a> &mdash; Longevity, fitness &amp; preventive wellness.</li>
+              <li><a href="https://occult.truedealglobal.com/" style="color:#fde68a;">occult.truedealglobal.com</a> &mdash; Vastu, numerology &amp; wellness guidance.</li>
             </ol>
           </section>
 
-          <section aria-labelledby="prerender-territory">
-            <h2 id="prerender-territory" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">Worldwide Territory Access &amp; Core Advantages</h2>
-            <p>
-              First-mover City, State, National, and Global territories are actively open across India, UAE, UK, USA, Canada, Europe, and Australia. No physical office, salaried staff, or prior technical degree is mandatory &mdash; franchise partners acquire clients and grow regional presence while corporate headquarters executes every project end-to-end.
-            </p>
-            <ul>
-              <li>Lifetime validity starting from ₹2,500 (~$30) up to Global Master Rights (₹9,99,999)</li>
-              <li>Zero recurring annual royalty fees across all official franchise plans</li>
-              <li>Twice-weekly bank payouts via IMPS/NEFT (India) and SWIFT wire (international)</li>
-              <li>20% direct referral bonus on eligible sub-franchise registrations</li>
-              <li>Official verifiable Certificate of Franchise Appointment issued within 48 hours of onboarding</li>
-            </ul>
-          </section>
-
-          <section aria-labelledby="prerender-credentials">
-            <h2 id="prerender-credentials" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">Verified Corporate Credentials &amp; Official Global Desk</h2>
+          <section aria-labelledby="noscript-credentials">
+            <h2 id="noscript-credentials" style="color:#f5d076;font-size:22px;margin:24px 0 10px;">Official Certificate &amp; Global Desk</h2>
             <img
               src="/assets/opt/certificate-specimen-640.webp"
               alt="TRUEDEAL GLOBAL Official Certificate of Franchise Appointment Specimen"
@@ -390,14 +362,9 @@
               style="max-width:100%;height:auto;border-radius:12px;border:1px solid rgba(212,175,55,0.4);margin:8px 0 16px;"
             />
             <p>
-              TRUEDEAL GLOBAL OPC PVT. LTD. is registered with the Ministry of Corporate Affairs (MCA, Government of India), recognized by DPIIT Startup India, and certified under Udyam MSME. Payments are processed securely through Razorpay Standard Web Checkout (UPI, Cards, NetBanking, Wallets), corporate Bank of Baroda NEFT/IMPS/RTGS, and international SWIFT wire invoicing.
-            </p>
-            <p>
-              <strong>Official Global Desk Phone / WhatsApp:</strong> +91-8091667890 &bull;
-              <strong>Official Email:</strong> info@truedealglobal.com &bull;
-              <strong>Corporate HQ:</strong> DDA Sheds, Okhla Phase &ndash; 1, New Delhi / Ghaziabad NCR, India &bull;
-              <strong>Corporate Website:</strong> <a href="https://truedealglobal.com/" style="color:#fde68a;">truedealglobal.com</a> &bull;
-              <strong>YouTube:</strong> <a href="https://www.youtube.com/@TRUEDEALGLOBAL" style="color:#fde68a;">@TRUEDEALGLOBAL</a>
+              <strong>Phone / WhatsApp:</strong> +91-8091667890 &bull;
+              <strong>Email:</strong> info@truedealglobal.com &bull;
+              <strong>HQ:</strong> DDA Sheds, Okhla Phase &ndash; 1, New Delhi / Ghaziabad NCR, India
             </p>
           </section>
 
@@ -416,7 +383,7 @@
           </nav>
         </main>
       </div>
-    </div>
+    </noscript>
 
     <!-- Official Razorpay Standard Web Checkout SDK (deferred, non-render-blocking) -->
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
