@@ -27,6 +27,7 @@ import { UserRole, AppNotification, Currency } from '../../types/franchise';
 import { CURRENCY_LIST, CURRENCY_META } from '../../utils/currency';
 import { WhatsAppIcon } from '../common/WhatsAppSupportWidget';
 import { AnimatedBrandLogo } from '../common/AnimatedBrandLogo';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface NavbarProps {
@@ -462,6 +463,9 @@ export function Navbar({
 
           {/* Right Action Cluster */}
           <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
+            {/* Compact Mobile/Tablet Install App Button (< 1280px) */}
+            <PWAInstallButton variant="mobile-icon" />
+
             {/* Compact Mobile/Tablet Currency Switcher Pill (< 1280px) */}
             <div className="relative xl:hidden shrink-0" ref={mobileCurrencyRef}>
               <button
@@ -656,6 +660,9 @@ export function Navbar({
                 </div>
               )}
 
+              {/* Sleek Obsidian & Gold PWA Install App Button (Desktop xl+) */}
+              <PWAInstallButton variant="header" label="Install App" />
+
               {/* Primary Gold/Amber CTA Button (Desktop xl+) */}
               <button
                 type="button"
@@ -705,6 +712,9 @@ export function Navbar({
               </span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
+
+            {/* Mobile Drawer PWA Install App Button */}
+            <PWAInstallButton variant="mobile-drawer" label="Install App" />
 
             {/* Google Auth Status on Mobile */}
             <div className="p-3 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-between">
