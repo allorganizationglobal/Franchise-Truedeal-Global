@@ -331,6 +331,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onSelectTab('testimonials')}
+                  className="cursor-pointer font-semibold text-amber-200 transition-colors hover:text-amber-300 hover:underline"
+                >
+                  Partner Stories (50)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onSelectTab('referral')}
                   className="cursor-pointer font-semibold text-emerald-400 transition-colors hover:underline"
                 >
@@ -548,6 +557,9 @@ export function Footer({
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button type="button" onClick={() => onSelectTab('ecosystem')} className="cursor-pointer font-semibold hover:text-amber-300">
               Our Ecosystem
+            </button>
+            <button type="button" onClick={() => onSelectTab('testimonials')} className="cursor-pointer font-semibold hover:text-amber-300">
+              Partner Stories
             </button>
             <button type="button" onClick={() => onSelectTab('referral')} className="cursor-pointer font-semibold hover:text-amber-300">
               Refer &amp; Earn

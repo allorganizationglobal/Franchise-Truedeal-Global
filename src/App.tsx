@@ -17,6 +17,7 @@ import { PaymentResultView } from './components/portal/PaymentResultView';
 import { ReferralProgramPage } from './components/portal/ReferralProgramPage';
 import { PartnerDashboardPage } from './components/portal/PartnerDashboardPage';
 import { EcosystemPage } from './components/portal/EcosystemPage';
+import { TestimonialsPage } from './components/portal/TestimonialsPage';
 import { RoyalCarromGame } from './games/carrom/RoyalCarromGame';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AnalyticsView } from './components/admin/AnalyticsView';
@@ -67,6 +68,8 @@ const PATH_TO_TAB: Record<string, string> = {
   '/group-companies': 'ecosystem',
   '/companies': 'ecosystem',
   '/universe': 'ecosystem',
+  '/testimonials': 'testimonials',
+  '/partner-stories': 'testimonials',
   '/about': 'about',
   '/about-us': 'about',
   '/contact': 'contact',
@@ -109,6 +112,7 @@ const TAB_TO_PATH: Record<string, string> = {
   dashboard: '/dashboard',
   referral: '/referral',
   ecosystem: '/ecosystem',
+  testimonials: '/testimonials',
   carrom: '/carrom',
   about: '/about',
   contact: '/contact',
@@ -197,6 +201,19 @@ export default function App() {
       return;
     }
     document.getElementById('territory-checker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleScrollToPlansSection = () => {
+    const scrollToPlans = () => {
+      const target = document.getElementById('plans-catalog') || document.getElementById('plans');
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (currentTab !== 'plans') {
+      handleNavigate('plans');
+      window.setTimeout(scrollToPlans, 150);
+      return;
+    }
+    scrollToPlans();
   };
 
   const handleOpenDiscoveryCall = (preset?: DiscoveryCallPreset) => {
@@ -570,6 +587,14 @@ export default function App() {
 
         {currentTab === 'ecosystem' && <EcosystemPage onNavigate={handleNavigate} />}
 
+        {currentTab === 'testimonials' && (
+          <TestimonialsPage
+            onNavigate={handleNavigate}
+            onCheckTerritory={handleScrollToTerritoryChecker}
+            onExplorePlans={handleScrollToPlansSection}
+          />
+        )}
+
         {currentTab === 'about' && <AboutUsPage onNavigate={handleNavigate} />}
         {currentTab === 'contact' && <ContactUsPage onNavigate={handleNavigate} />}
         {currentTab === 'terms' && <TermsPage onNavigate={handleNavigate} />}
@@ -614,7 +639,7 @@ export default function App() {
         onOpenCookiePreferences={() => setCookiePrefsOpen(true)}
         emailsCount={emails.length}
         syncQueueCount={syncQueue.length}
-        flushTop={currentTab === 'ecosystem'}
+        flushTop={currentTab === 'ecosystem' || currentTab === 'testimonials'}
       />
 
       {/* Modals & Drawers */}

@@ -146,6 +146,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     robots: INDEX_ROBOTS,
     ogType: 'website'
   },
+  testimonials: {
+    title: 'Franchise Partner Testimonials (50 Stories) | TRUEDEAL GLOBAL',
+    description:
+      'Read 50 verified TRUEDEAL GLOBAL franchise partner stories from 40 Indian cities and 10 international hubs scaling across visas, cybersecurity, overseas jobs, ISO, legal, branding, and e-commerce.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/testimonials`,
+    robots: INDEX_ROBOTS,
+    ogType: 'website'
+  },
   'earnings-disclosure': {
     title: 'Earnings & Risk Disclosure | TRUEDEAL GLOBAL OPC PVT LTD',
     description:

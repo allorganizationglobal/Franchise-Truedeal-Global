@@ -127,7 +127,7 @@
       "destination": "/api/webhooks/razorpay"
     },
     {
-      "source": "/(plans|pricing|packages|apply|tracker|dashboard|partner-dashboard|partner-login|referral|refer|ecosystem|group-companies|companies|universe|about|about-us|contact|contact-us|terms|terms-and-conditions|privacy|privacy-policy|refund|refund-policy|cancellation|cancellation-policy|franchise-terms|franchise-agreement|grievance|grievance-redressal|delivery|delivery-policy|shipping-policy|earnings-disclosure|risk-disclosure|kyc-aml|kyc|carrom|royal-carrom|games|play|admin|analytics|api-docs|api|payment-result)",
+      "source": "/(plans|pricing|packages|apply|tracker|dashboard|partner-dashboard|partner-login|referral|refer|ecosystem|group-companies|companies|universe|testimonials|partner-stories|about|about-us|contact|contact-us|terms|terms-and-conditions|privacy|privacy-policy|refund|refund-policy|cancellation|cancellation-policy|franchise-terms|franchise-agreement|grievance|grievance-redressal|delivery|delivery-policy|shipping-policy|earnings-disclosure|risk-disclosure|kyc-aml|kyc|carrom|royal-carrom|games|play|admin|analytics|api-docs|api|payment-result)",
       "destination": "/index.html"
     }
   ]

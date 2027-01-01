@@ -347,17 +347,18 @@ export function Navbar({
             </div>
           </button>
 
-          {/* Center Navigation Links (max 5 primary + More dropdown, xl+) */}
+          {/* Center Navigation Links (primary + More dropdown, xl+) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-3.5 2xl:gap-5 font-sans text-xs font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.15em] text-slate-700 dark:text-slate-200 whitespace-nowrap"
+            className="hidden xl:flex items-center gap-3 2xl:gap-4 font-sans text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.12em] text-slate-700 dark:text-slate-200 whitespace-nowrap"
           >
             {[
               { id: 'plans', label: t('nav.plans') },
-              { id: 'pricing', label: language === 'hi' ? 'मूल्य व पैकेज' : 'Pricing' },
-              { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम' : 'Our Ecosystem' },
+              { id: 'pricing', label: language === 'hi' ? 'मूल्य' : 'Pricing' },
+              { id: 'ecosystem', label: language === 'hi' ? 'इकोसिस्टम' : 'Ecosystem' },
+              { id: 'testimonials', label: language === 'hi' ? 'पार्टनर कहानियां' : 'Partner Stories' },
               { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
-              { id: 'contact', label: language === 'hi' ? 'संपर्क करें' : 'Contact' }
+              { id: 'contact', label: language === 'hi' ? 'संपर्क' : 'Contact' }
             ].map((item) => (
               <button
                 key={item.id}
@@ -823,6 +824,7 @@ export function Navbar({
                 { id: 'plans', label: t('nav.plans') },
                 { id: 'pricing', label: 'Pricing & Packages' },
                 { id: 'ecosystem', label: language === 'hi' ? 'हमारा इकोसिस्टम (15 पोर्टल)' : 'Our Ecosystem (15 Portals)' },
+                { id: 'testimonials', label: language === 'hi' ? 'पार्टनर कहानियां (50)' : 'Partner Stories (50)' },
                 { id: 'carrom', label: language === 'hi' ? 'रॉयल कैरम प्रो खेलें' : 'TrueDeal Royal Carrom Pro' },
                 { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं (10%)' : 'Refer & Earn (10%)' },
                 { id: 'apply', label: t('nav.apply') },
