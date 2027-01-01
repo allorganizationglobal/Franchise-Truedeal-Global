@@ -122,6 +122,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     robots: INDEX_ROBOTS,
     ogType: 'website'
   },
+  dashboard: {
+    title: 'Partner Dashboard & Earnings Wallet | TRUEDEAL GLOBAL Franchise',
+    description:
+      'Secure partner workspace for TRUEDEAL GLOBAL franchise holders: track Tue/Fri payouts, referral commissions, 15-portal client deals, and certificate KYC.',
+    canonicalUrl: `${CANONICAL_BASE_URL}/dashboard`,
+    robots: NOINDEX_ROBOTS,
+    ogType: 'website'
+  },
   referral: {
     title: 'Refer & Earn 10% Instant Commission | TRUEDEAL GLOBAL Franchise Referral Program',
     description:

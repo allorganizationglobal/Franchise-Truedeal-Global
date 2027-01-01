@@ -46,6 +46,10 @@ service cloud.firestore {
     }
 
     function isOwnerUid(uid) {
+      return isSignedIn() && uid is string && request.auth.uid == uid;
+    }
+
+    function isVerifiedOwnerUid(uid) {
       return isVerifiedUser() && uid is string && request.auth.uid == uid;
     }
 
@@ -304,18 +308,126 @@ service cloud.firestore {
         data.updatedAt is string && data.updatedAt.size() <= 64;
     }
 
+    function isValidPartnerProfile(data, partnerUid) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'partnerCode', 'certificateId',
+          'status', 'payoutMethod', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'phone', 'partnerCode', 'certificateId',
+          'territory', 'planId', 'planTitle', 'status', 'payoutMethod',
+          'bankHolderName', 'bankName', 'accountOrIban', 'ifscOrSwift', 'upiId',
+          'country', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == partnerUid && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
+        data.partnerCode is string && data.partnerCode.size() >= 4 && data.partnerCode.size() <= 32 && data.partnerCode.matches('^[A-Z0-9_\\-]+$') &&
+        data.certificateId is string && data.certificateId.size() <= 40 && data.certificateId.matches('^[A-Z0-9_\\-]+$') &&
+        (!('territory' in data) || (data.territory is string && data.territory.size() <= 160)) &&
+        (!('planId' in data) || (data.planId is string && data.planId.size() <= 64)) &&
+        (!('planTitle' in data) || (data.planTitle is string && data.planTitle.size() <= 120)) &&
+        data.status in ['pending_activation', 'active', 'suspended'] &&
+        data.payoutMethod in ['IMPS', 'SWIFT'] &&
+        (!('bankHolderName' in data) || (data.bankHolderName is string && data.bankHolderName.size() <= 120)) &&
+        (!('bankName' in data) || (data.bankName is string && data.bankName.size() <= 120)) &&
+        (!('accountOrIban' in data) || (data.accountOrIban is string && data.accountOrIban.size() <= 64)) &&
+        (!('ifscOrSwift' in data) || (data.ifscOrSwift is string && data.ifscOrSwift.size() <= 32)) &&
+        (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 100)) &&
+        (!('country' in data) || (data.country is string && data.country.size() <= 80)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidPublicCertificate(data, certId) {
+      return data.keys().hasAll([
+          'certificateId', 'partnerName', 'territory', 'planTitle',
+          'scope', 'status', 'issuedAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'certificateId', 'partnerName', 'territory', 'planTitle',
+          'scope', 'status', 'issuedAt', 'updatedAt'
+        ]) &&
+        data.certificateId is string && data.certificateId == certId && data.certificateId.size() >= 4 && data.certificateId.size() <= 40 && data.certificateId.matches('^[A-Z0-9_\\-]+$') &&
+        data.partnerName is string && data.partnerName.size() >= 2 && data.partnerName.size() <= 120 &&
+        data.territory is string && data.territory.size() >= 2 && data.territory.size() <= 160 &&
+        data.planTitle is string && data.planTitle.size() >= 2 && data.planTitle.size() <= 120 &&
+        data.scope is string && data.scope.size() >= 2 && data.scope.size() <= 200 &&
+        data.status in ['active', 'revoked'] &&
+        data.issuedAt is string && data.issuedAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidPartnerDeal(data, dealId) {
+      return data.keys().hasAll([
+          'dealId', 'partnerUid', 'partnerName', 'partnerCode',
+          'clientName', 'clientContact', 'portalId', 'portalName', 'portalDomain',
+          'dealSummary', 'estimatedValueINR', 'commissionINR', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'dealId', 'partnerUid', 'partnerName', 'partnerCode',
+          'clientName', 'clientContact', 'portalId', 'portalName', 'portalDomain',
+          'dealSummary', 'estimatedValueINR', 'commissionINR', 'status',
+          'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.dealId is string && data.dealId == dealId && isValidId(data.dealId) &&
+        data.partnerUid is string && data.partnerUid.size() >= 1 && data.partnerUid.size() <= 128 &&
+        data.partnerName is string && data.partnerName.size() >= 2 && data.partnerName.size() <= 120 &&
+        data.partnerCode is string && data.partnerCode.size() >= 4 && data.partnerCode.size() <= 32 &&
+        data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120 &&
+        data.clientContact is string && data.clientContact.size() >= 5 && data.clientContact.size() <= 120 &&
+        data.portalId is number && data.portalId >= 1 && data.portalId <= 15 &&
+        data.portalName is string && data.portalName.size() >= 2 && data.portalName.size() <= 120 &&
+        data.portalDomain is string && data.portalDomain.size() >= 4 && data.portalDomain.size() <= 120 &&
+        data.dealSummary is string && data.dealSummary.size() >= 5 && data.dealSummary.size() <= 1000 &&
+        data.estimatedValueINR is number && data.estimatedValueINR >= 0 && data.estimatedValueINR <= 100000000 &&
+        data.commissionINR is number && data.commissionINR >= 0 && data.commissionINR <= 10000000 &&
+        data.status in ['Submitted', 'Corporate Desk Processing', 'Completed & Commission Credited', 'Declined'] &&
+        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidPartnerPayout(data, payoutId) {
+      return data.keys().hasAll([
+          'payoutId', 'partnerUid', 'partnerName', 'partnerCode',
+          'amountINR', 'method', 'sourceType', 'cycleLabel', 'status',
+          'scheduledDate', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'payoutId', 'partnerUid', 'partnerName', 'partnerCode',
+          'amountINR', 'method', 'utrRef', 'sourceType', 'cycleLabel', 'status',
+          'scheduledDate', 'paidAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.payoutId is string && data.payoutId == payoutId && isValidId(data.payoutId) &&
+        data.partnerUid is string && data.partnerUid.size() >= 1 && data.partnerUid.size() <= 128 &&
+        data.partnerName is string && data.partnerName.size() >= 2 && data.partnerName.size() <= 120 &&
+        data.partnerCode is string && data.partnerCode.size() >= 4 && data.partnerCode.size() <= 32 &&
+        data.amountINR is number && data.amountINR > 0 && data.amountINR <= 10000000 &&
+        data.method in ['IMPS', 'SWIFT'] &&
+        (!('utrRef' in data) || (data.utrRef is string && data.utrRef.size() <= 80)) &&
+        data.sourceType in ['referral', 'service_commission', 'combined'] &&
+        data.cycleLabel is string && data.cycleLabel.size() >= 2 && data.cycleLabel.size() <= 80 &&
+        data.status in ['Scheduled', 'Paid'] &&
+        data.scheduledDate is string && data.scheduledDate.size() <= 64 &&
+        (!('paidAt' in data) || (data.paidAt is string && data.paidAt.size() <= 64)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
     // ------------------------------------------------------------------
-    // 1. Standardized PayU-Linked Franchise Applications
+    // 1. Standardized PayU/Razorpay-Linked Franchise Applications
     // ------------------------------------------------------------------
     match /franchise_applications/{applicationId} {
       allow get: if isValidId(applicationId) && (
-        isAdmin() || isOwnerUid(existing().userId) || isOwnerEmail(existing().email)
+        isAdmin() || isVerifiedOwnerUid(existing().userId) || isOwnerEmail(existing().email)
       );
 
       allow list: if isVerifiedBootstrapAdmin() ||
         (isVerifiedUser() && existing().userId == request.auth.uid);
 
-      // Applicants can create ONLY their own application in initial unpaid status
       allow create: if isValidId(applicationId) &&
         isVerifiedUser() &&
         isValidFranchiseApplication(incoming(), applicationId) &&
@@ -324,15 +436,13 @@ service cloud.firestore {
         incoming().applicationStatus in ['draft', 'PAYMENT_PENDING', 'submitted'] &&
         incoming().paymentStatus in ['CREATED', 'PAYMENT_PENDING'];
 
-      // Applicants CANNOT alter paymentStatus, amount, txnId, or approval state;
-      // Terminal application states are locked unless modified by an authorized Admin.
       allow update: if isValidId(applicationId) &&
         isValidFranchiseApplication(incoming(), applicationId) &&
         incoming().applicationId == existing().applicationId &&
         incoming().userId == existing().userId &&
         incoming().createdAt == existing().createdAt && (
           isAdmin() || (
-            isOwnerUid(existing().userId) &&
+            isVerifiedOwnerUid(existing().userId) &&
             !(existing().applicationStatus in ['approved', 'rejected', 'onboarded']) &&
             incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'territoryRequested', 'updatedAt']) &&
             incoming().paymentStatus == existing().paymentStatus &&
@@ -350,15 +460,13 @@ service cloud.firestore {
     match /applications/{applicationId} {
       allow get: if isValidId(applicationId) && (
         isAdmin() ||
-        (('userId' in existing()) && isOwnerUid(existing().userId)) ||
+        (('userId' in existing()) && isVerifiedOwnerUid(existing().userId)) ||
         isOwnerEmail(existing().applicant.email)
       );
 
       allow list: if isVerifiedBootstrapAdmin() ||
         (isVerifiedUser() && (('userId' in existing()) && existing().userId == request.auth.uid));
 
-      // Authenticated verified applicants may submit their own application;
-      // Status must be initial (never pre-approved).
       allow create: if isValidId(applicationId) &&
         isVerifiedUser() &&
         isValidLegacyApplication(incoming(), applicationId) &&
@@ -380,18 +488,16 @@ service cloud.firestore {
     // ------------------------------------------------------------------
     match /franchise_payments/{paymentId} {
       allow get: if isValidId(paymentId) && (
-        isAdmin() || isOwnerUid(existing().userId)
+        isAdmin() || isVerifiedOwnerUid(existing().userId)
       );
 
       allow list: if isVerifiedBootstrapAdmin() ||
         (isVerifiedUser() && existing().userId == request.auth.uid);
 
-      // Applicants can NEVER create or modify payment verification records
       allow create: if isValidId(paymentId) &&
         isAdmin() &&
         isValidFranchisePayment(incoming(), paymentId);
 
-      // Prevent downgrading SUCCESS or CAPTURED back to FAILED/CANCELLED even on admin edits
       allow update: if isValidId(paymentId) &&
         isAdmin() &&
         isValidFranchisePayment(incoming(), paymentId) &&
@@ -425,7 +531,7 @@ service cloud.firestore {
     }
 
     // ------------------------------------------------------------------
-    // 5. PayU Webhook Events (Admin-Only Immutable Ledger)
+    // 5. Webhook Events (Admin-Only Immutable Ledger)
     // ------------------------------------------------------------------
     match /payment_webhook_events/{eventId} {
       allow get: if isValidId(eventId) && isAdmin();
@@ -443,7 +549,7 @@ service cloud.firestore {
     // ------------------------------------------------------------------
     match /franchise_documents/{docId} {
       allow get: if isValidId(docId) && (
-        isAdmin() || isOwnerUid(existing().userId)
+        isAdmin() || isVerifiedOwnerUid(existing().userId)
       );
 
       allow list: if isVerifiedBootstrapAdmin() ||
@@ -488,16 +594,16 @@ service cloud.firestore {
     // 8. Isolated User Profiles (PII Protected, No Self-Role Elevation)
     // ------------------------------------------------------------------
     match /users/{userId} {
-      allow get: if isValidId(userId) && (isOwnerUid(userId) || isAdmin());
+      allow get: if isValidId(userId) && (isVerifiedOwnerUid(userId) || isAdmin());
       allow list: if isVerifiedBootstrapAdmin();
 
       allow create: if isValidId(userId) &&
-        isOwnerUid(userId) &&
+        isVerifiedOwnerUid(userId) &&
         isValidUserProfile(incoming(), userId) &&
         incoming().email.lower() == request.auth.token.email.lower();
 
       allow update: if isValidId(userId) &&
-        (isOwnerUid(userId) || isAdmin()) &&
+        (isVerifiedOwnerUid(userId) || isAdmin()) &&
         isValidUserProfile(incoming(), userId) &&
         incoming().uid == existing().uid &&
         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'lastLoginAt']);
@@ -509,7 +615,7 @@ service cloud.firestore {
     // 9. Trusted Administrators Directory
     // ------------------------------------------------------------------
     match /admins/{adminUid} {
-      allow get: if isValidId(adminUid) && (isAdmin() || isOwnerUid(adminUid));
+      allow get: if isValidId(adminUid) && (isAdmin() || isVerifiedOwnerUid(adminUid));
       allow list: if isVerifiedBootstrapAdmin();
       allow create: if isValidId(adminUid) && isVerifiedBootstrapAdmin() && isValidAdminRecord(incoming(), adminUid);
       allow update: if isValidId(adminUid) && isVerifiedBootstrapAdmin() && isValidAdminRecord(incoming(), adminUid) && incoming().uid == existing().uid;
@@ -521,7 +627,7 @@ service cloud.firestore {
     // ------------------------------------------------------------------
     match /referral_partners/{referralCode} {
       allow get: if isValidId(referralCode) && (
-        isAdmin() || isOwnerUid(existing().userId) || isOwnerEmail(existing().email)
+        isAdmin() || isVerifiedOwnerUid(existing().userId) || isOwnerEmail(existing().email)
       );
 
       allow list: if isVerifiedBootstrapAdmin() ||
@@ -538,13 +644,13 @@ service cloud.firestore {
         incoming().referralCode == existing().referralCode &&
         incoming().userId == existing().userId &&
         incoming().createdAt == existing().createdAt &&
-        (isAdmin() || isOwnerUid(existing().userId));
+        (isAdmin() || isVerifiedOwnerUid(existing().userId));
 
       allow delete: if false;
     }
 
     // ------------------------------------------------------------------
-    // 11. Verified Franchise Referral Attributions & Payout Ledger (Admin Write-Only)
+    // 11. Verified Franchise Referral Attributions & Payout Ledger
     // ------------------------------------------------------------------
     match /referrals/{referralId} {
       allow get: if isValidId(referralId) && (
@@ -553,7 +659,8 @@ service cloud.firestore {
         (('applicantEmail' in existing()) && isOwnerEmail(existing().applicantEmail))
       );
 
-      allow list: if isVerifiedBootstrapAdmin();
+      allow list: if isVerifiedBootstrapAdmin() ||
+        (isVerifiedUser() && ('referrerEmail' in existing()) && existing().referrerEmail == request.auth.token.email.lower());
 
       allow create: if isValidId(referralId) &&
         isAdmin() &&
@@ -570,7 +677,120 @@ service cloud.firestore {
     }
 
     // ------------------------------------------------------------------
-    // 12. Startup Connectivity Probe Document
+    // 12. Partner Profiles (KYC Bank/SWIFT Isolated to Owner & Admin)
+    // ------------------------------------------------------------------
+    match /partner_profiles/{partnerUid} {
+      allow get: if isValidId(partnerUid) && (
+        isAdmin() || isOwnerUid(partnerUid)
+      );
+
+      allow list: if isVerifiedBootstrapAdmin();
+
+      // Partner may create ONLY their own profile in pending_activation state with no self-issued active cert
+      allow create: if isValidId(partnerUid) &&
+        isOwnerUid(partnerUid) &&
+        isValidPartnerProfile(incoming(), partnerUid) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'pending_activation' &&
+        incoming().certificateId == 'PENDING';
+
+      // Owner may update ONLY contact & payout KYC details; Admin may activate certificateId/territory/status
+      allow update: if isValidId(partnerUid) &&
+        isValidPartnerProfile(incoming(), partnerUid) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isOwnerUid(partnerUid) &&
+            incoming().certificateId == existing().certificateId &&
+            incoming().status == existing().status &&
+            incoming().partnerCode == existing().partnerCode &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'phone', 'payoutMethod', 'bankHolderName',
+              'bankName', 'accountOrIban', 'ifscOrSwift', 'upiId',
+              'country', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 13. Public Verified Certificates (Non-PII Single-Doc Verification)
+    // ------------------------------------------------------------------
+    match /public_certificates/{certificateId} {
+      allow get: if isValidId(certificateId);
+      allow list: if isVerifiedBootstrapAdmin();
+
+      allow create: if isValidId(certificateId) &&
+        isAdmin() &&
+        isValidPublicCertificate(incoming(), certificateId);
+
+      allow update: if isValidId(certificateId) &&
+        isAdmin() &&
+        isValidPublicCertificate(incoming(), certificateId) &&
+        incoming().certificateId == existing().certificateId;
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 14. Partner Client Deals (All 15 Portals — Owner Creates, Admin Approves Commission)
+    // ------------------------------------------------------------------
+    match /partner_deals/{dealId} {
+      allow get: if isValidId(dealId) && (
+        isAdmin() || isOwnerUid(existing().partnerUid)
+      );
+
+      allow list: if isVerifiedBootstrapAdmin() ||
+        (isSignedIn() && existing().partnerUid == request.auth.uid);
+
+      // Partners submit new deals strictly in 'Submitted' state with commissionINR == 0
+      allow create: if isValidId(dealId) &&
+        isSignedIn() &&
+        isValidPartnerDeal(incoming(), dealId) &&
+        incoming().partnerUid == request.auth.uid &&
+        incoming().status == 'Submitted' &&
+        incoming().commissionINR == 0;
+
+      // Only Founder Admin can progress deal status, approve commissionINR, or add corporate notes
+      allow update: if isValidId(dealId) &&
+        isAdmin() &&
+        isValidPartnerDeal(incoming(), dealId) &&
+        incoming().dealId == existing().dealId &&
+        incoming().partnerUid == existing().partnerUid &&
+        incoming().createdAt == existing().createdAt;
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 15. Partner Payout Ledger (Tuesday / Friday IMPS & SWIFT — Admin Write-Only)
+    // ------------------------------------------------------------------
+    match /partner_payouts/{payoutId} {
+      allow get: if isValidId(payoutId) && (
+        isAdmin() || isOwnerUid(existing().partnerUid)
+      );
+
+      allow list: if isVerifiedBootstrapAdmin() ||
+        (isSignedIn() && existing().partnerUid == request.auth.uid);
+
+      allow create: if isValidId(payoutId) &&
+        isAdmin() &&
+        isValidPartnerPayout(incoming(), payoutId);
+
+      allow update: if isValidId(payoutId) &&
+        isAdmin() &&
+        isValidPartnerPayout(incoming(), payoutId) &&
+        incoming().payoutId == existing().payoutId &&
+        incoming().partnerUid == existing().partnerUid &&
+        incoming().createdAt == existing().createdAt;
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 16. Startup Connectivity Probe Document
     // ------------------------------------------------------------------
     match /test/{docId} {
       allow get: if docId == 'connection';

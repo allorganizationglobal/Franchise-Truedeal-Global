@@ -12,8 +12,11 @@ import {
   Check,
   Search,
   AlertCircle,
-  CheckCircle2
+  CheckCircle2,
+  Loader2
 } from 'lucide-react';
+import { verifyPublicCertificateById } from '../../services/partnerPortalService';
+import { PublicCertificateRecord } from '../../types/partner';
 
 const CERTIFICATE_IMAGE_SRC = '/assets/opt/certificate-specimen-1200.webp';
 const CERTIFICATE_IMAGE_LIGHTBOX = '/assets/opt/certificate-specimen-1600.webp';
@@ -68,18 +71,46 @@ export function OfficialFranchiseCredentialsSection({
   const [zoomed, setZoomed] = useState(false);
   const [certIdInput, setCertIdInput] = useState('');
   const [certStatus, setCertStatus] = useState<'idle' | 'verified' | 'not_found'>('idle');
+  const [certLoading, setCertLoading] = useState(false);
+  const [verifiedCert, setVerifiedCert] = useState<PublicCertificateRecord | null>(null);
 
-  const handleVerifyCertificate = (e: React.FormEvent) => {
+  const handleVerifyCertificate = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalized = certIdInput.trim().toUpperCase();
     if (!normalized) {
       setCertStatus('idle');
+      setVerifiedCert(null);
       return;
     }
     if (normalized === 'TDG-FRAN-2026-8492') {
+      setVerifiedCert({
+        certificateId: 'TDG-FRAN-2026-8492',
+        partnerName: 'Geetanjali Thakur',
+        territory: 'National Master Partner (India & Global Desk)',
+        planTitle: 'National Master Partner',
+        scope: 'Authorized Across All 15 TrueDeal Global Portals',
+        status: 'active',
+        issuedAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z'
+      });
       setCertStatus('verified');
-    } else {
+      return;
+    }
+    setCertLoading(true);
+    try {
+      const liveRecord = await verifyPublicCertificateById(normalized);
+      if (liveRecord) {
+        setVerifiedCert(liveRecord);
+        setCertStatus('verified');
+      } else {
+        setVerifiedCert(null);
+        setCertStatus('not_found');
+      }
+    } catch {
+      setVerifiedCert(null);
       setCertStatus('not_found');
+    } finally {
+      setCertLoading(false);
     }
   };
 
@@ -284,9 +315,11 @@ export function OfficialFranchiseCredentialsSection({
 
           <button
             type="submit"
-            className="sm:w-auto w-full min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-sm font-bold tracking-wide shadow-[0_10px_26px_-10px_rgba(245,158,11,0.55)] transition-all cursor-pointer whitespace-nowrap"
+            disabled={certLoading}
+            className="sm:w-auto w-full min-h-[48px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-sm font-bold tracking-wide shadow-[0_10px_26px_-10px_rgba(245,158,11,0.55)] transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 disabled:opacity-70"
           >
-            Verify ID
+            {certLoading && <Loader2 className="w-4 h-4 animate-spin shrink-0" />}
+            <span>{certLoading ? 'Verifying...' : 'Verify ID'}</span>
           </button>
         </form>
 
@@ -306,20 +339,24 @@ export function OfficialFranchiseCredentialsSection({
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
                   Partner Name
                 </span>
-                <span className="font-bold text-[#F5D076]">Geetanjali Thakur</span>
+                <span className="font-bold text-[#F5D076]">
+                  {verifiedCert?.partnerName || 'Geetanjali Thakur'}
+                </span>
               </div>
               <div>
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
                   Certificate ID
                 </span>
-                <span className="font-bold text-white tabular-nums">TDG-FRAN-2026-8492</span>
+                <span className="font-bold text-white tabular-nums">
+                  {verifiedCert?.certificateId || 'TDG-FRAN-2026-8492'}
+                </span>
               </div>
               <div>
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
                   Territory
                 </span>
                 <span className="font-semibold text-slate-100">
-                  National Master Partner (India &amp; Global Desk)
+                  {verifiedCert?.territory || 'National Master Partner (India & Global Desk)'}
                 </span>
               </div>
               <div>
@@ -327,7 +364,7 @@ export function OfficialFranchiseCredentialsSection({
                   Scope
                 </span>
                 <span className="font-semibold text-slate-100">
-                  Authorized Across All 15 TrueDeal Global Portals
+                  {verifiedCert?.scope || 'Authorized Across All 15 TrueDeal Global Portals'}
                 </span>
               </div>
               <div className="sm:col-span-2 pt-2 border-t border-white/[0.08]">

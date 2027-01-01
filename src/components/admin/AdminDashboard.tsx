@@ -57,6 +57,7 @@ import {
   AdminRazorpayWebhookEvent
 } from './RazorpayPaymentsConsole';
 import { AdminReferralPayouts } from './AdminReferralPayouts';
+import { AdminPartnerManager } from './AdminPartnerManager';
 import { playApprovalSuccessSound } from '../../utils/audio';
 import confetti from 'canvas-confetti';
 
@@ -77,6 +78,7 @@ type AdminSection =
   | 'documents'
   | 'payments'
   | 'referrals'
+  | 'partners'
   | 'packages'
   | 'compliance'
   | 'inquiries'
@@ -689,6 +691,19 @@ export function AdminDashboard({
           >
             <Gift className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>Referral Payouts</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSection('partners')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              activeSection === 'partners'
+                ? 'bg-amber-500 text-slate-950 shadow-sm'
+                : 'text-amber-700 dark:text-amber-300 hover:bg-amber-500/10'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Partners &amp; Payouts</span>
           </button>
 
           <button
@@ -1556,6 +1571,11 @@ export function AdminDashboard({
       {/* SECTION 8B: REFERRAL PAYOUTS TRACKER */}
       {activeSection === 'referrals' && (
         <AdminReferralPayouts currentUser={currentUser} onRefresh={refreshData} />
+      )}
+
+      {/* SECTION 8C: FOUNDER PARTNER DIRECTORY, CERTIFICATE ACTIVATOR & TUE/FRI PAYOUTS */}
+      {activeSection === 'partners' && (
+        <AdminPartnerManager onOpenReferralPayouts={() => setActiveSection('referrals')} />
       )}
 
       {/* SECTION 9: FRANCHISE PACKAGES & PRICING MANAGEMENT */}

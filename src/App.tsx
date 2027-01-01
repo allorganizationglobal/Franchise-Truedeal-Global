@@ -15,6 +15,7 @@ import { ApplicationWizard } from './components/portal/ApplicationWizard';
 import { ApplicantStatusTracker } from './components/portal/ApplicantStatusTracker';
 import { PaymentResultView } from './components/portal/PaymentResultView';
 import { ReferralProgramPage } from './components/portal/ReferralProgramPage';
+import { PartnerDashboardPage } from './components/portal/PartnerDashboardPage';
 import { EcosystemPage } from './components/portal/EcosystemPage';
 import { RoyalCarromGame } from './games/carrom/RoyalCarromGame';
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -57,6 +58,9 @@ const PATH_TO_TAB: Record<string, string> = {
   '/packages': 'pricing',
   '/apply': 'apply',
   '/tracker': 'tracker',
+  '/dashboard': 'dashboard',
+  '/partner-dashboard': 'dashboard',
+  '/partner-login': 'dashboard',
   '/referral': 'referral',
   '/refer': 'referral',
   '/ecosystem': 'ecosystem',
@@ -102,6 +106,7 @@ const TAB_TO_PATH: Record<string, string> = {
   pricing: '/pricing',
   apply: '/apply',
   tracker: '/tracker',
+  dashboard: '/dashboard',
   referral: '/referral',
   ecosystem: '/ecosystem',
   carrom: '/carrom',
@@ -620,6 +625,16 @@ export default function App() {
               handleNavigate('tracker');
               refreshAllData();
             }}
+          />
+        )}
+
+        {currentTab === 'dashboard' && (
+          <PartnerDashboardPage
+            currentUser={currentUser}
+            currency={currency}
+            onSignInGoogle={handleSignInGoogle}
+            onSignOut={handleSignOut}
+            onNavigate={handleNavigate}
           />
         )}
 
