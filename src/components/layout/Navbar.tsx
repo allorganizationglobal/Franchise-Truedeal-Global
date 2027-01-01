@@ -159,13 +159,15 @@ export function Navbar({
     currentTab === 'tracker' ||
     currentTab === 'carrom' ||
     currentTab === 'about' ||
+    currentTab === 'referral' ||
+    currentTab === 'contact' ||
     (isAuthenticatedAdmin && (currentTab === 'admin' || currentTab === 'analytics'));
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
       {/* Top Corporate International Utility Ribbon (Desktop xl+) */}
       <div className="hidden xl:block bg-[#060911] text-slate-200 border-b border-slate-800/80 py-2 px-4 lg:px-6 w-full">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
           {/* Left: Global Partner Desk Hours */}
           <div className="flex items-center gap-1.5 text-amber-300 font-medium tracking-wide min-w-0 max-w-full mr-4">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -323,48 +325,50 @@ export function Navbar({
 
       {/* Main Navigation Bar (Fixed h-20, zero wrapping or clipping) */}
       <div className="bg-white/95 dark:bg-[#060911]/95 backdrop-blur-xl border-b border-slate-200 dark:border-amber-500/20 w-full">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 h-20">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 xl:gap-4 h-20">
           {/* Left Brand Block (uncropped 16:9 logo + compact wordmark) */}
           <button
             type="button"
             onClick={() => handleNavClick('plans')}
-            className="flex items-center gap-2 text-left shrink-0 group focus:outline-none cursor-pointer min-w-0"
+            className="flex items-center gap-2 text-left shrink-0 whitespace-nowrap group focus:outline-none cursor-pointer"
           >
             <AnimatedBrandLogo
               variant="compact"
               fit="contain"
-              className="w-[71px] h-[40px] sm:w-[86px] sm:h-[48px] transition-transform duration-300 group-hover:scale-105"
+              className="w-[64px] h-[36px] sm:w-[74px] sm:h-[42px] shrink-0 transition-transform duration-300 group-hover:scale-105"
               alt="TRUEDEAL GLOBAL OPC PVT LTD Logo"
             />
-            <div className="flex flex-col leading-none min-w-0">
-              <span className="font-display text-xs sm:text-[15px] font-bold tracking-normal text-slate-950 dark:bg-gradient-to-r dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 dark:bg-clip-text dark:text-transparent whitespace-nowrap">
+            <div className="flex flex-col leading-none shrink-0 whitespace-nowrap">
+              <span className="font-display text-xs sm:text-[14px] font-bold tracking-normal text-slate-950 dark:bg-gradient-to-r dark:from-amber-200 dark:via-yellow-400 dark:to-amber-500 dark:bg-clip-text dark:text-transparent whitespace-nowrap">
                 {t('brand.name')}
               </span>
-              <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 mt-1 whitespace-nowrap truncate max-w-[125px] sm:max-w-none">
+              <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-300 mt-1 whitespace-nowrap">
                 {t('brand.type')} <span className="text-slate-400">·</span>{' '}
                 <span className="text-amber-700 dark:text-amber-400">{t('brand.sub')}</span>
               </span>
             </div>
           </button>
 
-          {/* Center Navigation Links (primary + More dropdown, xl+) */}
+          {/* Center Navigation Links (spacious at 1280px–1440px; Refer & Earn + Contact expand at 2xl) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-3 2xl:gap-4 font-sans text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.12em] text-slate-700 dark:text-slate-200 whitespace-nowrap"
+            className="hidden xl:flex items-center gap-3 xl:gap-4 font-sans text-xs xl:text-[13px] font-semibold tracking-wide text-slate-700 dark:text-slate-200 whitespace-nowrap min-w-0"
           >
             {[
-              { id: 'plans', label: t('nav.plans') },
-              { id: 'pricing', label: language === 'hi' ? 'मूल्य' : 'Pricing' },
-              { id: 'ecosystem', label: language === 'hi' ? 'इकोसिस्टम' : 'Ecosystem' },
-              { id: 'testimonials', label: language === 'hi' ? 'पार्टनर कहानियां' : 'Partner Stories' },
-              { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn' },
-              { id: 'contact', label: language === 'hi' ? 'संपर्क' : 'Contact' }
+              { id: 'plans', label: t('nav.plans'), desktopOnly2xl: false },
+              { id: 'pricing', label: language === 'hi' ? 'मूल्य' : 'Pricing', desktopOnly2xl: false },
+              { id: 'ecosystem', label: language === 'hi' ? 'इकोसिस्टम' : 'Ecosystem', desktopOnly2xl: false },
+              { id: 'testimonials', label: language === 'hi' ? 'पार्टनर कहानियां' : 'Partner Stories', desktopOnly2xl: false },
+              { id: 'referral', label: language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn', desktopOnly2xl: true },
+              { id: 'contact', label: language === 'hi' ? 'संपर्क' : 'Contact', desktopOnly2xl: true }
             ].map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`hover:text-slate-950 dark:hover:text-white transition-colors relative py-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`${
+                  item.desktopOnly2xl ? 'hidden 2xl:inline-flex' : 'inline-flex'
+                } items-center hover:text-slate-950 dark:hover:text-white transition-colors relative py-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                   currentTab === item.id ? 'text-amber-700 dark:text-amber-400 font-bold' : ''
                 }`}
               >
@@ -375,7 +379,7 @@ export function Navbar({
               </button>
             ))}
 
-            {/* More Dropdown (Application Tracker, Royal Carrom, About, + Admin/Analytics when signed in) */}
+            {/* More Dropdown (Refer & Earn + Contact below 2xl, plus Tracker, Royal Carrom, About, Admin/Analytics) */}
             <div className="relative shrink-0" ref={moreMenuRef}>
               <button
                 type="button"
@@ -385,7 +389,7 @@ export function Navbar({
                   setTopLangMenuOpen(false);
                   setRoleMenuOpen(false);
                 }}
-                className={`inline-flex items-center gap-1 py-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1 py-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   isMoreActive ? 'text-amber-700 dark:text-amber-400 font-bold' : ''
                 }`}
               >
@@ -397,6 +401,29 @@ export function Navbar({
 
               {moreMenuOpen && (
                 <div className="absolute right-0 mt-2 w-56 bg-[#060911]/98 backdrop-blur-xl border border-amber-500/30 rounded-xl shadow-2xl p-1.5 z-50 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('referral')}
+                    className={`2xl:hidden w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                      currentTab === 'referral'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'text-slate-200 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <span>{language === 'hi' ? 'रेफर व कमाएं' : 'Refer & Earn'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('contact')}
+                    className={`2xl:hidden w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors cursor-pointer font-semibold ${
+                      currentTab === 'contact'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'text-slate-200 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <span>{language === 'hi' ? 'संपर्क' : 'Contact'}</span>
+                  </button>
+                  <div className="2xl:hidden my-1 border-t border-white/10" />
                   <button
                     type="button"
                     onClick={() => handleNavClick('tracker')}
@@ -513,7 +540,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('admin')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold tracking-wide transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full border text-[11px] font-bold tracking-wide transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                     currentTab === 'admin'
                       ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#F5D076]'
                       : 'border-[#D4AF37]/45 bg-[#060911] text-[#D4AF37] hover:border-[#D4AF37] hover:bg-amber-500/10'
@@ -525,11 +552,11 @@ export function Navbar({
                 </button>
               )}
               {currentUser ? (
-                <div className="relative" ref={userMenuRef}>
+                <div className="relative shrink-0" ref={userMenuRef}>
                   <button
                     type="button"
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center gap-1.5 p-1 sm:px-2.5 sm:py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-xs font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 p-1 sm:px-2.5 sm:py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-xs font-semibold hover:bg-emerald-500/20 transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     title={currentUser.email || currentUser.displayName || 'Authenticated Account'}
                   >
                     {currentUser.photoURL ? (
@@ -547,7 +574,7 @@ export function Navbar({
                         {currentUser.displayName ? currentUser.displayName[0] : 'U'}
                       </div>
                     )}
-                    <span className="max-w-[80px] truncate hidden md:inline font-medium text-xs">
+                    <span className="max-w-[72px] truncate hidden 2xl:inline font-medium text-xs">
                       {currentUser.displayName?.split(' ')[0] || 'Account'}
                     </span>
                     <ChevronDown className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -611,7 +638,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('dashboard')}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D4AF37]/55 bg-[#060911] text-[#F5D076] text-xs font-bold hover:border-amber-300 hover:bg-amber-500/10 transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D4AF37]/55 bg-[#060911] text-[#F5D076] text-xs font-bold hover:border-amber-300 hover:bg-amber-500/10 transition-all cursor-pointer shrink-0 whitespace-nowrap"
                   title="Partner Login & Sample Workspace Preview"
                 >
                   <UserCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -689,7 +716,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => handleNavClick(isAuthenticatedAdmin && userRole !== 'applicant' ? 'admin' : 'apply')}
-                className="px-4 py-2 rounded-full font-sans font-bold tracking-wide text-xs text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)] flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+                className="px-3.5 py-2 rounded-full font-sans font-bold tracking-wide text-xs text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)] flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <span className="whitespace-nowrap">
                   {isAuthenticatedAdmin && userRole !== 'applicant'

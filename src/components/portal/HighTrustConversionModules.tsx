@@ -700,24 +700,24 @@ export function FreeSampleFlyerBar({
     <div
       role="complementary"
       aria-label="Free customized service flyer offer"
-      className="fixed bottom-4 left-3 right-[10.75rem] sm:bottom-5 sm:left-5 sm:right-auto z-30 max-w-xl"
+      className="fixed bottom-3.5 left-3 right-[10.5rem] sm:bottom-5 sm:left-5 sm:right-auto z-40 max-w-xs sm:max-w-sm"
     >
-      <div className="flex items-center gap-2.5 sm:gap-3 rounded-2xl border border-amber-400/45 bg-[#060911] px-3 py-2.5 sm:px-4 sm:py-3 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]">
-        <div className="hidden sm:flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 shrink-0">
-          <Sparkles className="w-4 h-4" />
+      <div className="flex items-center gap-2 rounded-2xl border border-amber-400/45 bg-[#060911]/95 backdrop-blur-md px-3.5 py-2.5 text-xs shadow-[0_14px_38px_-10px_rgba(0,0,0,0.85)]">
+        <div className="hidden sm:flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 shrink-0">
+          <Sparkles className="w-3.5 h-3.5" />
         </div>
 
         <a
           href={flyerWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 min-w-0 text-[11px] sm:text-xs font-medium leading-snug text-slate-100 hover:text-amber-200 transition-colors"
+          className="flex-1 min-w-0 text-xs font-medium leading-snug text-slate-100 hover:text-amber-200 transition-colors"
         >
           <span className="hidden sm:inline">
-            Not ready to register yet?{' '}
             <strong className="font-bold text-amber-300">
-              Get a FREE customized Service Flyer with your Name &amp; City on WhatsApp →
-            </strong>
+              FREE customized Service Flyer
+            </strong>{' '}
+            with your Name &amp; City on WhatsApp →
           </span>
           <span className="sm:hidden">
             <strong className="font-bold text-amber-300">Free Custom Flyer</strong> on WhatsApp →
@@ -728,7 +728,7 @@ export function FreeSampleFlyerBar({
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss free flyer bar"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+          className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
         >
           <X className="w-3.5 h-3.5" />
         </button>
