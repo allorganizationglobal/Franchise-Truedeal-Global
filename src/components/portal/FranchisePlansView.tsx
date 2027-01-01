@@ -574,34 +574,93 @@ export function FranchisePlansView({
                 </div>
               </div>
 
-              {/* Apply & Direct Razorpay Checkout Buttons */}
+              {/* Pay-First Checkout & VIP Master Founder Call Buttons */}
               <div className="pt-2 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedPlanId(plan.id);
-                    onSelectPlan(plan.id);
-                  }}
-                  className={`w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm text-white ${
-                    plan.btnColor || 'bg-indigo-600'
-                  } hover:brightness-110 active:scale-[0.98] cursor-pointer`}
-                >
-                  <span>{language === 'hi' ? `${plan.title} चुनें` : `Join ${plan.title}`}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-                {onQuickPayRazorpay && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPlanId(plan.id);
-                      onQuickPayRazorpay(plan.id);
-                    }}
-                    className="w-full py-2 px-3 text-[11px] font-bold rounded-xl border border-indigo-200 dark:border-indigo-700/70 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Lock className="w-3 h-3" />
-                    <span>{language === 'hi' ? 'Razorpay से भुगतान करें' : 'Pay Now via Razorpay'}</span>
-                  </button>
-                )}
+                {(() => {
+                  const isMasterTier =
+                    plan.tier === 'entrepreneur' ||
+                    plan.tier === 'retirement' ||
+                    plan.tier === 'enterprise' ||
+                    plan.tier === 'global' ||
+                    plan.priceINR >= 99999;
+                  return isMasterTier ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPlanId(plan.id);
+                          if (onQuickPayRazorpay) {
+                            onQuickPayRazorpay(plan.id);
+                          } else {
+                            onSelectPlan(plan.id);
+                          }
+                        }}
+                        className={`w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm text-white ${
+                          plan.btnColor || 'bg-amber-600'
+                        } hover:brightness-110 active:scale-[0.98] cursor-pointer`}
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>{language === 'hi' ? 'ऑनलाइन भुगतान करें' : 'Pay Online Now'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPlanId(plan.id);
+                          if (onOpenDiscoveryCall) {
+                            onOpenDiscoveryCall({
+                              tier: `${plan.title} (₹${plan.priceINR.toLocaleString('en-IN')})`
+                            });
+                          } else {
+                            onSelectPlan(plan.id);
+                          }
+                        }}
+                        className="w-full py-2 px-3 text-[11px] font-bold rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-[#F5D076] hover:bg-amber-500/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <CalendarClock className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          {language === 'hi'
+                            ? 'क्षेत्र आरक्षित करें व कॉल बुक करें'
+                            : 'Reserve Territory & Book Founder Call'}
+                        </span>
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPlanId(plan.id);
+                          if (onQuickPayRazorpay) {
+                            onQuickPayRazorpay(plan.id);
+                          } else {
+                            onSelectPlan(plan.id);
+                          }
+                        }}
+                        className={`w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm text-white ${
+                          plan.btnColor || 'bg-indigo-600'
+                        } hover:brightness-110 active:scale-[0.98] cursor-pointer`}
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>
+                          {language === 'hi'
+                            ? 'भुगतान करें व डैशबोर्ड खोलें →'
+                            : 'Pay Now & Unlock Dashboard →'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedPlanId(plan.id);
+                          onSelectPlan(plan.id);
+                        }}
+                        className="w-full py-1.5 px-3 text-[11px] font-semibold rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <span>{language === 'hi' ? 'पूर्ण आवेदन फ़ॉर्म भरें' : 'Or Submit Full Application'}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </>
+                  );
+                })()}
               </div>
             </div>
           );

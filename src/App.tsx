@@ -38,7 +38,7 @@ import {
 import { SyncStatusMonitorModal } from './components/common/SyncStatusMonitorModal';
 import { EmailPreviewModal } from './components/common/EmailPreviewModal';
 import { NotificationsDrawer } from './components/common/NotificationsDrawer';
-import { PaymentModal } from './components/common/PaymentModal';
+import { QuickPayCheckoutDrawer } from './components/common/QuickPayCheckoutDrawer';
 import { WhatsAppSupportWidget } from './components/common/WhatsAppSupportWidget';
 import { GlobalDiscoveryCallModal, DiscoveryCallPreset } from './components/common/GlobalDiscoveryCallModal';
 import { GlobalProspectusModal } from './components/common/GlobalProspectusModal';
@@ -48,8 +48,8 @@ import { FreeSampleFlyerBar } from './components/portal/HighTrustConversionModul
 import { FranchiseStorageService, getPlanById } from './services/storage';
 import { NotificationService } from './services/notificationService';
 import { updateDocumentSeo } from './utils/seo';
-import { captureReferralFromUrl, getStoredReferralCode } from './utils/referralTracking';
-import { UserRole, AppNotification, EmailNotification, SyncQueueItem, Currency, FranchiseApplication } from './types/franchise';
+import { captureReferralFromUrl } from './utils/referralTracking';
+import { UserRole, AppNotification, EmailNotification, SyncQueueItem, Currency, FranchisePlan } from './types/franchise';
 
 const PATH_TO_TAB: Record<string, string> = {
   '/': 'plans',
@@ -179,7 +179,7 @@ export default function App() {
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [isNotifDrawerOpen, setIsNotifDrawerOpen] = useState(false);
-  const [quickPayApp, setQuickPayApp] = useState<FranchiseApplication | null>(null);
+  const [quickPayDrawerPlan, setQuickPayDrawerPlan] = useState<FranchisePlan | null>(null);
   const [authErrorBanner, setAuthErrorBanner] = useState<string | null>(null);
   const [discoveryModalOpen, setDiscoveryModalOpen] = useState(false);
   const [discoveryPreset, setDiscoveryPreset] = useState<DiscoveryCallPreset | null>(null);
@@ -288,9 +288,12 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
       if (user && isUserAdmin(user.email)) {
-        const lowerEmail = (user.email || '').toLowerCase();
+        const lowerEmail = (user.email || '').toLowerCase().trim();
         setUserRole(
-          lowerEmail === 'allorganizationglobal@gmail.com' || lowerEmail === 'director@truedealglobal.com'
+          lowerEmail === 'abschandan1980@gmail.com' ||
+            lowerEmail === 'info@truedealglobal.com' ||
+            lowerEmail === 'allorganizationglobal@gmail.com' ||
+            lowerEmail === 'director@truedealglobal.com'
             ? 'super_admin'
             : 'director'
         );
@@ -385,91 +388,14 @@ export default function App() {
   };
 
   /**
-   * Direct Razorpay Checkout launcher from Franchise Plans & Pricing pages.
-   * Reuses an existing unpaid application for the signed-in user & plan, or creates
-   * a real PAYMENT_PENDING application reference ID so Razorpay order binding is authentic.
+   * Pay-First Checkout Drawer launcher.
+   * Opens the fast 4-field Razorpay Checkout Drawer; unpaid entries are saved
+   * exclusively to `leads`, and `partners` accounts unlock only after verified payment capture.
    */
   const handleQuickPayRazorpay = (planId: string) => {
     const plan = getPlanById(planId) || FranchiseStorageService.getPlans()[0];
     if (!plan) return;
-    const apps = FranchiseStorageService.getApplications();
-    const userEmail = currentUser?.email?.toLowerCase();
-    const userUid = currentUser?.uid;
-
-    const existingUnpaid = apps.find(
-      (a) =>
-        a.planId === plan.id &&
-        a.paymentStatus !== 'CAPTURED' &&
-        a.paymentStatus !== 'SUCCESS' &&
-        ((userUid && a.userId === userUid) ||
-          (userEmail && a.applicant.email.toLowerCase() === userEmail))
-    );
-
-    const activeReferralCode = getStoredReferralCode() || undefined;
-
-    if (existingUnpaid) {
-      const enriched =
-        activeReferralCode && !existingUnpaid.referralCode
-          ? { ...existingUnpaid, referralCode: activeReferralCode }
-          : existingUnpaid;
-      setSelectedAppId(enriched.id);
-      setQuickPayApp(enriched);
-      return;
-    }
-
-    const nowIso = new Date().toISOString();
-    const generatedId = `TDG-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
-    const newApp: FranchiseApplication = {
-      id: generatedId,
-      userId: currentUser?.uid,
-      createdAt: nowIso,
-      updatedAt: nowIso,
-      applicant: {
-        fullName: currentUser?.displayName || '',
-        email: currentUser?.email || '',
-        phone: '',
-        companyName: '',
-        country: 'India',
-        stateProvince: 'Uttar Pradesh',
-        city: 'Ghaziabad',
-        postalCode: '201001',
-        entityType: 'individual'
-      },
-      financials: {
-        liquidCapital: plan.priceINR,
-        netWorth: plan.priceINR * 2,
-        creditScoreTier: '700_749',
-        fundingSource: 'cash_savings'
-      },
-      planId: plan.id,
-      amount: plan.priceINR,
-      paymentStatus: 'PAYMENT_PENDING',
-      referralCode: activeReferralCode,
-      territoryRequested: 'India — Primary Territory',
-      preferredStartDate: nowIso.slice(0, 10),
-      operationalExperienceYears: 1,
-      businessBackgroundSummary: `Direct Razorpay Checkout registration for ${plan.title}.`,
-      status: 'PAYMENT_PENDING',
-      automatedEvaluation: {
-        score: 75,
-        liquidityStatus: 'pass',
-        netWorthStatus: 'pass',
-        creditStatus: 'pass',
-        territoryAvailable: true,
-        backgroundCheckPassed: true,
-        preliminaryVerdict: 'manual_review_required',
-        reasons: ['Initiated via direct Razorpay Checkout; pending manual KYC & agreement execution.'],
-        calculatedAt: nowIso
-      },
-      documents: [],
-      payments: [],
-      reviewNotes: []
-    };
-
-    FranchiseStorageService.saveApplication(newApp);
-    setSelectedAppId(newApp.id);
-    setQuickPayApp(newApp);
-    refreshAllData();
+    setQuickPayDrawerPlan(plan);
   };
 
   const unreadNotifsCount = notifications.filter((n) => !n.read).length;
@@ -719,35 +645,24 @@ export default function App() {
         }}
       />
 
-      {/* Direct Razorpay Express Checkout Modal (from Plans / Pricing cards) */}
-      {quickPayApp && (
-        <PaymentModal
-          isOpen={true}
-          onClose={() => setQuickPayApp(null)}
-          application={
-            currentUser && !quickPayApp.userId
-              ? {
-                  ...quickPayApp,
-                  userId: currentUser.uid,
-                  applicant: {
-                    ...quickPayApp.applicant,
-                    fullName: currentUser.displayName || quickPayApp.applicant.fullName,
-                    email: currentUser.email || quickPayApp.applicant.email
-                  }
-                }
-              : quickPayApp
-          }
-          paymentType="franchise_deposit"
-          amount={getPlanById(quickPayApp.planId)?.priceINR ?? quickPayApp.amount ?? 4999}
-          currency="INR"
-          currentUser={currentUser}
-          onSignInGoogle={handleSignInGoogle}
-          onNavigate={handleNavigate}
-          onPaymentSuccess={() => {
-            refreshAllData();
-          }}
-        />
-      )}
+      {/* Fast 4-Field Pay-First Razorpay Checkout Drawer */}
+      <QuickPayCheckoutDrawer
+        isOpen={Boolean(quickPayDrawerPlan)}
+        plan={quickPayDrawerPlan}
+        currency={currency}
+        currentUser={currentUser}
+        onClose={() => setQuickPayDrawerPlan(null)}
+        onPaymentUnlocked={() => {
+          setQuickPayDrawerPlan(null);
+          refreshAllData();
+          handleNavigate('dashboard');
+        }}
+        onBookFounderCall={(plan) => {
+          handleOpenDiscoveryCall({
+            tier: `${plan.title} (₹${plan.priceINR.toLocaleString('en-IN')})`
+          });
+        }}
+      />
 
       {/* Global Executive Discovery Call Booking Modal */}
       <GlobalDiscoveryCallModal

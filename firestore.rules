@@ -30,13 +30,23 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    // Authorized Founder Admin check (abschandan1980@gmail.com & info@truedealglobal.com)
+    function isFounderAdmin() {
+      return request.auth != null &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email is string &&
+             (request.auth.token.email.lower() == 'abschandan1980@gmail.com' ||
+              request.auth.token.email.lower() == 'info@truedealglobal.com');
+    }
+
     // Zero-lookup verified bootstrap admin check (safe for allow list without get()/exists())
     function isVerifiedBootstrapAdmin() {
-      return isVerifiedUser() &&
-        request.auth.token.email is string &&
-        (request.auth.token.email == 'allorganizationglobal@gmail.com' ||
-         request.auth.token.email == 'director@truedealglobal.com' ||
-         request.auth.token.email.matches('^[^@]+@truedealglobal[.]com$'));
+      return isFounderAdmin() ||
+        (isVerifiedUser() &&
+          request.auth.token.email is string &&
+          (request.auth.token.email == 'allorganizationglobal@gmail.com' ||
+           request.auth.token.email == 'director@truedealglobal.com' ||
+           request.auth.token.email.matches('^[^@]+@truedealglobal[.]com$')));
     }
 
     // Full admin check for single-document operations (DB lookup + verified bootstrap admin)
@@ -417,6 +427,80 @@ service cloud.firestore {
         data.updatedAt is string && data.updatedAt.size() <= 64;
     }
 
+    function isValidLead(data, leadId) {
+      return data.keys().hasAll([
+          'leadId', 'fullName', 'email', 'phone', 'cityOrPin',
+          'source', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'leadId', 'fullName', 'email', 'phone', 'cityOrPin',
+          'planId', 'planTitle', 'amountINR', 'source', 'status',
+          'referralCode', 'razorpayOrderId', 'notes', 'userId',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.leadId is string && data.leadId == leadId && isValidId(data.leadId) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 32 &&
+        data.cityOrPin is string && data.cityOrPin.size() >= 2 && data.cityOrPin.size() <= 160 &&
+        (!('planId' in data) || (data.planId is string && data.planId.size() <= 64)) &&
+        (!('planTitle' in data) || (data.planTitle is string && data.planTitle.size() <= 120)) &&
+        (!('amountINR' in data) || (data.amountINR is number && data.amountINR >= 0 && data.amountINR <= 10000000)) &&
+        data.source in ['briefing_seat', 'checkout_drawer', 'vip_founder_call', 'territory_inquiry'] &&
+        data.status in ['Unpaid Lead', 'VIP Lead', 'Followed Up', 'Converted', 'Closed'] &&
+        (!('referralCode' in data) || (data.referralCode is string && data.referralCode.size() <= 32)) &&
+        (!('razorpayOrderId' in data) || (data.razorpayOrderId is string && data.razorpayOrderId.size() <= 128)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidPaidPartner(data, partnerId) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'partnerCode', 'certificateId',
+          'paymentStatus', 'amountPaid', 'razorpayPaymentId', 'tier',
+          'status', 'payoutMethod', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'phone', 'cityOrPin',
+          'partnerCode', 'certificateId', 'territory', 'planId', 'planTitle',
+          'tier', 'paymentStatus', 'paymentMethod', 'amountPaid',
+          'razorpayPaymentId', 'razorpayOrderId', 'referralCode', 'leadId',
+          'status', 'payoutMethod', 'bankHolderName', 'bankName',
+          'accountOrIban', 'ifscOrSwift', 'upiId', 'country',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == partnerId && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
+        (!('cityOrPin' in data) || (data.cityOrPin is string && data.cityOrPin.size() <= 160)) &&
+        data.partnerCode is string && data.partnerCode.size() >= 4 && data.partnerCode.size() <= 32 && data.partnerCode.matches('^[A-Z0-9_\\-]+$') &&
+        data.certificateId is string && data.certificateId.size() <= 40 && data.certificateId.matches('^[A-Z0-9_\\-]+$') &&
+        (!('territory' in data) || (data.territory is string && data.territory.size() <= 160)) &&
+        (!('planId' in data) || (data.planId is string && data.planId.size() <= 64)) &&
+        (!('planTitle' in data) || (data.planTitle is string && data.planTitle.size() <= 120)) &&
+        data.tier is string && data.tier.size() >= 2 && data.tier.size() <= 64 &&
+        data.paymentStatus == 'Paid' &&
+        (!('paymentMethod' in data) || data.paymentMethod in ['RAZORPAY', 'WIRE']) &&
+        data.amountPaid is number && data.amountPaid >= 100 && data.amountPaid <= 10000000 &&
+        data.razorpayPaymentId is string && data.razorpayPaymentId.size() >= 4 && data.razorpayPaymentId.size() <= 128 &&
+        (!('razorpayOrderId' in data) || (data.razorpayOrderId is string && data.razorpayOrderId.size() <= 128)) &&
+        (!('referralCode' in data) || (data.referralCode is string && data.referralCode.size() <= 32)) &&
+        (!('leadId' in data) || (data.leadId is string && data.leadId.size() <= 64)) &&
+        data.status in ['pending_activation', 'active', 'suspended'] &&
+        data.payoutMethod in ['IMPS', 'SWIFT'] &&
+        (!('bankHolderName' in data) || (data.bankHolderName is string && data.bankHolderName.size() <= 120)) &&
+        (!('bankName' in data) || (data.bankName is string && data.bankName.size() <= 120)) &&
+        (!('accountOrIban' in data) || (data.accountOrIban is string && data.accountOrIban.size() <= 64)) &&
+        (!('ifscOrSwift' in data) || (data.ifscOrSwift is string && data.ifscOrSwift.size() <= 32)) &&
+        (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 100)) &&
+        (!('country' in data) || (data.country is string && data.country.size() <= 80)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
     // ------------------------------------------------------------------
     // 1. Standardized PayU/Razorpay-Linked Franchise Applications
     // ------------------------------------------------------------------
@@ -653,6 +737,8 @@ service cloud.firestore {
     // 11. Verified Franchise Referral Attributions & Payout Ledger
     // ------------------------------------------------------------------
     match /referrals/{referralId} {
+      allow read, write: if isFounderAdmin();
+
       allow get: if isValidId(referralId) && (
         isAdmin() ||
         (('referrerEmail' in existing()) && isOwnerEmail(existing().referrerEmail)) ||
@@ -738,6 +824,8 @@ service cloud.firestore {
     // 14. Partner Client Deals (All 15 Portals — Owner Creates, Admin Approves Commission)
     // ------------------------------------------------------------------
     match /partner_deals/{dealId} {
+      allow read, write: if isFounderAdmin();
+
       allow get: if isValidId(dealId) && (
         isAdmin() || isOwnerUid(existing().partnerUid)
       );
@@ -768,6 +856,8 @@ service cloud.firestore {
     // 15. Partner Payout Ledger (Tuesday / Friday IMPS & SWIFT — Admin Write-Only)
     // ------------------------------------------------------------------
     match /partner_payouts/{payoutId} {
+      allow read, write: if isFounderAdmin();
+
       allow get: if isValidId(payoutId) && (
         isAdmin() || isOwnerUid(existing().partnerUid)
       );
@@ -790,7 +880,91 @@ service cloud.firestore {
     }
 
     // ------------------------------------------------------------------
-    // 16. Startup Connectivity Probe Document
+    // 15b. Direct Deals & Payouts Collections (Founder Admin Access)
+    // ------------------------------------------------------------------
+    match /deals/{dealId} {
+      allow read, write: if isFounderAdmin();
+    }
+
+    match /payouts/{payoutId} {
+      allow read, write: if isFounderAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // 16. Unpaid Leads & Abandoned Checkouts (Write-Only Dropbox, Admin Manage)
+    // ------------------------------------------------------------------
+    match /leads/{leadId} {
+      allow read, write: if isFounderAdmin();
+
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isVerifiedBootstrapAdmin();
+
+      // Visitors can submit unpaid briefing seats, VIP calls, or checkout leads ONLY
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming(), leadId) &&
+        incoming().status in ['Unpaid Lead', 'VIP Lead'];
+
+      allow update: if isValidId(leadId) &&
+        isAdmin() &&
+        isValidLead(incoming(), leadId) &&
+        incoming().leadId == existing().leadId &&
+        incoming().createdAt == existing().createdAt;
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 17. Verified Paid Franchise Partners ONLY (Pay-First Architecture)
+    // ------------------------------------------------------------------
+    match /partners/{partnerId} {
+      allow read, write: if isFounderAdmin();
+
+      allow get: if isValidId(partnerId) && (
+        isAdmin() || isOwnerUid(partnerId)
+      );
+
+      allow list: if isVerifiedBootstrapAdmin();
+
+      // Created ONLY by Founder Admin (wire approval) OR authenticated owner after verified Razorpay payment
+      allow create: if isValidId(partnerId) &&
+        isValidPaidPartner(incoming(), partnerId) && (
+          isAdmin() || (
+            isOwnerUid(partnerId) &&
+            incoming().uid == request.auth.uid &&
+            incoming().certificateId == 'PENDING' &&
+            incoming().paymentStatus == 'Paid' &&
+            incoming().razorpayPaymentId.size() >= 6 &&
+            incoming().amountPaid >= 100
+          )
+        );
+
+      // Owner may update ONLY contact & payout KYC details; paymentStatus/amountPaid/certId/tier locked to Admin
+      allow update: if isValidId(partnerId) &&
+        isValidPaidPartner(incoming(), partnerId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isOwnerUid(partnerId) &&
+            incoming().certificateId == existing().certificateId &&
+            incoming().status == existing().status &&
+            incoming().partnerCode == existing().partnerCode &&
+            incoming().paymentStatus == existing().paymentStatus &&
+            incoming().amountPaid == existing().amountPaid &&
+            incoming().razorpayPaymentId == existing().razorpayPaymentId &&
+            incoming().tier == existing().tier &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'phone', 'cityOrPin', 'payoutMethod', 'bankHolderName',
+              'bankName', 'accountOrIban', 'ifscOrSwift', 'upiId',
+              'country', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // 18. Startup Connectivity Probe Document
     // ------------------------------------------------------------------
     match /test/{docId} {
       allow get: if docId == 'connection';

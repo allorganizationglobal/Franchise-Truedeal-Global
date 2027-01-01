@@ -300,6 +300,8 @@ export function isUserAdmin(email?: string | null): boolean {
   if (!email) return false;
   const normalized = email.toLowerCase().trim();
   return (
+    normalized === 'abschandan1980@gmail.com' ||
+    normalized === 'info@truedealglobal.com' ||
     normalized === 'allorganizationglobal@gmail.com' ||
     normalized === 'director@truedealglobal.com' ||
     normalized.endsWith('@truedealglobal.com')

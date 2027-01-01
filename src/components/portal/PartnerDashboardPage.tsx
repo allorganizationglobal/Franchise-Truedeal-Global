@@ -42,11 +42,14 @@ import {
   SAMPLE_PARTNER_REFERRALS
 } from '../../types/partner';
 import {
+  activatePaidPartnerAfterPayment,
   createPartnerDeal,
   fetchMyPartnerDeals,
   fetchMyPartnerPayouts,
   fetchMyReferralsByEmail,
-  getOrCreatePartnerProfile,
+  generatePartnerCode,
+  getPaidPartnerByUid,
+  getPendingPaidActivation,
   registerPartnerWithEmail,
   savePartnerKycDetails,
   sendPartnerOtp,
@@ -96,8 +99,46 @@ export function PartnerDashboardPage({
   onSignOut,
   onNavigate
 }: PartnerDashboardPageProps) {
-  const [previewMode, setPreviewMode] = useState(false);
+  const [isDemoMode, setIsDemoMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return new URLSearchParams(window.location.search).get('demo') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [activeTab, setActiveTab] = useState<DashboardTab>('wallet');
+
+  const enterDemoMode = () => {
+    setIsDemoMode(true);
+    setDealFeedback(null);
+    setKycFeedback(null);
+    if (typeof window !== 'undefined') {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('demo', 'true');
+        window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+      } catch {
+        // ignore URL update errors
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const exitDemoMode = () => {
+    setIsDemoMode(false);
+    setDealFeedback(null);
+    setKycFeedback(null);
+    if (typeof window !== 'undefined') {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('demo');
+        window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+      } catch {
+        // ignore URL update errors
+      }
+    }
+  };
 
   // Auth form state
   const [authMode, setAuthMode] = useState<AuthMode>('email_signin');
@@ -114,6 +155,8 @@ export function PartnerDashboardPage({
   // Partner Workspace live state
   const [loadingData, setLoadingData] = useState(false);
   const [profile, setProfile] = useState<PartnerProfile | null>(null);
+  const [unpaidGate, setUnpaidGate] = useState(false);
+  const [pendingActivation, setPendingActivation] = useState(() => getPendingPaidActivation());
   const [payouts, setPayouts] = useState<PartnerPayoutRecord[]>([]);
   const [referrals, setReferrals] = useState<ReferralAttributionRecord[]>([]);
   const [deals, setDeals] = useState<PartnerDealRecord[]>([]);
@@ -148,28 +191,80 @@ export function PartnerDashboardPage({
   const isFounderAdmin = Boolean(currentUser && isUserAdmin(currentUser.email));
   const capturedRefCode = useMemo(() => getStoredReferralCode(), []);
 
-  // Load authenticated partner data from Firestore
+  // Load verified PAID partner data from Firestore (NEVER creates unpaid partner docs on login!)
+  // Demo Mode completely bypasses Firestore lookup so unpaid signed-in users & guests explore immediately.
   useEffect(() => {
+    if (isDemoMode) {
+      setLoadingData(false);
+      setUnpaidGate(false);
+      setDataNotice(null);
+      return;
+    }
+
+    const latestPending = getPendingPaidActivation();
+    setPendingActivation(latestPending);
+
     if (!currentUser) {
-      if (!previewMode) {
-        setProfile(null);
-        setPayouts([]);
-        setReferrals([]);
-        setDeals([]);
-      }
+      setProfile(null);
+      setUnpaidGate(false);
+      setPayouts([]);
+      setReferrals([]);
+      setDeals([]);
       return;
     }
 
     let cancelled = false;
-    setPreviewMode(false);
     setLoadingData(true);
     setDataNotice(null);
+    setUnpaidGate(false);
 
     (async () => {
       try {
-        const p = await getOrCreatePartnerProfile(currentUser);
+        let p = await getPaidPartnerByUid(currentUser.uid);
+
+        // Auto-persist a verified Razorpay checkout payment from this browser once signed in
+        if (!p && latestPending) {
+          p = await activatePaidPartnerAfterPayment(currentUser, latestPending);
+          if (!cancelled) {
+            setPendingActivation(null);
+            setDataNotice('Your verified Razorpay payment has been permanently linked to your Partner Account.');
+          }
+        }
+
         if (cancelled) return;
+
+        // If still no verified paid partner record and NOT Founder Admin, gate /dashboard
+        if (!p) {
+          if (isFounderAdmin) {
+            const nowIso = new Date().toISOString();
+            const adminPreview: PartnerProfile = {
+              uid: currentUser.uid,
+              email: (currentUser.email || 'allorganizationglobal@gmail.com').toLowerCase(),
+              displayName: currentUser.displayName || 'Founder Admin',
+              partnerCode: generatePartnerCode(currentUser.uid),
+              certificateId: 'TDG-FOUNDER-ADMIN',
+              territory: 'Global HQ — All Territories',
+              planTitle: 'Founder Administrator View',
+              status: 'active',
+              paymentStatus: 'Paid',
+              payoutMethod: 'IMPS',
+              createdAt: nowIso,
+              updatedAt: nowIso
+            };
+            setProfile(adminPreview);
+            setUnpaidGate(false);
+          } else {
+            setProfile(null);
+            setUnpaidGate(true);
+            setPayouts([]);
+            setDeals([]);
+            setReferrals([]);
+          }
+          return;
+        }
+
         setProfile(p);
+        setUnpaidGate(false);
         setKycDisplayName(p.displayName || '');
         setKycPhone(p.phone || '');
         setKycMethod(p.payoutMethod || 'IMPS');
@@ -204,14 +299,48 @@ export function PartnerDashboardPage({
     return () => {
       cancelled = true;
     };
-  }, [currentUser, previewMode]);
+  }, [currentUser, isDemoMode, isFounderAdmin]);
 
-  // Active profile & datasets (real Firestore or read-only sample preview)
-  const activeProfile = previewMode && !currentUser ? SAMPLE_PARTNER_PROFILE : profile;
-  const activePayouts = previewMode && !currentUser ? SAMPLE_PARTNER_PAYOUTS : payouts;
-  const activeDeals = previewMode && !currentUser ? SAMPLE_PARTNER_DEALS : deals;
+  // Ephemeral guest profile constructed ONLY from verified Razorpay payment in browser storage
+  const guestPaidProfile: PartnerProfile | null = useMemo(() => {
+    if (currentUser || isDemoMode || !pendingActivation) return null;
+    const nowIso = pendingActivation.paidAt || new Date().toISOString();
+    return {
+      uid: `guest-${pendingActivation.razorpayPaymentId}`,
+      email: pendingActivation.email,
+      displayName: pendingActivation.fullName,
+      phone: pendingActivation.phone,
+      cityOrPin: pendingActivation.cityOrPin,
+      partnerCode: generatePartnerCode(pendingActivation.razorpayPaymentId),
+      certificateId: 'PENDING',
+      territory: pendingActivation.cityOrPin || 'Territory Pending Assignment',
+      planId: pendingActivation.planId,
+      planTitle: pendingActivation.planTitle,
+      tier: pendingActivation.tier,
+      paymentStatus: 'Paid',
+      paymentMethod: 'RAZORPAY',
+      amountPaid: pendingActivation.amountPaid,
+      razorpayPaymentId: pendingActivation.razorpayPaymentId,
+      razorpayOrderId: pendingActivation.razorpayOrderId,
+      referralCode: pendingActivation.referralCode,
+      leadId: pendingActivation.leadId,
+      status: 'pending_activation',
+      payoutMethod: 'IMPS',
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+  }, [currentUser, isDemoMode, pendingActivation]);
+
+  // Active profile & datasets — Demo Mode ALWAYS takes priority over paywall or missing Firestore record
+  const activeProfile = isDemoMode
+    ? SAMPLE_PARTNER_PROFILE
+    : currentUser
+      ? profile
+      : guestPaidProfile;
+  const activePayouts = isDemoMode ? SAMPLE_PARTNER_PAYOUTS : payouts;
+  const activeDeals = isDemoMode ? SAMPLE_PARTNER_DEALS : deals;
   const activeReferrals = useMemo(() => {
-    if (previewMode && !currentUser) return SAMPLE_PARTNER_REFERRALS;
+    if (isDemoMode) return SAMPLE_PARTNER_REFERRALS;
     return referrals.map((r) => ({
       referralId: r.referralId,
       referredName: r.applicantName || 'Referred Partner',
@@ -221,11 +350,11 @@ export function PartnerDashboardPage({
       date: formatDateShort(r.createdAt),
       status: r.payoutStatus
     }));
-  }, [previewMode, currentUser, referrals]);
+  }, [isDemoMode, referrals]);
 
-  // Populate KYC form when entering Sample Preview
+  // Populate KYC form when entering Sample Preview or Guest Verified Payer view
   useEffect(() => {
-    if (previewMode && !currentUser) {
+    if (isDemoMode) {
       setKycDisplayName(SAMPLE_PARTNER_PROFILE.displayName);
       setKycPhone(SAMPLE_PARTNER_PROFILE.phone || '');
       setKycMethod(SAMPLE_PARTNER_PROFILE.payoutMethod);
@@ -235,8 +364,13 @@ export function PartnerDashboardPage({
       setKycIfscSwift(SAMPLE_PARTNER_PROFILE.ifscOrSwift || '');
       setKycUpiId(SAMPLE_PARTNER_PROFILE.upiId || '');
       setKycCountry(SAMPLE_PARTNER_PROFILE.country || 'India');
+    } else if (guestPaidProfile) {
+      setKycDisplayName(guestPaidProfile.displayName);
+      setKycPhone(guestPaidProfile.phone || '');
+      setKycMethod('IMPS');
+      setKycCountry('India');
     }
-  }, [previewMode, currentUser]);
+  }, [isDemoMode, guestPaidProfile]);
 
   // KPI calculations (tabular-nums)
   const kpis = useMemo(() => {
@@ -338,10 +472,17 @@ export function PartnerDashboardPage({
 
   const handleSubmitDeal = async (e: FormEvent) => {
     e.preventDefault();
-    if (previewMode && !currentUser) {
+    if (isDemoMode) {
       setDealFeedback({
         type: 'err',
-        text: 'Sample Preview is read-only. Sign in to submit live client deals to the Corporate Desk.'
+        text: 'Preview Mode is read-only. Choose a franchise plan and activate your license to submit live client deals.'
+      });
+      return;
+    }
+    if (guestPaidProfile && !currentUser) {
+      setDealFeedback({
+        type: 'err',
+        text: 'Click "1-Click Link Google Account" above first to save your paid Partner Profile and submit live client deals.'
       });
       return;
     }
@@ -385,10 +526,17 @@ export function PartnerDashboardPage({
 
   const handleSaveKyc = async (e: FormEvent) => {
     e.preventDefault();
-    if (previewMode && !currentUser) {
+    if (isDemoMode) {
       setKycFeedback({
         type: 'err',
-        text: 'Sample Preview is read-only. Sign in to save your real IMPS / SWIFT payout details.'
+        text: 'Preview Mode is read-only. Activate a franchise license to save your real IMPS / SWIFT payout KYC details.'
+      });
+      return;
+    }
+    if (guestPaidProfile && !currentUser) {
+      setKycFeedback({
+        type: 'err',
+        text: 'Click "1-Click Link Google Account" above first to permanently save your IMPS / SWIFT payout KYC details.'
       });
       return;
     }
@@ -435,7 +583,7 @@ export function PartnerDashboardPage({
   /* ------------------------------------------------------------------------ */
   /* UNAUTHENTICATED VIEW: Partner Sign-In + Read-Only Demo Workspace CTA     */
   /* ------------------------------------------------------------------------ */
-  if (!currentUser && !previewMode) {
+  if (!isDemoMode && !currentUser && !guestPaidProfile) {
     return (
       <div className="min-h-[82vh] bg-[#060911] text-slate-100 px-4 py-10 sm:py-14">
         <div id="tdg-otp-recaptcha" />
@@ -491,7 +639,7 @@ export function PartnerDashboardPage({
             <div className="space-y-3 pt-4 border-t border-white/10">
               <button
                 type="button"
-                onClick={() => setPreviewMode(true)}
+                onClick={enterDemoMode}
                 className="w-full min-h-[48px] px-5 py-3 rounded-xl border border-[#D4AF37]/60 bg-amber-500/10 hover:bg-amber-500/20 text-[#F5D076] font-sans text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Eye className="w-4 h-4 shrink-0" />
@@ -731,7 +879,68 @@ export function PartnerDashboardPage({
   }
 
   /* ------------------------------------------------------------------------ */
-  /* AUTHENTICATED OR READ-ONLY SAMPLE PREVIEW WORKSPACE (4 TABS)             */
+  /* PAY-FIRST GATE: Authenticated user has NOT completed franchise payment   */
+  /* ------------------------------------------------------------------------ */
+  if (!isDemoMode && currentUser && !loadingData && unpaidGate) {
+    return (
+      <div className="min-h-[80vh] bg-[#060911] text-slate-100 px-4 py-12 sm:py-16 flex items-center justify-center">
+        <div className="max-w-2xl w-full rounded-3xl border border-amber-500/40 bg-[#0B1120]/95 p-7 sm:p-10 text-center space-y-6 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
+          <div className="mx-auto w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-[#F5D076]">
+            <Lock className="w-7 h-7" />
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/35 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5D076]">
+              Pay-First Verified Access
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+              Activate Your Franchise License to Unlock{' '}
+              <span className="bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                /dashboard
+              </span>
+            </h1>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+              You are signed in as <strong className="text-white">{currentUser.email || currentUser.phoneNumber}</strong>.
+              To keep our verified Partner Registry authentic, active partner dashboards and Certificate IDs are issued strictly after Razorpay payment or Founder wire-transfer approval.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('plans')}
+              className="min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Choose Plan &amp; Pay Online</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={enterDemoMode}
+              className="min-h-[48px] px-5 py-3 rounded-xl border border-[#D4AF37]/50 bg-amber-500/10 hover:bg-amber-500/20 text-[#F5D076] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Eye className="w-4 h-4" />
+              <span>Preview Sample Workspace</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-white/10 text-xs text-slate-400">
+            <span>Already paid via wire transfer? Contact +91-8091667890 for manual activation.</span>
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="text-slate-300 hover:text-rose-300 underline cursor-pointer font-semibold"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* AUTHENTICATED PAID, GUEST VERIFIED PAYER, OR SAMPLE PREVIEW WORKSPACE    */
   /* ------------------------------------------------------------------------ */
   const referralUrl = activeProfile ? buildReferralLink(activeProfile.partnerCode) : '';
   const whatsappShareUrl = activeProfile
@@ -748,27 +957,53 @@ export function PartnerDashboardPage({
   return (
     <div className="min-h-[85vh] bg-[#060911] text-slate-100 px-4 py-8 sm:py-10">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Sample Preview Banner */}
-        {previewMode && !currentUser && (
-          <div className="rounded-2xl border border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-[#0B1120] to-amber-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#F5D076]">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>
-                <strong>SAMPLE PREVIEW (Read-Only):</strong> Exploring sample figures for demonstration. Sign in or purchase a franchise plan to activate your live dashboard.
+        {/* Guest Verified Payer: 1-Click Link Google Account Banner */}
+        {guestPaidProfile && !currentUser && (
+          <div className="rounded-2xl border border-emerald-400/55 bg-gradient-to-r from-emerald-950/75 via-[#0B1120] to-amber-950/40 px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100">
+              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-white">
+                  Payment Verified ({guestPaidProfile.razorpayPaymentId}) — ₹{(guestPaidProfile.amountPaid || 0).toLocaleString('en-IN')} Paid!
+                </strong>
+                <p className="text-xs text-emerald-200/90 mt-0.5">
+                  Link your Google account in 1 click to save your paid Partner Profile ({guestPaidProfile.planTitle}) permanently in our Firestore database and enable KYC updates &amp; client deal tracking.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onSignInGoogle}
+              className="shrink-0 min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <span>1-Click Link Google Account</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {/* Prominent Champagne Gold Demo Mode Banner */}
+        {isDemoMode && (
+          <div className="rounded-2xl border border-[#D4AF37]/70 bg-gradient-to-r from-[#D4AF37]/25 via-[#1C1609] to-[#F59E0B]/20 px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-[0_12px_36px_-14px_rgba(212,175,55,0.45)]">
+            <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[#F5D076]">
+              <Sparkles className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5 sm:mt-0" />
+              <span className="leading-snug">
+                <strong className="text-white">PREVIEW MODE: Sample Partner Workspace</strong>{' '}
+                — Activate a Franchise License to Unlock Your Live Account
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onNavigate('apply')}
-                className="px-3.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold hover:brightness-110 cursor-pointer whitespace-nowrap"
+                onClick={() => onNavigate('plans')}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 text-xs font-extrabold hover:brightness-110 cursor-pointer whitespace-nowrap"
               >
-                Activate License
+                Choose Plan &amp; Activate →
               </button>
               <button
                 type="button"
-                onClick={() => setPreviewMode(false)}
-                className="px-3 py-1.5 rounded-lg border border-white/20 text-slate-200 text-xs font-semibold hover:bg-white/10 cursor-pointer whitespace-nowrap"
+                onClick={exitDemoMode}
+                className="px-3.5 py-2 rounded-xl border border-amber-300/40 bg-[#060911]/70 text-slate-100 text-xs font-semibold hover:bg-white/10 cursor-pointer whitespace-nowrap"
               >
                 Exit Preview
               </button>
@@ -1270,11 +1505,12 @@ export function PartnerDashboardPage({
 
               <button
                 type="submit"
-                disabled={dealBusy}
-                className="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:brightness-110 cursor-pointer disabled:opacity-60"
+                disabled={dealBusy || isDemoMode}
+                title={isDemoMode ? 'Disabled in Preview Mode — activate a license to submit live deals' : undefined}
+                className="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:brightness-110 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {dealBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                <span>Submit Deal to Corporate Desk</span>
+                {dealBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : isDemoMode ? <Lock className="w-4 h-4" /> : <Send className="w-4 h-4" />}
+                <span>{isDemoMode ? 'Read-Only in Preview Mode' : 'Submit Deal to Corporate Desk'}</span>
               </button>
             </form>
 
@@ -1620,11 +1856,12 @@ export function PartnerDashboardPage({
 
               <button
                 type="submit"
-                disabled={kycBusy}
-                className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:brightness-110 cursor-pointer disabled:opacity-60"
+                disabled={kycBusy || isDemoMode}
+                title={isDemoMode ? 'Disabled in Preview Mode — activate a license to save live KYC details' : undefined}
+                className="w-full sm:w-auto min-h-[46px] px-6 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 text-slate-950 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:brightness-110 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {kycBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-                <span>Save Payout KYC Details</span>
+                {kycBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : isDemoMode ? <Lock className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
+                <span>{isDemoMode ? 'Read-Only in Preview Mode' : 'Save Payout KYC Details'}</span>
               </button>
             </form>
           </div>

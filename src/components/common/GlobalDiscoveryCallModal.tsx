@@ -13,6 +13,8 @@ import { FranchiseStorageService } from '../../services/storage';
 import { formatConvertedPrice, INDICATIVE_FX_NOTICE } from '../../utils/currency';
 import { Currency } from '../../types/franchise';
 import { WhatsAppIcon } from './WhatsAppSupportWidget';
+import { createLeadRecord } from '../../services/partnerPortalService';
+import { getStoredReferralCode } from '../../utils/referralTracking';
 
 export interface DiscoveryCallPreset {
   territory?: string;
@@ -124,6 +126,21 @@ export function GlobalDiscoveryCallModal({
     ]
       .filter(Boolean)
       .join('\n');
+
+    const refCode = getStoredReferralCode() || undefined;
+
+    // Strict Pay-First Separation: Save VIP master-tier founder call bookings into `leads`
+    createLeadRecord({
+      fullName: trimmedName,
+      email: trimmedEmail,
+      phone: whatsappNumber.trim(),
+      cityOrPin: trimmedCountry,
+      planTitle: targetTier,
+      source: 'vip_founder_call',
+      status: 'VIP Lead',
+      referralCode: refCode,
+      notes: composedMessage
+    }).catch(() => {});
 
     try {
       const res = await fetch('/api/contact', {

@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { Currency } from '../../types/franchise';
 import { formatConvertedPrice } from '../../utils/currency';
+import { createLeadRecord } from '../../services/partnerPortalService';
+import { getStoredReferralCode } from '../../utils/referralTracking';
 
 const WHATSAPP_NUMBER = '918091667890';
 const COMPANY_EMAIL = 'info@truedealglobal.com';
@@ -101,6 +103,20 @@ export function LiveBriefingStrip() {
       `Session Slot: ${sessionSlot}`,
       `WhatsApp Number: ${cleanPhone}`
     ].join('\n');
+
+    const refCode = getStoredReferralCode() || undefined;
+
+    // Strict Pay-First Separation: Save briefing seat reservations only into `leads`
+    createLeadRecord({
+      fullName: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      cityOrPin: cleanCity,
+      source: 'briefing_seat',
+      status: 'Unpaid Lead',
+      referralCode: refCode,
+      notes: `${language} Briefing (${sessionSlot})`
+    }).catch(() => {});
 
     try {
       const res = await fetch('/api/contact', {

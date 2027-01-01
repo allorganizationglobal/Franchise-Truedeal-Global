@@ -8,16 +8,47 @@ export type PartnerDealStatus =
 export type PartnerPayoutStatus = 'Scheduled' | 'Paid';
 export type PartnerPayoutSource = 'referral' | 'service_commission' | 'combined';
 
+export type LeadStatus = 'Unpaid Lead' | 'VIP Lead' | 'Followed Up' | 'Converted' | 'Closed';
+export type LeadSource = 'briefing_seat' | 'checkout_drawer' | 'vip_founder_call' | 'territory_inquiry';
+
+export interface LeadRecord {
+  leadId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  cityOrPin: string;
+  planId?: string;
+  planTitle?: string;
+  amountINR?: number;
+  source: LeadSource;
+  status: LeadStatus;
+  referralCode?: string;
+  razorpayOrderId?: string;
+  notes?: string;
+  userId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PartnerProfile {
   uid: string;
   email: string;
   displayName: string;
   phone?: string;
+  cityOrPin?: string;
   partnerCode: string;
   certificateId: string;
   territory?: string;
   planId?: string;
   planTitle?: string;
+  tier?: string;
+  paymentStatus?: 'Paid';
+  paymentMethod?: 'RAZORPAY' | 'WIRE';
+  amountPaid?: number;
+  razorpayPaymentId?: string;
+  razorpayOrderId?: string;
+  referralCode?: string;
+  leadId?: string;
   status: PartnerStatus;
   payoutMethod: PayoutMethod;
   bankHolderName?: string;
@@ -28,6 +59,22 @@ export interface PartnerProfile {
   country?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface PendingPaidActivation {
+  fullName: string;
+  email: string;
+  phone: string;
+  cityOrPin: string;
+  planId: string;
+  planTitle: string;
+  tier: string;
+  amountPaid: number;
+  razorpayPaymentId: string;
+  razorpayOrderId: string;
+  referralCode?: string;
+  leadId?: string;
+  paidAt: string;
 }
 
 export interface PublicCertificateRecord {
@@ -116,7 +163,7 @@ export const EIGHT_TIER_REFERRAL_PAYOUTS = [
   { planId: 'plan_platinum', title: 'Platinum Plan', feeINR: 49999, payoutINR: 5000 },
   { planId: 'plan_entrepreneur', title: 'Entrepreneur Plan (State)', feeINR: 99999, payoutINR: 10000 },
   { planId: 'plan_retirement', title: 'Legacy / Retirement Plan', feeINR: 149999, payoutINR: 15000 },
-  { planId: 'plan_enterprise', title: 'National / Enterprise Plan', feeINR: 299999, payoutINR: 30000 },
+  { planId: 'plan_enterprise', title: 'National / Enterprise Plan', feeINR: 499999, payoutINR: 50000 },
   { planId: 'plan_global', title: 'Global Master Plan', feeINR: 999999, payoutINR: 100000 }
 ] as const;
 
@@ -130,7 +177,7 @@ export const SAMPLE_PARTNER_PROFILE: PartnerProfile = {
   displayName: 'Geetanjali Thakur (Sample)',
   phone: '+91-98XXXXXX10',
   partnerCode: 'TDG-SAMPLE-2027',
-  certificateId: 'TDG-FRAN-2027-8492',
+  certificateId: 'TDG-FRAN-2027-DEMO',
   territory: 'Delhi NCR — North Zone (Sample)',
   planId: 'plan_platinum',
   planTitle: 'Platinum Master Partner',

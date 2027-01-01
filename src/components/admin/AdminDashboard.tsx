@@ -133,6 +133,8 @@ export function AdminDashboard({
   const [newTeamEmail, setNewTeamEmail] = useState('');
   const [newTeamRole, setNewTeamRole] = useState<UserRole>('reviewer');
   const [teamMembers, setTeamMembers] = useState([
+    { email: 'abschandan1980@gmail.com', role: 'super_admin' as UserRole, name: 'Founder Admin' },
+    { email: 'info@truedealglobal.com', role: 'super_admin' as UserRole, name: 'Official Corporate Admin' },
     { email: 'allorganizationglobal@gmail.com', role: 'super_admin' as UserRole, name: 'Principal Officer' },
     { email: 'director@truedealglobal.com', role: 'super_admin' as UserRole, name: 'Managing Director' },
     { email: 'manager@truedealglobal.com', role: 'franchise_manager' as UserRole, name: 'Senior Franchise Manager' },

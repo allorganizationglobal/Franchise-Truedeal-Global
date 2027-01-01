@@ -20,14 +20,56 @@ import {
 } from 'firebase/auth';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import {
+  LeadRecord,
+  LeadSource,
+  LeadStatus,
   PartnerDealRecord,
   PartnerDealStatus,
   PartnerPayoutRecord,
   PartnerProfile,
   PayoutMethod,
+  PendingPaidActivation,
   PublicCertificateRecord
 } from '../types/partner';
 import { ReferralAttributionRecord } from '../types/franchise';
+
+export const PENDING_PAID_ACTIVATION_KEY = 'tdg_verified_paid_partner_v1';
+
+export function savePendingPaidActivation(payload: PendingPaidActivation): void {
+  try {
+    localStorage.setItem(PENDING_PAID_ACTIVATION_KEY, JSON.stringify(payload));
+  } catch {
+    // Non-blocking storage fallback
+  }
+}
+
+export function getPendingPaidActivation(): PendingPaidActivation | null {
+  try {
+    const raw = localStorage.getItem(PENDING_PAID_ACTIVATION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PendingPaidActivation;
+    if (
+      parsed &&
+      typeof parsed.razorpayPaymentId === 'string' &&
+      parsed.razorpayPaymentId.length >= 6 &&
+      typeof parsed.amountPaid === 'number' &&
+      parsed.amountPaid >= 100
+    ) {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearPendingPaidActivation(): void {
+  try {
+    localStorage.removeItem(PENDING_PAID_ACTIVATION_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 /**
  * Generates a deterministic clean uppercase partner referral code from UID.
@@ -125,31 +167,205 @@ export async function sendPartnerOtp(
 }
 
 /* -------------------------------------------------------------------------- */
-/* Partner Profile CRUD (`partner_profiles/{uid}`)                             */
+/* Unpaid Leads & Abandoned Checkouts (`leads/{leadId}`)                       */
 /* -------------------------------------------------------------------------- */
 
-export async function getOrCreatePartnerProfile(user: FirebaseUser): Promise<PartnerProfile> {
-  const ref = doc(db, 'partner_profiles', user.uid);
+export async function createLeadRecord(params: {
+  fullName: string;
+  email: string;
+  phone: string;
+  cityOrPin: string;
+  planId?: string;
+  planTitle?: string;
+  amountINR?: number;
+  source: LeadSource;
+  status?: 'Unpaid Lead' | 'VIP Lead';
+  referralCode?: string;
+  razorpayOrderId?: string;
+  notes?: string;
+  userId?: string;
+}): Promise<LeadRecord> {
+  const nowIso = new Date().toISOString();
+  const leadId = `LEAD-${Date.now().toString().slice(-8)}-${Math.floor(100 + Math.random() * 899)}`;
+  const cleanPhone = params.phone.trim().slice(0, 32);
+  const cleanCity = params.cityOrPin.trim().slice(0, 160) || 'India';
+  const record: LeadRecord = {
+    leadId,
+    fullName: params.fullName.trim().slice(0, 120) || 'Prospective Partner',
+    email: params.email.trim().toLowerCase().slice(0, 160) || 'lead@truedealglobal.local',
+    phone: cleanPhone.length >= 7 ? cleanPhone : '+910000000000',
+    cityOrPin: cleanCity.length >= 2 ? cleanCity : 'India',
+    ...(params.planId ? { planId: params.planId.trim().slice(0, 64) } : {}),
+    ...(params.planTitle ? { planTitle: params.planTitle.trim().slice(0, 120) } : {}),
+    ...(typeof params.amountINR === 'number' && Number.isFinite(params.amountINR)
+      ? { amountINR: Math.max(0, Math.min(10000000, Math.round(params.amountINR))) }
+      : {}),
+    source: params.source,
+    status: params.status || (params.source === 'vip_founder_call' ? 'VIP Lead' : 'Unpaid Lead'),
+    ...(params.referralCode ? { referralCode: params.referralCode.trim().toUpperCase().slice(0, 32) } : {}),
+    ...(params.razorpayOrderId ? { razorpayOrderId: params.razorpayOrderId.trim().slice(0, 128) } : {}),
+    ...(params.notes ? { notes: params.notes.trim().slice(0, 1000) } : {}),
+    ...(params.userId ? { userId: params.userId.slice(0, 128) } : {}),
+    createdAt: nowIso,
+    updatedAt: nowIso
+  };
+
   try {
-    const snap = await getDoc(ref);
-    if (snap.exists()) {
-      return snap.data() as PartnerProfile;
-    }
+    await setDoc(doc(db, 'leads', leadId), record);
   } catch (err) {
-    handleFirestoreError(err, OperationType.GET, `partner_profiles/${user.uid}`);
+    console.warn('[Leads] Non-blocking Firestore lead write warning:', (err as any)?.message || err);
+  }
+  return record;
+}
+
+export async function fetchAllLeadsAdmin(): Promise<LeadRecord[]> {
+  try {
+    const snap = await getDocs(query(collection(db, 'leads'), limit(200)));
+    const items: LeadRecord[] = [];
+    snap.forEach((d) => items.push(d.data() as LeadRecord));
+    return items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'leads');
+    return [];
+  }
+}
+
+export async function updateLeadStatusAdmin(
+  leadId: string,
+  status: LeadStatus,
+  notes?: string
+): Promise<string> {
+  const updatedAt = new Date().toISOString();
+  const patch: Record<string, any> = { status, updatedAt };
+  if (typeof notes === 'string') {
+    patch.notes = notes.trim().slice(0, 1000);
+  }
+  try {
+    await updateDoc(doc(db, 'leads', leadId), patch);
+    return updatedAt;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `leads/${leadId}`);
+    throw err;
+  }
+}
+
+/**
+ * Founder Admin manually approves a wire/bank transfer for an unpaid lead
+ * and promotes them into the verified `partners` collection.
+ */
+export async function convertLeadToPaidPartnerAdmin(params: {
+  lead: LeadRecord;
+  wireRef: string;
+  amountINR: number;
+  planTitle: string;
+  tier: string;
+}): Promise<PartnerProfile> {
+  const nowIso = new Date().toISOString();
+  const partnerUid = params.lead.userId || `WIRE-${params.lead.leadId.replace(/[^A-Z0-9_-]/gi, '').slice(0, 24)}`;
+  const cleanWire = params.wireRef.trim().slice(0, 128);
+  if (cleanWire.length < 4) {
+    throw new Error('Enter a valid wire/UTR reference (min 4 characters).');
+  }
+  const amountPaid = Math.max(100, Math.round(params.amountINR || params.lead.amountINR || 0));
+  const partner: PartnerProfile = {
+    uid: partnerUid,
+    email: params.lead.email.toLowerCase().slice(0, 160),
+    displayName: params.lead.fullName.slice(0, 120),
+    phone: (params.lead.phone || '').slice(0, 32),
+    cityOrPin: (params.lead.cityOrPin || '').slice(0, 160),
+    partnerCode: generatePartnerCode(partnerUid),
+    certificateId: 'PENDING',
+    territory: (params.lead.cityOrPin || 'Territory Pending Assignment').slice(0, 160),
+    planId: (params.lead.planId || 'plan_standard').slice(0, 64),
+    planTitle: (params.planTitle || params.lead.planTitle || 'Verified Franchise Partner').slice(0, 120),
+    tier: (params.tier || 'standard').slice(0, 64),
+    paymentStatus: 'Paid',
+    paymentMethod: 'WIRE',
+    amountPaid,
+    razorpayPaymentId: cleanWire,
+    ...(params.lead.razorpayOrderId ? { razorpayOrderId: params.lead.razorpayOrderId.slice(0, 128) } : {}),
+    ...(params.lead.referralCode ? { referralCode: params.lead.referralCode.slice(0, 32) } : {}),
+    leadId: params.lead.leadId,
+    status: 'active',
+    payoutMethod: 'IMPS',
+    bankHolderName: '',
+    bankName: '',
+    accountOrIban: '',
+    ifscOrSwift: '',
+    upiId: '',
+    country: 'India',
+    createdAt: nowIso,
+    updatedAt: nowIso
+  };
+
+  try {
+    await setDoc(doc(db, 'partners', partnerUid), partner);
+    await updateDoc(doc(db, 'leads', params.lead.leadId), {
+      status: 'Converted',
+      updatedAt: nowIso
+    });
+    return partner;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `partners/${partnerUid}`);
+    throw err;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Verified Paid Franchise Partners (`partners/{uid}`) — PAY-FIRST ONLY        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Read-only lookup for an authenticated user's PAID partner profile.
+ * STRICT RULE: Never creates an unpaid partner document on login!
+ */
+export async function getPaidPartnerByUid(uid: string): Promise<PartnerProfile | null> {
+  if (!uid) return null;
+  try {
+    const snap = await getDoc(doc(db, 'partners', uid));
+    if (!snap.exists()) return null;
+    const data = snap.data() as PartnerProfile;
+    return data.paymentStatus === 'Paid' ? data : null;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, `partners/${uid}`);
+    return null;
+  }
+}
+
+/**
+ * Creates/activates a verified PAID partner record strictly after Razorpay
+ * server verification returns `verified: true && captured: true`.
+ */
+export async function activatePaidPartnerAfterPayment(
+  user: FirebaseUser,
+  activation: PendingPaidActivation
+): Promise<PartnerProfile> {
+  const ref = doc(db, 'partners', user.uid);
+  const existing = await getPaidPartnerByUid(user.uid);
+  if (existing) {
+    return existing;
   }
 
   const nowIso = new Date().toISOString();
   const profile: PartnerProfile = {
     uid: user.uid,
-    email: (user.email || `${user.uid}@phone.truedealglobal.local`).toLowerCase().slice(0, 160),
-    displayName: (user.displayName || user.phoneNumber || 'TrueDeal Partner').slice(0, 120),
-    phone: (user.phoneNumber || '').slice(0, 32),
+    email: (user.email || activation.email).toLowerCase().slice(0, 160),
+    displayName: (activation.fullName || user.displayName || 'TrueDeal Partner').slice(0, 120),
+    phone: (activation.phone || user.phoneNumber || '').slice(0, 32),
+    cityOrPin: (activation.cityOrPin || '').slice(0, 160),
     partnerCode: generatePartnerCode(user.uid),
     certificateId: 'PENDING',
-    territory: 'Unassigned — Pending Activation',
-    planId: 'plan_standard',
-    planTitle: 'Pending Plan Verification',
+    territory: (activation.cityOrPin || 'Territory Pending Assignment').slice(0, 160),
+    planId: activation.planId.slice(0, 64),
+    planTitle: activation.planTitle.slice(0, 120),
+    tier: activation.tier.slice(0, 64),
+    paymentStatus: 'Paid',
+    paymentMethod: 'RAZORPAY',
+    amountPaid: Math.max(100, Math.round(activation.amountPaid)),
+    razorpayPaymentId: activation.razorpayPaymentId.slice(0, 128),
+    razorpayOrderId: activation.razorpayOrderId.slice(0, 128),
+    ...(activation.referralCode ? { referralCode: activation.referralCode.slice(0, 32) } : {}),
+    ...(activation.leadId ? { leadId: activation.leadId.slice(0, 64) } : {}),
     status: 'pending_activation',
     payoutMethod: 'IMPS',
     bankHolderName: '',
@@ -164,10 +380,12 @@ export async function getOrCreatePartnerProfile(user: FirebaseUser): Promise<Par
 
   try {
     await setDoc(ref, profile);
+    clearPendingPaidActivation();
+    return profile;
   } catch (err) {
-    handleFirestoreError(err, OperationType.CREATE, `partner_profiles/${user.uid}`);
+    handleFirestoreError(err, OperationType.CREATE, `partners/${user.uid}`);
+    throw err;
   }
-  return profile;
 }
 
 export async function savePartnerKycDetails(
@@ -175,6 +393,7 @@ export async function savePartnerKycDetails(
   payload: {
     displayName: string;
     phone: string;
+    cityOrPin?: string;
     payoutMethod: PayoutMethod;
     bankHolderName: string;
     bankName: string;
@@ -185,11 +404,12 @@ export async function savePartnerKycDetails(
   }
 ): Promise<string> {
   const updatedAt = new Date().toISOString();
-  const ref = doc(db, 'partner_profiles', uid);
+  const ref = doc(db, 'partners', uid);
   try {
     await updateDoc(ref, {
       displayName: payload.displayName.trim().slice(0, 120) || 'TrueDeal Partner',
       phone: payload.phone.trim().slice(0, 32),
+      ...(payload.cityOrPin !== undefined ? { cityOrPin: payload.cityOrPin.trim().slice(0, 160) } : {}),
       payoutMethod: payload.payoutMethod,
       bankHolderName: payload.bankHolderName.trim().slice(0, 120),
       bankName: payload.bankName.trim().slice(0, 120),
@@ -201,19 +421,22 @@ export async function savePartnerKycDetails(
     });
     return updatedAt;
   } catch (err) {
-    handleFirestoreError(err, OperationType.UPDATE, `partner_profiles/${uid}`);
+    handleFirestoreError(err, OperationType.UPDATE, `partners/${uid}`);
     throw err;
   }
 }
 
 export async function fetchAllPartnerProfilesAdmin(): Promise<PartnerProfile[]> {
   try {
-    const snap = await getDocs(query(collection(db, 'partner_profiles'), limit(150)));
+    const snap = await getDocs(query(collection(db, 'partners'), limit(200)));
     const items: PartnerProfile[] = [];
-    snap.forEach((d) => items.push(d.data() as PartnerProfile));
+    snap.forEach((d) => {
+      const data = d.data() as PartnerProfile;
+      if (data.paymentStatus === 'Paid') items.push(data);
+    });
     return items.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   } catch (err) {
-    handleFirestoreError(err, OperationType.LIST, 'partner_profiles');
+    handleFirestoreError(err, OperationType.LIST, 'partners');
     return [];
   }
 }
@@ -248,7 +471,7 @@ export async function activatePartnerCertificateAdmin(params: {
   };
 
   try {
-    await updateDoc(doc(db, 'partner_profiles', params.partner.uid), {
+    await updateDoc(doc(db, 'partners', params.partner.uid), {
       certificateId: cleanCertId,
       territory,
       planTitle,
@@ -256,7 +479,7 @@ export async function activatePartnerCertificateAdmin(params: {
       updatedAt: nowIso
     });
   } catch (err) {
-    handleFirestoreError(err, OperationType.UPDATE, `partner_profiles/${params.partner.uid}`);
+    handleFirestoreError(err, OperationType.UPDATE, `partners/${params.partner.uid}`);
     throw err;
   }
 

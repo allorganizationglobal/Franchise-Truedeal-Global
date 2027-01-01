@@ -34,6 +34,8 @@ export type AdminPermission =
 
 // Verified Super Admin & Staff Allowlists
 export const SUPER_ADMIN_EMAILS = new Set([
+  'abschandan1980@gmail.com',
+  'info@truedealglobal.com',
   'allorganizationglobal@gmail.com',
   'director@truedealglobal.com'
 ]);
@@ -51,7 +53,6 @@ export const REVIEWER_EMAILS = new Set([
 
 export const SUPPORT_STAFF_EMAILS = new Set([
   'support@truedealglobal.com',
-  'info@truedealglobal.com',
   'helpdesk@truedealglobal.com'
 ]);
 

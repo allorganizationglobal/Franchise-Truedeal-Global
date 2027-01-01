@@ -364,6 +364,66 @@
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
       "required": ["payoutId", "partnerUid", "partnerName", "partnerCode", "amountINR", "method", "sourceType", "cycleLabel", "status", "scheduledDate", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Unpaid franchise lead, briefing seat reservation, VIP master-tier founder call booking, territory inquiry, or abandoned checkout saved before payment.",
+      "type": "object",
+      "properties": {
+        "leadId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 32 },
+        "cityOrPin": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "planTitle": { "type": "string", "maxLength": 120 },
+        "amountINR": { "type": "number" },
+        "source": { "type": "string", "enum": ["briefing_seat", "checkout_drawer", "vip_founder_call", "territory_inquiry"] },
+        "status": { "type": "string", "enum": ["Unpaid Lead", "VIP Lead", "Followed Up", "Converted", "Closed"] },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "razorpayOrderId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["leadId", "fullName", "email", "phone", "cityOrPin", "source", "status", "createdAt", "updatedAt"]
+    },
+    "PaidPartner": {
+      "title": "PaidPartner",
+      "description": "Verified paying franchise partner created exclusively after Razorpay payment capture or Founder Admin wire approval.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "cityOrPin": { "type": "string", "maxLength": 160 },
+        "partnerCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "certificateId": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "territory": { "type": "string", "maxLength": 160 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "planTitle": { "type": "string", "maxLength": 120 },
+        "tier": { "type": "string", "maxLength": 64 },
+        "paymentStatus": { "type": "string", "enum": ["Paid"] },
+        "paymentMethod": { "type": "string", "enum": ["RAZORPAY", "WIRE"] },
+        "amountPaid": { "type": "number" },
+        "razorpayPaymentId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "razorpayOrderId": { "type": "string", "maxLength": 128 },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "leadId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending_activation", "active", "suspended"] },
+        "payoutMethod": { "type": "string", "enum": ["IMPS", "SWIFT"] },
+        "bankHolderName": { "type": "string", "maxLength": 120 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountOrIban": { "type": "string", "maxLength": 64 },
+        "ifscOrSwift": { "type": "string", "maxLength": 32 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "displayName", "partnerCode", "certificateId", "paymentStatus", "amountPaid", "razorpayPaymentId", "tier", "status", "payoutMethod", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -430,6 +490,14 @@
     "/partner_payouts/{payoutId}": {
       "schema": "PartnerPayout",
       "description": "Tuesday/Friday IMPS and SWIFT payout ledger readable by owner and writable strictly by Founder Admin"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Unpaid leads, briefing seat reservations, VIP founder calls, and abandoned checkouts — public write-only create, Founder Admin read/manage"
+    },
+    "/partners/{partnerId}": {
+      "schema": "PaidPartner",
+      "description": "Verified paying franchise partners exclusively (created only after Razorpay payment capture or Founder wire approval)"
     }
   }
 }
