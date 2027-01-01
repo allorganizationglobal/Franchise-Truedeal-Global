@@ -172,21 +172,8 @@ export function CorporateVideoBriefingSection() {
     <section
       id="official-video-briefing"
       aria-labelledby="video-briefing-heading"
-      className="relative overflow-hidden rounded-[28px] bg-[#060911] border border-[#D4AF37]/30 px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
+      className="relative overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.10),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,0.10),transparent_42%),#060911] border border-[#D4AF37]/30 border-t-[#F59E0B]/55 px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
     >
-      {/* Subtle Ambient Obsidian & Champagne Gold Radial Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#D4AF37]/12 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -right-24 h-80 w-80 rounded-full bg-[#F59E0B]/12 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F59E0B]/70 to-transparent"
-      />
 
       {/* Section Header */}
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12">

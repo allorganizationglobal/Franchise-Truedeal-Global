@@ -145,12 +145,8 @@ export function LiveBriefingStrip() {
     <section
       id="live-briefing"
       aria-labelledby="live-briefing-heading"
-      className="relative overflow-hidden max-w-6xl mx-auto rounded-2xl bg-[#0B1120] bg-gradient-to-r from-[#0B1120] via-[#1C1609] to-[#0B1120] border border-amber-500/35 p-6 sm:p-8 text-slate-100 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
+      className="relative overflow-hidden max-w-6xl mx-auto rounded-2xl bg-[#0B1120] bg-gradient-to-r from-[#0B1120] via-[#1C1609] to-[#0B1120] border border-amber-500/35 border-t-[#F59E0B]/60 p-6 sm:p-8 text-slate-100 shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F59E0B]/70 to-transparent"
-      />
 
       <div className="relative z-10 space-y-6">
         {/* Header */}
@@ -393,13 +389,8 @@ export function FoundingPartnerPrivilegesSection() {
     <section
       id="founding-partners"
       aria-labelledby="founding-partners-heading"
-      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] bg-[#060911] border border-amber-500/35 px-5 py-10 sm:px-8 sm:py-12 lg:px-10 text-slate-100 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
+      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_55%),#060911] border border-amber-500/35 border-t-amber-400/55 px-5 py-10 sm:px-8 sm:py-12 lg:px-10 text-slate-100 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-[38rem] rounded-full opacity-25 blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.4) 0%, transparent 70%)' }}
-      />
 
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#F5D076]">

@@ -55,10 +55,9 @@
     <meta name="twitter:image" content="https://businessfranchise.truedealglobal.com/assets/truedeal-og-2027.jpg?v=2027" />
     <meta name="twitter:image:alt" content="TRUEDEAL GLOBAL — One Roof. Endless Solutions." />
 
-    <!-- Resource Hints & Hero Crest Preload -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin="anonymous" />
+    <!-- Resource Hints & Hero Crest / Self-Hosted Font Preloads -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/fonts/montserrat-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff" crossorigin="anonymous" href="/fonts/tangosans-bold.woff" />
     <link
       rel="preload"
       as="image"
@@ -68,27 +67,6 @@
       type="image/webp"
       fetchpriority="high"
     />
-
-    <!-- Non-Render-Blocking Preloaded Fonts -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.cdnfonts.com/css/tangosans"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link href="https://fonts.cdnfonts.com/css/tangosans" rel="stylesheet" />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
 
     <!-- Schema.org Comprehensive Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -301,11 +279,11 @@
       <div style="background:#060911;color:#e2e8f0;padding:32px 20px;max-width:980px;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;">
         <header>
           <img
-            src="/assets/truedeal_logo.png?v=2027"
+            src="/assets/opt/truedeal-logo-96.webp?v=2027"
             alt="TRUEDEAL GLOBAL — One Roof. Endless Solutions. Official 3D Orbital Rings Globe Logo"
             width="96"
             height="96"
-            loading="eager"
+            loading="lazy"
             decoding="async"
             style="width:96px;height:96px;border-radius:16px;margin-bottom:12px;border:1px solid rgba(212,175,55,0.4);"
           />
@@ -439,10 +417,7 @@
       </p>
     </noscript>
 
-    <!-- Official Razorpay Standard Web Checkout SDK (deferred, non-render-blocking) -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-
-    <!-- React SPA Application Mount -->
+    <!-- React SPA Application Mount (Razorpay SDK loads dynamically on demand during checkout) -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

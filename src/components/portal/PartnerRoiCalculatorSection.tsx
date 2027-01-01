@@ -37,17 +37,8 @@ export function PartnerRoiCalculatorSection({
     <section
       id="roi-calculator"
       aria-labelledby="roi-calculator-heading"
-      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] border border-amber-500/30 bg-[#060911] px-4 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
+      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] border border-amber-500/30 border-t-amber-400/55 bg-[radial-gradient(circle_at_right,rgba(245,158,11,0.09),transparent_48%),#060911] px-4 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] scroll-mt-24"
     >
-      {/* Top Champagne-Gold Hairline & Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-24 -translate-y-1/2 h-96 w-96 rounded-full bg-amber-500/10 blur-[130px]"
-      />
 
       {/* Section Header */}
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10">

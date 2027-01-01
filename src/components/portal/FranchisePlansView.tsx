@@ -630,13 +630,8 @@ export function FranchisePlansView({
       {/* 2. Global Franchise Expansion Models (Ultra-Luxury Obsidian & Metallic Gold) */}
       <section
         id="global-expansion"
-        className="relative overflow-hidden rounded-3xl border border-amber-500/25 bg-[#060911] p-6 text-slate-100 shadow-2xl sm:p-10 lg:p-12 scroll-mt-24"
+        className="relative overflow-hidden rounded-3xl border border-amber-500/25 border-t-amber-400/50 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.12),transparent_55%),#060911] p-6 text-slate-100 shadow-2xl sm:p-10 lg:p-12 scroll-mt-24"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.35) 0%, transparent 70%)' }}
-        />
 
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-amber-300">
@@ -1078,16 +1073,7 @@ export function FranchisePlansView({
       <ExecutiveFaqSection />
 
       {/* Instant Consultation & Direct Advisory Lounge */}
-      <div className="relative overflow-hidden max-w-7xl mx-auto rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[#0B1120] via-[#060911] to-[#0F172A] p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
-        {/* Top Gold Hairline & Right Ambient Champagne-Gold Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"
-        />
+      <div className="relative overflow-hidden max-w-7xl mx-auto rounded-3xl border border-amber-500/30 border-t-amber-400/55 bg-[radial-gradient(circle_at_right,rgba(245,158,11,0.10),transparent_45%),linear-gradient(135deg,#0B1120,#060911,#0F172A)] p-8 md:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT COLUMN: Editorial Headline & Advisory Summary */}

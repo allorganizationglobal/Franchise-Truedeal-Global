@@ -211,7 +211,7 @@ interface EcosystemExplorerSectionProps {
 export function EcosystemExplorerSection({
   onOpenFullEcosystem
 }: EcosystemExplorerSectionProps) {
-  const [activeTab, setActiveTab] = useState<ExplorerCategoryId>('all');
+  const [activeTab, setActiveTab] = useState<ExplorerCategoryId>('enterprise_tech');
 
   const filteredPortals = useMemo(() => {
     if (activeTab === 'all') return LIVE_PORTALS;

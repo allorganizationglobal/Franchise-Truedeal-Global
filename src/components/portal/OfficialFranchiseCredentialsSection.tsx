@@ -116,21 +116,8 @@ export function OfficialFranchiseCredentialsSection({
     <section
       id="official-credentials"
       aria-labelledby="official-credentials-heading"
-      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] border border-[#D4AF37]/30 bg-gradient-to-br from-[#0B1120] via-[#060911] to-[#0E1424] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
+      className="relative overflow-hidden max-w-7xl mx-auto rounded-[28px] border border-[#D4AF37]/30 border-t-[#F59E0B]/55 bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.09),transparent_42%),radial-gradient(circle_at_right,rgba(245,158,11,0.08),transparent_45%),linear-gradient(135deg,#0B1120,#060911,#0E1424)] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
     >
-      {/* Top Champagne-Gold Hairline & Ambient Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F59E0B]/70 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-24 -translate-y-1/2 h-96 w-96 rounded-full bg-[#F59E0B]/12 blur-[120px]"
-      />
 
       {/* Section Header */}
       <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12">
@@ -231,8 +218,8 @@ export function OfficialFranchiseCredentialsSection({
                     src={CERTIFICATE_IMAGE_SRC}
                     srcSet={CERTIFICATE_IMAGE_SRCSET}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 84vw, 560px"
-                    width={1120}
-                    height={840}
+                    width={900}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     alt="TRUEDEAL GLOBAL Official Certificate of Franchise Appointment Specimen (Geetanjali Thakur)"
